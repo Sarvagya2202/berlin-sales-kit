@@ -59,7 +59,7 @@ function lockScreen(){
 }
 
 /* ================= SHELL ================= */
-const NAV = [['home', 'Showcase', 'home'], ['machines', 'Machines', 'grid'], ['cats', 'Catalogues', 'book'], ['ind', 'Industries', 'factory'], ['finder', 'Finder', 'target'], ['answers', 'Answers', 'chat'], ['visitors', 'Visitors', 'user']];
+const NAV = [['home', 'Showcase', 'home'], ['machines', 'Machines', 'grid'], ['cats', 'Catalogues', 'book'], ['ind', 'Industries', 'factory'], ['finder', 'Finder', 'target'], ['calc', 'Calculate', 'calc'], ['answers', 'Answers', 'chat'], ['visitors', 'Visitors', 'user']];
 function shell(){
   document.body.insertAdjacentHTML('afterbegin', `<header class="top"><a href="#home"><img class="logo" src="img/logo-wordmark.webp" alt="Berlin Machineries"></a>
     <nav class="nav">${NAV.map(n => `<a href="#${n[0]}" data-n="${n[0]}">${n[1]}</a>`).join('')}</nav>
@@ -93,7 +93,7 @@ ROUTES.home = () => `
   <section class="hero"><div class="hl"><div class="mono">Berlin Machineries · Pune, India</div>
     <h1 class="disp">Advanced EDM <span>& Conventional</span> Machinery</h1>
     <p>Wire cut, spark and EDM drills; radial drills, grinders, saws, lathes and milling — a complete tool room from one supplier, installed and serviced by our own engineers.</p>
-    <div class="cta"><a class="pill dark" href="#machines">${I.grid} Explore machines</a><a class="pill" href="#finder">${I.target} Find the right machine</a><a class="pill" href="#cats">${I.book} Catalogues</a></div></div>
+    <div class="cta"><a class="pill dark" href="#machines">${I.grid} Explore machines</a><a class="pill" href="#finder">${I.target} Find the right machine</a><a class="pill" href="#cats">${I.book} Catalogues</a><a class="pill" href="#calc">${I.calc} Calculators</a></div></div>
     <div class="hr"><div class="lab"><span class="mono" style="color:#ffd1d6">2026 range</span><b id="hrw">WIRE</b></div><img id="hri" src="img/w-hyper.webp" alt=""><canvas class="spark" id="spk"></canvas></div></section>
   <div class="stats">${K.company.stats.map(s => `<div class="stat"><b data-count="${esc(s[0])}">${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</div>
   <div class="sec"><h2 class="disp">The range</h2><span class="mono">Tap a line</span></div>
@@ -862,21 +862,304 @@ async function offline(el){
   toast(fail ? 'Some files failed — try again' : 'Ready for offline');
 }
 
-/* ================= EXPO MODE (attract loop) ================= */
+/* ================= ANIMATED SCENES (shared by Calculators and Expo mode) ================= */
+const SVGDEFS = `<defs>
+  <linearGradient id="gSteel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F8FA"/><stop offset=".55" stop-color="#D9DEE4"/><stop offset="1" stop-color="#B4BCC5"/></linearGradient>
+  <linearGradient id="gArm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DDE1E6"/></linearGradient>
+  <linearGradient id="gCu" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B8622E"/><stop offset=".45" stop-color="#F0AE7A"/><stop offset="1" stop-color="#A9551F"/></linearGradient>
+  <linearGradient id="gDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B3138"/><stop offset="1" stop-color="#111418"/></linearGradient>
+  <radialGradient id="gGlow"><stop offset="0" stop-color="#FFF1C9"/><stop offset=".35" stop-color="#FF9A3C" stop-opacity=".85"/><stop offset="1" stop-color="#F21C31" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gBlue"><stop offset="0" stop-color="#E3EFF8"/><stop offset="1" stop-color="#E3EFF8" stop-opacity="0"/></radialGradient>
+  <pattern id="pGrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#C9DCEA" stroke-width="1"/></pattern>
+</defs>`;
+const rad = d => d * Math.PI / 180;
+const ease = (a, b, k) => a + (b - a) * k;
+function sparkPool(g, n){ const P = []; for(let i = 0; i < n; i++){ const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('r', 0); c.setAttribute('fill', i % 3 ? '#FFB347' : '#FFF4CF'); g.appendChild(c); P.push({ c, l: 0 }); }
+  return { emit(x, y, sp = 3){ const p = P.find(q => q.l <= 0); if(!p) return; Object.assign(p, { x, y, vx: (Math.random() - .5) * sp * 2, vy: (Math.random() - .7) * sp * 2, l: 1 }); },
+    step(){ P.forEach(p => { if(p.l <= 0){ p.c.setAttribute('r', 0); return; } p.x += p.vx; p.y += p.vy; p.vy += .25; p.l -= .07; p.c.setAttribute('cx', p.x.toFixed(1)); p.c.setAttribute('cy', p.y.toFixed(1)); p.c.setAttribute('r', Math.max(0, 2.6 * p.l).toFixed(2)); p.c.setAttribute('opacity', Math.max(0, p.l).toFixed(2)); }); } };
+}
+const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Wire-cut taper: side view of a C-frame, the upper guide moves on U/V and tilts the wire */
+function sceneTaper(stage, o = {}){
+  stage.innerHTML = `<svg viewBox="0 0 800 470" class="csvg" role="img" aria-label="Taper cutting animation">${SVGDEFS}
+    <circle cx="330" cy="250" r="260" fill="url(#gBlue)"/>
+    <rect x="712" y="34" width="60" height="420" rx="12" fill="url(#gArm)" stroke="#CBD0D6"/><rect x="712" y="34" width="60" height="10" rx="5" fill="#AD1423"/>
+    <rect id="uarm" y="72" height="24" rx="8" fill="url(#gArm)" stroke="#CBD0D6"/>
+    <rect x="300" y="408" width="412" height="24" rx="8" fill="url(#gArm)" stroke="#CBD0D6"/>
+    <g transform="translate(300 0)"><rect x="-24" y="398" width="48" height="42" rx="8" fill="url(#gDark)"/><path d="M-8 398h16l-4-8h-8z" fill="#5A6068"/></g>
+    <rect x="40" y="374" width="640" height="12" rx="4" fill="#C3CAD2"/>
+    <polygon id="wpl" fill="url(#gSteel)" stroke="#A5AEB8"/><polygon id="wpr" fill="url(#gSteel)" stroke="#A5AEB8"/>
+    <line id="wire" stroke="#59626C" stroke-width="2.2"/><line id="wcut" stroke="#F21C31" stroke-width="3.6" stroke-linecap="round"/>
+    <circle id="glow" r="30" fill="url(#gGlow)"/><g id="spk"></g>
+    <g id="uhead"><rect x="-27" y="60" width="54" height="42" rx="8" fill="url(#gDark)"/><rect x="-27" y="60" width="54" height="7" rx="3" fill="#F21C31"/><path d="M-8 102h16l-4 8h-8z" fill="#5A6068"/></g>
+    <g font-family="Inter,system-ui,sans-serif" font-weight="700" fill="#111418">
+      <line id="dH" x1="46" x2="46" stroke="#111418" stroke-width="1.5"/><line id="dHt" x1="38" x2="54" stroke="#111418" stroke-width="1.5"/><line id="dHb" x1="38" x2="54" stroke="#111418" stroke-width="1.5"/>
+      <text id="tH" font-size="16" text-anchor="middle"></text>
+      <line id="dRef" stroke="#3D6E99" stroke-width="1.5" stroke-dasharray="5 5"/><line id="dA" stroke="#3D6E99" stroke-width="2"/><text id="tA" font-size="17" fill="#3D6E99" text-anchor="middle"></text>
+      <path id="arc" fill="none" stroke="#AD1423" stroke-width="2.2"/><text id="tTh" font-size="17" fill="#AD1423"></text></g>
+    <text x="24" y="30" font-family="Inter,system-ui" font-size="13" font-weight="700" fill="#6B7078" letter-spacing="1">SIDE VIEW · UPPER GUIDE MOVES ON U / V</text></svg>`;
+  const s = stage.querySelector('svg'), q = id => s.querySelector('#' + id), sp = sparkPool(q('spk'), 36);
+  const st = { H: o.H || 80, th: o.th || 3, tH: o.H || 80, tTh: o.th || 3, demo: !!o.demo, t0: performance.now() };
+  const draw = () => {
+    const t = Math.tan(rad(st.th)), xw = y => 300 + (390 - y) * t, yb = 372, yt = yb - (40 + 190 * Math.min(st.H, 400) / 400), xu = xw(110), xt = xw(yt), xb = xw(yb);
+    q('uhead').setAttribute('transform', `translate(${xu.toFixed(1)} 0)`); q('uarm').setAttribute('x', xu.toFixed(1)); q('uarm').setAttribute('width', (712 - xu).toFixed(1));
+    q('wpl').setAttribute('points', `60,${yt} ${xt - 4},${yt} ${xb - 4},${yb} 60,${yb}`); q('wpr').setAttribute('points', `${xt + 4},${yt} 660,${yt} 660,${yb} ${xb + 4},${yb}`);
+    [['wire', xu, 110, 300, 390], ['wcut', xt, yt, xb, yb]].forEach(([id, a, b, c, d]) => { const l = q(id); l.setAttribute('x1', a.toFixed(1)); l.setAttribute('y1', b); l.setAttribute('x2', c.toFixed(1)); l.setAttribute('y2', d); });
+    q('dH').setAttribute('y1', yt); q('dH').setAttribute('y2', yb); q('dHt').setAttribute('y1', yt); q('dHt').setAttribute('y2', yt); q('dHb').setAttribute('y1', yb); q('dHb').setAttribute('y2', yb);
+    const tH = q('tH'); tH.setAttribute('x', 26); tH.setAttribute('y', (yt + yb) / 2); tH.setAttribute('transform', `rotate(-90 26 ${(yt + yb) / 2})`); tH.textContent = `H ${Math.round(st.H)} mm`;
+    q('dRef').setAttribute('x1', xb); q('dRef').setAttribute('x2', xb); q('dRef').setAttribute('y1', yb); q('dRef').setAttribute('y2', yt - 26);
+    q('dA').setAttribute('x1', xb); q('dA').setAttribute('x2', xt); q('dA').setAttribute('y1', yt - 18); q('dA').setAttribute('y2', yt - 18);
+    const a = st.H * t; q('tA').setAttribute('x', ((xb + xt) / 2 + (xt - xb < 90 ? 70 : 0)).toFixed(1)); q('tA').setAttribute('y', yt - 30); q('tA').textContent = `a = ${a.toFixed(a < 10 ? 2 : 1)} mm`;
+    const r = 52; q('arc').setAttribute('d', `M${xb} ${yb - r} A${r} ${r} 0 0 1 ${(xb + r * Math.sin(rad(st.th))).toFixed(1)} ${(yb - r * Math.cos(rad(st.th))).toFixed(1)}`);
+    q('tTh').setAttribute('x', (xb + 10 + (r + 14) * Math.sin(rad(st.th / 2))).toFixed(1)); q('tTh').setAttribute('y', (yb - 12 - (r + 6) * Math.cos(rad(st.th / 2))).toFixed(1)); q('tTh').textContent = `θ ${st.th.toFixed(st.th < 10 ? 1 : 0)}°`;
+    return { xw, yt, yb };
+  };
+  const loop = now => { if(!s.isConnected) return;
+    if(st.demo){ const ph = ((now - st.t0) / 9000) % 1; st.tTh = (o.max || 30) * (ph < .5 ? ph * 2 : 2 - ph * 2); st.tTh = Math.round(st.tTh * 2) / 2; }
+    st.H = ease(st.H, st.tH, .14); st.th = ease(st.th, st.tTh, .12);
+    const g = draw();
+    if(!RM()){ for(let k = 0; k < 3; k++){ const y = g.yt + Math.random() * (g.yb - g.yt); sp.emit(g.xw(y) + (Math.random() - .5) * 4, y, 2.6); }
+      const gy = g.yt + Math.random() * (g.yb - g.yt); q('glow').setAttribute('cx', g.xw(gy).toFixed(1)); q('glow').setAttribute('cy', gy.toFixed(1)); q('glow').setAttribute('r', (18 + Math.random() * 16).toFixed(1)); }
+    sp.step(); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+  return { set(H, th){ st.tH = H; st.tTh = th; st.demo = false; }, demo(on){ st.demo = on; st.t0 = performance.now(); } };
+}
+
+/* Wire-cut cutting time: the wire traces a die profile, the clock runs (sped up) */
+function sceneCut(stage){
+  const n = 12, c = [400, 238], R = 150, r = 118; let d = '';
+  for(let i = 0; i < n; i++){ const a0 = (i / n) * 2 * Math.PI, w = 2 * Math.PI / n, pts = [[R, a0 + w * .12], [R, a0 + w * .38], [r, a0 + w * .55], [r, a0 + w * .95]];
+    pts.forEach(([rr, a], j) => { d += `${i === 0 && j === 0 ? 'M' : 'L'}${(c[0] + rr * Math.cos(a)).toFixed(1)} ${(c[1] + rr * Math.sin(a)).toFixed(1)} `; }); }
+  d += 'Z';
+  stage.innerHTML = `<svg viewBox="0 0 800 470" class="csvg" role="img" aria-label="Wire path animation">${SVGDEFS}
+    <rect x="110" y="34" width="580" height="408" rx="18" fill="url(#gSteel)" stroke="#A5AEB8"/><rect x="110" y="34" width="580" height="408" rx="18" fill="url(#pGrid)" opacity=".35"/>
+    <circle cx="${c[0] + R + 34}" cy="${c[1]}" r="6" fill="none" stroke="#6B7078" stroke-width="2"/><path d="M${c[0] + R + 28} ${c[1]}h-26" stroke="#6B7078" stroke-width="2" stroke-dasharray="4 4"/>
+    <path id="pb" d="${d}" fill="#E9EDF1" stroke="#9AA3AD" stroke-width="2" stroke-dasharray="6 6"/><path id="pc" d="${d}" fill="none" stroke="#F21C31" stroke-width="4.5" stroke-linejoin="round"/>
+    <circle id="gl" r="26" fill="url(#gGlow)"/><g id="spk"></g><circle id="dot" r="6.5" fill="#fff" stroke="#AD1423" stroke-width="3"/>
+    <text x="130" y="64" font-family="Inter,system-ui" font-size="13" font-weight="700" fill="#5A6068" letter-spacing="1">TOP VIEW · WIRE PATH (SHOWN SPED UP)</text></svg>
+    <div class="sclock"><small>Machining time</small><b id="clk">0 min</b><small id="tot"></small></div>`;
+  const s = stage.querySelector('svg'), pc = s.querySelector('#pc'), dot = s.querySelector('#dot'), gl = s.querySelector('#gl'), len = pc.getTotalLength(), sp = sparkPool(s.querySelector('#spk'), 30);
+  pc.style.strokeDasharray = len; let total = 0, t0 = performance.now();
+  const loop = now => { if(!s.isConnected) return; const T = 7000, ph = (Math.max(0, now - t0) % (T + 1400)) / T, p = Math.min(1, ph);
+    pc.style.strokeDashoffset = len * (1 - p); const pt = pc.getPointAtLength(len * p); dot.setAttribute('cx', pt.x); dot.setAttribute('cy', pt.y); gl.setAttribute('cx', pt.x); gl.setAttribute('cy', pt.y);
+    if(p < 1 && !RM()) for(let k = 0; k < 2; k++) sp.emit(pt.x, pt.y, 3); sp.step();
+    const ck = stage.querySelector('#clk'); if(ck) ck.textContent = fmtT(total * p); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+  return { set(min){ total = min; const tt = stage.querySelector('#tot'); if(tt) tt.textContent = 'of ' + fmtT(min); t0 = performance.now(); } };
+}
+
+/* Spark EDM: the electrode sinks into the block, the cavity grows */
+function sceneSpark(stage){
+  stage.innerHTML = `<svg viewBox="0 0 800 470" class="csvg" role="img" aria-label="Spark EDM animation">${SVGDEFS}
+    <rect x="300" y="0" width="200" height="54" rx="10" fill="url(#gDark)"/><rect x="300" y="46" width="200" height="8" fill="#F21C31"/>
+    <rect id="quill" x="380" width="40" fill="#8E98A3"/><rect id="hold" width="0" height="16" rx="4" fill="#5A6068"/><rect id="elec" fill="url(#gCu)" rx="3"/>
+    <rect x="140" y="168" width="520" height="276" rx="14" fill="#EAF3FA" stroke="#BFD3E3" stroke-width="2"/>
+    <path id="wave" fill="none" stroke="#9CC3E0" stroke-width="2.5"/>
+    <rect x="220" y="262" width="360" height="150" rx="6" fill="url(#gSteel)" stroke="#A5AEB8"/><rect id="cav" y="262" rx="2" fill="#7F8994"/>
+    <circle id="gl" r="34" fill="url(#gGlow)"/><g id="spk"></g><g id="bub"></g>
+    <g font-family="Inter,system-ui" font-weight="700"><line x1="620" y1="262" x2="620" y2="412" stroke="#C9CED4" stroke-width="6" stroke-linecap="round"/><line id="dg" x1="620" y1="262" x2="620" y2="262" stroke="#AD1423" stroke-width="6" stroke-linecap="round"/><text id="dt" x="636" y="266" font-size="15" fill="#AD1423"></text></g>
+    <text x="24" y="458" font-family="Inter,system-ui" font-size="13" font-weight="700" fill="#5A6068" letter-spacing="1">SECTION VIEW · ELECTRODE IN DIELECTRIC</text></svg>
+    <div class="sclock"><small>Roughing time</small><b id="clk">0 min</b><small id="tot"></small></div>`;
+  const s = stage.querySelector('svg'), q = id => s.querySelector('#' + id), sp = sparkPool(q('spk'), 30), bub = [];
+  for(let i = 0; i < 10; i++){ const b = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); b.setAttribute('fill', 'none'); b.setAttribute('stroke', '#9CC3E0'); b.setAttribute('stroke-width', '1.5'); q('bub').appendChild(b); bub.push({ b, y: 0, x: 0, l: 0 }); }
+  let cw = 160, dmax = 80, D = 20, total = 0, t0 = performance.now();
+  const loop = now => { if(!s.isConnected) return; const T = 7000, ph = (Math.max(0, now - t0) % (T + 2000)) / T;
+    const p = Math.min(1, ph), back = ph > 1 ? Math.min(1, (ph - 1) / .18) : 0, dp = dmax * p, ye = 262 + dp - 3 - back * 120, ew = cw - 10, x0 = 400 - ew / 2;
+    q('elec').setAttribute('x', x0); q('elec').setAttribute('width', ew); q('elec').setAttribute('y', ye - 120); q('elec').setAttribute('height', 120);
+    q('hold').setAttribute('x', 400 - ew / 2 - 6); q('hold').setAttribute('width', ew + 12); q('hold').setAttribute('y', ye - 136);
+    q('quill').setAttribute('y', 54); q('quill').setAttribute('height', Math.max(0, ye - 136 - 54));
+    q('cav').setAttribute('x', 400 - cw / 2); q('cav').setAttribute('width', cw); q('cav').setAttribute('height', dp);
+    q('dg').setAttribute('y2', 262 + 150 * p); q('dt').setAttribute('y', 266 + 150 * p); q('dt').textContent = `${(D * p).toFixed(1)} mm`;
+    let w = 'M140 200'; for(let x = 140; x <= 660; x += 20) w += ` L${x} ${(200 + Math.sin(x / 40 + now / 500) * 3).toFixed(1)}`; q('wave').setAttribute('d', w);
+    if(p < 1 && !back && !RM()){ for(let k = 0; k < 3; k++) sp.emit(x0 + Math.random() * ew, ye + 2, 2.2); q('gl').setAttribute('cx', x0 + Math.random() * ew); q('gl').setAttribute('cy', ye + 2); q('gl').setAttribute('r', 20 + Math.random() * 18); }
+    else q('gl').setAttribute('r', 0);
+    sp.step();
+    bub.forEach(o => { if(o.l <= 0 && p < 1 && Math.random() < .05){ o.x = x0 + Math.random() * ew; o.y = ye; o.l = 1; } if(o.l > 0){ o.y -= 1.6; o.x += Math.sin(o.y / 9) * .5; o.l = o.y < 205 ? 0 : o.l; } o.b.setAttribute('cx', o.x); o.b.setAttribute('cy', o.y); o.b.setAttribute('r', o.l > 0 ? 3.5 : 0); });
+    const ck = stage.querySelector('#clk'); if(ck) ck.textContent = fmtT(total * p); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+  return { set(L, Dd, min){ cw = 70 + 200 * Math.min(L, 300) / 300; dmax = 16 + 134 * Math.min(Dd, 150) / 150; D = Dd; total = min; const tt = stage.querySelector('#tot'); if(tt) tt.textContent = 'of ' + fmtT(min); t0 = performance.now(); } };
+}
+
+/* Will it fit: top view of the table travel and the job */
+function sceneFit(stage){
+  stage.innerHTML = `<svg viewBox="0 0 800 470" class="csvg" role="img" aria-label="Job on machine table">${SVGDEFS}
+    <g id="tbl"><rect id="tr" rx="10" fill="#EAF3FA" stroke="#3D6E99" stroke-width="2.5"/><rect id="trg" rx="10" fill="url(#pGrid)"/></g>
+    <g id="jg"><rect id="jsh" rx="6" fill="#111418" opacity=".12"/><rect id="job" rx="6" stroke-width="3"/></g>
+    <g font-family="Inter,system-ui" font-weight="700"><text id="tl" font-size="15" fill="#3D6E99" text-anchor="middle"></text><text id="jl" font-size="15" text-anchor="middle"></text></g>
+    <text x="24" y="30" font-family="Inter,system-ui" font-size="13" font-weight="700" fill="#5A6068" letter-spacing="1">TOP VIEW · X–Y TABLE TRAVEL VS YOUR PROFILE</text></svg><img class="fimg" alt="">`;
+  const s = stage.querySelector('svg'), q = id => s.querySelector('#' + id);
+  const cur = { tx: 300, ty: 200, jx: 100, jy: 80, drop: 0 }, tgt = { ...cur }; let ok = true, label = '', jlab = '';
+  const loop = () => { if(!s.isConnected) return; Object.keys(cur).forEach(k => cur[k] = ease(cur[k], tgt[k], .14)); tgt.drop = 0;
+    const cx = 400, cy = 252, sh = ok ? 0 : Math.sin(performance.now() / 45) * 3 * Math.min(1, cur.drop + .3);
+    const R = (el, w, h, dx = 0, dy = 0) => { el.setAttribute('x', (cx - w / 2 + dx).toFixed(1)); el.setAttribute('y', (cy - h / 2 + dy).toFixed(1)); el.setAttribute('width', Math.max(0, w).toFixed(1)); el.setAttribute('height', Math.max(0, h).toFixed(1)); };
+    R(q('tr'), cur.tx, cur.ty); R(q('trg'), cur.tx, cur.ty);
+    const k = 1 + cur.drop * .12; R(q('job'), cur.jx * k, cur.jy * k, sh); R(q('jsh'), cur.jx * k, cur.jy * k, 8 + cur.drop * 20 + sh, 10 + cur.drop * 20);
+    q('job').setAttribute('fill', ok ? 'rgba(30,107,52,.16)' : 'rgba(242,28,49,.16)'); q('job').setAttribute('stroke', ok ? '#1E6B34' : '#F21C31');
+    q('tl').setAttribute('x', cx); q('tl').setAttribute('y', cy - cur.ty / 2 - 12); q('tl').textContent = label;
+    q('jl').setAttribute('x', cx); q('jl').setAttribute('y', cy + 6); q('jl').setAttribute('fill', ok ? '#1E6B34' : '#AD1423'); q('jl').textContent = jlab;
+    requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+  return { set(m, L, W, fits){ let l = L, w = W; if(!(l <= m.x && w <= m.y) && (l <= m.y && w <= m.x)){ l = W; w = L; }
+    const sc = Math.min(620 / Math.max(m.x, l), 340 / Math.max(m.y, w)); tgt.tx = m.x * sc; tgt.ty = m.y * sc; tgt.jx = l * sc; tgt.jy = w * sc; cur.drop = 1; ok = fits;
+    label = `${m.n} · X ${m.x} × Y ${m.y} mm travel`; jlab = `${L} × ${W} mm`; const im = stage.querySelector('.fimg'); if(m.img && im.getAttribute('src') !== m.img){ im.src = m.img; im.classList.remove('in'); void im.offsetWidth; im.classList.add('in'); } } };
+}
+
+/* Spindle speed: rotating chuck / drill / cutter with chips */
+function sceneRpm(stage){
+  stage.innerHTML = `<svg viewBox="0 0 800 470" class="csvg" role="img" aria-label="Spindle rotation animation">${SVGDEFS}
+    <circle cx="400" cy="240" r="215" fill="url(#gBlue)"/><circle id="blur" cx="400" cy="240" r="170" fill="none" stroke="#C9D3DC" stroke-width="40" opacity="0"/>
+    <g id="rot"></g><g id="tool"></g><g id="chips"></g>
+    <text x="24" y="30" font-family="Inter,system-ui" font-size="13" font-weight="700" fill="#5A6068" letter-spacing="1" id="cap">FRONT VIEW</text></svg>
+    <div class="sclock"><small>Spindle speed</small><b id="clk">0</b><small>rev / min</small></div>`;
+  const s = stage.querySelector('svg'), q = id => s.querySelector('#' + id), ch = [];
+  for(let i = 0; i < 26; i++){ const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('fill', 'none'); p.setAttribute('stroke-width', '3'); p.setAttribute('stroke-linecap', 'round'); q('chips').appendChild(p); ch.push({ p, l: 0 }); }
+  let mode = '', rpm = 0, shown = 0, ang = 0, last = performance.now(), wr = 80;
+  const build = () => { const g = q('rot'), t = q('tool');
+    if(mode === 'turn'){ g.innerHTML = `<circle cx="400" cy="240" r="170" fill="url(#gDark)"/><circle cx="400" cy="240" r="150" fill="none" stroke="#3A4149" stroke-width="2"/>${[0, 120, 240].map(a => `<rect x="388" y="${240 - 168}" width="24" height="${168 - wr - 4}" rx="4" fill="#5A6068" transform="rotate(${a} 400 240)"/><rect x="392" y="${240 - wr - 26}" width="16" height="24" rx="3" fill="#8E98A3" transform="rotate(${a} 400 240)"/>`).join('')}<circle cx="400" cy="240" r="${wr}" fill="url(#gSteel)" stroke="#9AA3AD"/><circle cx="400" cy="240" r="${wr * .18}" fill="#C3CAD2"/><path d="M400 ${240 - wr + 8}v${wr * .5}" stroke="#AD1423" stroke-width="4" stroke-linecap="round"/>`;
+      t.innerHTML = `<path d="M${400 + wr + 2} 236 l90 -22 v30 z" fill="#E7B931" stroke="#9C7A12"/><rect x="${400 + wr + 86}" y="208" width="140" height="40" rx="6" fill="url(#gDark)"/>`; q('cap').textContent = 'FRONT VIEW · CHUCK AND WORKPIECE'; }
+    else if(mode === 'drill'){ g.innerHTML = `<circle cx="400" cy="240" r="${wr}" fill="url(#gSteel)" stroke="#9AA3AD" stroke-width="2"/>${[0, 180].map(a => `<path d="M400 240 C ${400 + wr * .2} ${240 - wr * .5}, ${400 + wr * .75} ${240 - wr * .6}, ${400 + wr * .55} ${240 - wr * .85}" fill="none" stroke="#5A6068" stroke-width="${Math.max(3, wr * .12)}" stroke-linecap="round" transform="rotate(${a} 400 240)"/>`).join('')}<circle cx="400" cy="240" r="${Math.max(4, wr * .1)}" fill="#AD1423"/>`;
+      t.innerHTML = ''; q('cap').textContent = 'TOP VIEW · DRILL POINT'; }
+    else { const nT = 6; g.innerHTML = `<circle cx="400" cy="240" r="${wr}" fill="url(#gDark)"/>${Array.from({ length: nT }, (_, i) => `<path d="M400 ${240 - wr - 4} l14 22 h-22 z" fill="#E7B931" stroke="#9C7A12" transform="rotate(${i * 360 / nT} 400 240)"/>`).join('')}<circle cx="400" cy="240" r="${wr * .35}" fill="#5A6068"/><circle cx="400" cy="240" r="${wr * .12}" fill="#AD1423"/>`;
+      t.innerHTML = ''; q('cap').textContent = 'TOP VIEW · MILLING CUTTER'; } };
+  const loop = now => { if(!s.isConnected) return; const dt = Math.min(.05, (now - last) / 1000); last = now;
+    const vis = rpm > 0 ? .12 + 1.3 * Math.log10(Math.max(1, rpm)) / Math.log10(5000) : 0; ang = (ang + vis * 360 * dt * (RM() ? .2 : 1)) % 360; q('rot').setAttribute('transform', `rotate(${ang.toFixed(1)} 400 240)`);
+    q('blur').setAttribute('opacity', Math.min(.55, Math.max(0, (vis - .7) * .9)).toFixed(2)); q('blur').setAttribute('r', mode === 'turn' ? 160 : wr);
+    shown = ease(shown, rpm, .12); const ck = stage.querySelector('#clk'); if(ck) ck.textContent = fmtN(shown);
+    const ex = mode === 'turn' ? 400 + wr : 400 + wr * .7, ey = mode === 'turn' ? 236 : 240 - wr * .7;
+    if(rpm > 0 && !RM() && Math.random() < .5){ const c = ch.find(o => o.l <= 0); if(c){ Object.assign(c, { x: ex, y: ey, vx: 2 + Math.random() * 3, vy: -2 - Math.random() * 3, l: 1, r: Math.random() * 6 + 4 }); c.p.setAttribute('stroke', Math.random() < .5 ? '#5B8DB8' : '#C9A227'); } }
+    ch.forEach(o => { if(o.l <= 0){ o.p.setAttribute('d', ''); return; } o.x += o.vx; o.y += o.vy; o.vy += .22; o.l -= .025; o.p.setAttribute('d', `M${o.x.toFixed(1)} ${o.y.toFixed(1)} q ${o.r} ${-o.r} ${o.r * 1.6} 0 t ${o.r} ${o.r}`); o.p.setAttribute('opacity', Math.max(0, o.l).toFixed(2)); });
+    requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+  return { set(m, D, n){ const r2 = mode === 'turn' ? 46 + 64 * Math.min(D, 300) / 300 : 60 + 90 * Math.min(D, 125) / 125; if(m !== mode || Math.abs(r2 - wr) > .5){ mode = m; wr = r2; build(); } rpm = n; } };
+}
+
+/* ================= CALCULATORS ================= */
+const fmtN = (n, d = 0) => (isFinite(n) ? n : 0).toLocaleString('en-IN', { maximumFractionDigits: d, minimumFractionDigits: d });
+function fmtT(min){ if(!isFinite(min) || min <= 0) return '0 min'; if(min < 1) return Math.max(1, Math.round(min * 60)) + ' s'; const tot = Math.round(min), h = Math.floor(tot / 60), m = tot % 60; return h ? `${h} h ${String(m).padStart(2, '0')} min` : `${m} min`; }
+function tweenTo(el, to, fmt){ if(!el) return; const from = el.__v == null ? to : el.__v, t0 = performance.now(); el.__v = to;
+  const st = now => { const k = Math.min(1, (now - t0) / 500), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(from + (to - from) * e); if(k < 1 && el.isConnected) requestAnimationFrame(st); }; requestAnimationFrame(st); }
+// Catalogue figures (2026 catalogues; see data.js series key figures)
+const TAPER = [['N-Series', 3, 30, '±3° std · 15°/30° optional'], ['FDK LM', 3, 30, '±3° std · 15°/30° optional'], ['SF', 6, 6, '±6° / 80 mm, standard'], ['SFX', 6, 6, '±6° / 80 mm'], ['Premium', 0, 45, 'to 45° optional · PS-7755/7763'], ['Premium Servo', 0, 45, 'to 45° optional'], ['FDK-77160', 0, 45, 'to 45° optional']];
+const FIT = [['N-Series', 550, 450, 550, 380, 'max. job height'], ['Premium', 700, 600, 1600, 600, 'max. Z travel'], ['Super', 630, 800, 1200, 400, 'max. cutting thickness'], ['FZT', 800, 630, 1200, 0, ''], ['FDK LM', 800, 630, 1600, 0, ''], ['FDK-77100', 1200, 1000, 4000, 950, 'max. Z travel'], ['FDK-77160', 1800, 1600, 8000, 950, 'max. Z travel']]
+  .map(r => ({ n: r[0], x: r[1], y: r[2], kg: r[3], z: r[4], zl: r[5] }));
+const RPMR = [['Micromill™ turret mills', 70, 4620, 'mill'], ['All-geared vertical mills', 60, 1700, 'mill'], ['Universal knee mills', 60, 1700, 'mill'], ['FS / FQ precision lathes (B models)', 9, 1600, 'turn']];
+const seriesImg = n => { const s = (lineById('wire').series || []).find(x => x.n === n); return s && s.img; };
+const CICON = {
+  taper: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3l6 18M4 3h10M10 21h10"/></svg>',
+  cut: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>',
+  spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
+  fit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg>',
+  rpm: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 12l5-3M12 3v2M3 12h2M19 12h2"/></svg>',
+  calc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8 6.5h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h3.5"/></svg>'
+};
+const CALCS = [
+  { id: 'taper', name: 'Taper angle', desc: 'Wire cut · die clearance', scene: sceneTaper,
+    ctl: [['H', 'Job thickness', 'mm', 5, 400, 1, 80], ['th', 'Taper angle', '°', 0, 45, .5, 3], ['W', 'Profile size at the bottom', 'mm', 1, 300, 1, 20]],
+    run(v, sc){ const a = v.H * Math.tan(rad(v.th)), top = v.W + 2 * a; sc.set(v.H, v.th);
+      const caps = TAPER.map(r => { const ok = v.th <= r[2], std = v.th <= r[1]; return `<div class="cap2 ${ok ? 'ok' : 'no'}"><b>${esc(r[0])}</b><span>${esc(r[3])}</span><i>${ok ? (std ? '✓ standard' : '✓ option') : '—'}</i></div>`; }).join('');
+      const mx = Math.max(top, v.W), sb = 110 / mx, st = 110 / mx;
+      return { res: [['Offset per side', a, x => fmtN(x, x < 10 ? 2 : 1) + ' mm', 'a = H × tan θ'], ['Size at the top', top, x => fmtN(x, 2) + ' mm', `bottom ${fmtN(v.W)} + 2a`], ['Total difference', 2 * a, x => fmtN(x, 2) + ' mm', 'top − bottom']],
+        extra: `<div class="tvw"><svg viewBox="0 0 140 140"><rect x="${70 - top * st / 2}" y="${70 - top * st / 2}" width="${top * st}" height="${top * st}" fill="rgba(173,20,35,.08)" stroke="#AD1423" stroke-width="2"/><rect x="${70 - v.W * sb / 2}" y="${70 - v.W * sb / 2}" width="${v.W * sb}" height="${v.W * sb}" fill="#EAF3FA" stroke="#3D6E99" stroke-width="2"/></svg><div><b style="color:var(--red)">Top ${fmtN(top, 2)} mm</b><b style="color:#3D6E99">Bottom ${fmtN(v.W)} mm</b><small>Opening widens towards the top — typical die clearance.</small></div></div>
+          <div class="flbl">Berlin machines for ${fmtN(v.th, 1)}° · 2026 catalogues</div><div class="caps2">${caps}</div><p class="cnote">Taper figures from the 2026 catalogues. Confirm the exact model and thickness limits with Berlin before quoting.</p>` }; } },
+  { id: 'cut', name: 'Cutting time', desc: 'Wire cut · main cut', scene: sceneCut,
+    ctl: [['L', 'Cutting length (profile perimeter)', 'mm', 10, 5000, 10, 400], ['H', 'Job thickness', 'mm', 5, 400, 1, 50], ['v', 'Cutting speed', 'mm²/min', 20, 300, 5, 100]],
+    pre: { v: [['HYPER · max. 280–300', 300], ['SF · max. ≥ 200', 200], ['SFX · max. ≥ 180', 180]] },
+    run(v, sc){ const A = v.L * v.H, min = A / v.v; sc.set(min);
+      return { res: [['Cutting area', A / 100, x => fmtN(x, 0) + ' cm²', `${fmtN(v.L)} mm × ${fmtN(v.H)} mm`], ['Main-cut time', min, fmtT, `at ${fmtN(v.v)} mm²/min`], ['Cut per hour', v.v * 60 / 100, x => fmtN(x, 0) + ' cm²/h', 'area cut in one hour']],
+        extra: `<p class="cnote">Presets are the <b>maximum</b> cutting speeds in the 2026 catalogues. Real speed is lower and depends on material, thickness, wire and the finish required — skim cuts for finish add time. Use a conservative speed when quoting.</p>` }; } },
+  { id: 'spark', name: 'Spark EDM time', desc: 'Cavity roughing', scene: sceneSpark,
+    ctl: [['L', 'Cavity length', 'mm', 1, 500, 1, 60], ['W', 'Cavity width', 'mm', 1, 500, 1, 40], ['D', 'Cavity depth', 'mm', .5, 200, .5, 20], ['r', 'Metal removal rate', 'mm³/min', 10, 700, 10, 200]],
+    pre: { r: [['ZNC · up to 700 (100 A)', 700]] },
+    run(v, sc){ const V = v.L * v.W * v.D, min = V / v.r; sc.set(Math.max(v.L, v.W), v.D, min);
+      return { res: [['Metal to remove', V / 1000, x => fmtN(x, 1) + ' cm³', `${fmtN(v.L)} × ${fmtN(v.W)} × ${fmtN(v.D, 1)} mm`], ['Roughing time', min, fmtT, `at ${fmtN(v.r)} mm³/min`], ['Depth per hour', v.D / Math.max(min / 60, 1e-9), x => fmtN(x, 1) + ' mm/h', 'average sinking']],
+        extra: `<p class="cnote">700 mm³/min is the maximum processing speed of the ZNC range with the 100 A generator (2026 catalogue). Finishing passes remove far less per minute, so total time is longer. Treat this as a roughing estimate.</p>` }; } },
+  { id: 'fit', name: 'Will it fit?', desc: 'Wire cut · table & weight', scene: sceneFit,
+    ctl: [['L', 'Profile length', 'mm', 10, 2000, 5, 500], ['W', 'Profile width', 'mm', 10, 2000, 5, 400], ['T', 'Job thickness', 'mm', 5, 1000, 5, 150], ['kg', 'Job weight', 'kg', 1, 8000, 5, 300]],
+    run(v, sc, F){ const chk = m => { const xy = (v.L <= m.x && v.W <= m.y) || (v.L <= m.y && v.W <= m.x), kg = v.kg <= m.kg, z = !m.z || v.T <= m.z; return { xy, kg, z, all: xy && kg && z }; };
+      const R = FIT.map(m => ({ m, c: chk(m) })), first = R.find(r => r.c.all); let sel = R.find(r => r.m.n === F.sel) || first || R[R.length - 1]; F.sel = sel.m.n;
+      sc.set(Object.assign({ img: seriesImg(sel.m.n) }, sel.m), v.L, v.W, sel.c.all);
+      const list = R.map(r => `<button class="cap2 ${r.c.all ? 'ok' : 'no'}${r === sel ? ' sel' : ''}" data-fit="${esc(r.m.n)}"><b>${esc(r.m.n)}</b><span>${r.m.x} × ${r.m.y} mm · ${fmtN(r.m.kg)} kg${r.m.z ? ` · ${r.m.z} mm ${esc(r.m.zl)}` : ''}</span><i>${r.c.all ? '✓ fits' : !r.c.xy ? '✗ size' : !r.c.kg ? '✗ weight' : '✗ height'}</i></button>`).join('');
+      const n = R.filter(r => r.c.all).length;
+      return { res: [['Series that fit', n, x => Math.round(x) + ' of ' + FIT.length, first ? 'smallest: ' + first.m.n : 'ask Berlin for options'], ['Profile area', v.L * v.W / 1e4, x => fmtN(x, 1) + ' dm²', `${fmtN(v.L)} × ${fmtN(v.W)} mm`], ['Job weight', v.kg, x => fmtN(x) + ' kg', `thickness ${fmtN(v.T)} mm`]],
+        extra: `<div class="flbl">Wire cut series · largest model of each · tap to view</div><div class="caps2">${list}</div><p class="cnote">Checks the profile against X–Y table travel, the weight against max. workpiece and, where listed, the thickness against job height or Z travel — figures for the largest model in each series, from the 2026 catalogues.</p>` }; } },
+  { id: 'rpm', name: 'Spindle speed', desc: 'Turning · drilling · milling', scene: sceneRpm,
+    ctl: [['D', 'Diameter', 'mm', 1, 800, 1, 50], ['vc', 'Cutting speed', 'm/min', 5, 400, 1, 25]],
+    pre: { vc: [['Mild steel · HSS 25', 25], ['Mild steel · carbide 150', 150], ['Cast iron · HSS 20', 20], ['Tool steel · carbide 90', 90], ['Aluminium · HSS 90', 90]] },
+    modes: [['turn', 'Turning'], ['drill', 'Drilling'], ['mill', 'Milling']],
+    run(v, sc, F){ const n = 1000 * v.vc / (Math.PI * v.D); sc.set(F.mode, v.D, n);
+      const rel = RPMR.filter(r => r[3] === F.mode), chips = rel.map(r => { const ok = n >= r[1] && n <= r[2]; return `<div class="cap2 ${ok ? 'ok' : 'no'}"><b>${esc(r[0])}</b><span>${fmtN(r[1])}–${fmtN(r[2])} rpm</span><i>${ok ? '✓ in range' : n > r[2] ? 'above max.' : 'below min.'}</i></div>`; }).join('');
+      return { res: [['Spindle speed', n, x => fmtN(x) + ' rpm', 'n = 1000 × Vc ÷ (π × D)'], ['Surface speed', v.vc, x => fmtN(x) + ' m/min', 'at the cutting edge'], ['Per second', n / 60, x => fmtN(x, 1) + ' rev/s', '']],
+        extra: `${rel.length ? `<div class="flbl">Berlin spindle ranges · 2026 catalogues</div><div class="caps2">${chips}</div>` : ''}<p class="cnote">Cutting-speed presets are typical starting points, not Berlin figures — always check the tool maker’s chart for your tool and material.</p>` }; } }
+];
+let CALC_ID = 'taper';
+ROUTES.calc = id => { const c = CALCS.find(x => x.id === id) || CALCS.find(x => x.id === CALC_ID) || CALCS[0]; CALC_ID = c.id;
+  return `<div class="sec" style="margin-top:0"><h2 class="disp" style="font-size:44px">Calculators</h2><span class="mono">Live · works offline</span></div>
+  <div class="ctabs">${CALCS.map(x => `<a href="#calc/${x.id}" class="ctab${x === c ? ' on' : ''}">${CICON[x.id]}<b>${esc(x.name)}</b><small>${esc(x.desc)}</small></a>`).join('')}</div>
+  <div class="cwrap"><div class="cstage" id="cst"></div>
+    <div class="box cpanel">${c.modes ? `<div class="seg" id="cmode" style="margin-bottom:14px">${c.modes.map(m => `<button data-m="${m[0]}">${m[1]}</button>`).join('')}</div>` : ''}
+      ${c.ctl.map(k => `<div class="ctl"><label for="c_${k[0]}">${esc(k[1])}</label><div class="crow"><input type="range" id="r_${k[0]}" min="${k[3]}" max="${k[4]}" step="${k[5]}" value="${k[6]}"><div class="cnum"><input class="inp" id="c_${k[0]}" inputmode="decimal" value="${k[6]}"><span>${esc(k[2])}</span></div></div>
+        ${c.pre && c.pre[k[0]] ? `<div class="chips pre">${c.pre[k[0]].map(p => `<button class="chip" data-pre="${k[0]}|${p[1]}">${esc(p[0])}</button>`).join('')}</div>` : ''}</div>`).join('')}
+      <div class="cres" id="cres">${'<div class="rc"><span></span><b></b><small></small></div>'.repeat(3)}</div><div id="cex"></div>
+      ${c.id === 'taper' ? `<button class="pill" id="cdemo">${I.play} Auto demo</button>` : ''}</div></div>`; };
+AFTER.calc = id => { const c = CALCS.find(x => x.id === CALC_ID); const sc = c.scene($('#cst')); const F = { mode: c.modes ? c.modes[0][0] : '', sel: '' };
+  const val = () => Object.fromEntries(c.ctl.map(k => { let n = parseFloat(String($('#c_' + k[0]).value).replace(',', '.')); if(!isFinite(n) || n <= 0) n = k[6]; return [k[0], Math.min(k[4] * 5, n)]; }));
+  const run = () => { const out = c.run(val(), sc, F); $$('#cres .rc').forEach((el, i) => { const r = out.res[i]; if(!r){ el.hidden = true; return; } $('span', el).textContent = r[0]; tweenTo($('b', el), r[1], r[2]); $('small', el).textContent = r[3] || ''; });
+    $('#cex').innerHTML = out.extra || ''; $$('#cex [data-fit]').forEach(b => b.onclick = () => { F.sel = b.dataset.fit; run(); });
+    $$('#cmode [data-m]').forEach(b => b.classList.toggle('on', b.dataset.m === F.mode)); };
+  const halt = () => { F.sel = ''; const dm = $('#cdemo'); if(dm && dm.classList.contains('red')){ dm.classList.remove('red'); dm.lastChild.textContent = ' Auto demo'; } };
+  c.ctl.forEach(k => { const r = $('#r_' + k[0]), n = $('#c_' + k[0]);
+    r.oninput = () => { halt(); n.value = r.value; run(); }; n.oninput = () => { halt(); const x = parseFloat(n.value); if(isFinite(x)) r.value = x; run(); }; });
+  $$('[data-pre]').forEach(b => b.onclick = () => { halt(); const [k, x] = b.dataset.pre.split('|'); $('#c_' + k).value = x; $('#r_' + k).value = x; run(); });
+  $$('#cmode [data-m]').forEach(b => b.onclick = () => { F.mode = b.dataset.m; run(); });
+  const dm = $('#cdemo'); if(dm) dm.onclick = () => { const going = dm.classList.toggle('red'); sc.demo(going); dm.lastChild.textContent = going ? ' Stop demo' : ' Auto demo'; if(!going) run(); };
+  run();
+};
+
+/* ================= EXPO MODE (bright attract loop) ================= */
 let ATT = null;
+function expoSlides(){
+  const seen = new Set(), cap = { wire: 6, spark: 2, config: 3, drill: 2, rdrill: 2, grind: 1, cut: 1, turn: 2, mill: 2 };
+  const pools = Object.keys(cap).map(id => { const l = lineById(id); return l ? l.series.filter(s => s.img && !seen.has(s.img) && seen.add(s.img)).slice(0, cap[id]).map(s => ({ t: 'm', l, s })) : []; });
+  const ms = []; for(let r = 0; pools.some(p => p.length); r++) pools.forEach(p => { if(p.length) ms.push(p.shift()); });
+  const out = []; ms.forEach((m, i) => { out.push(m); if(i === 3) out.push({ t: 'taper' }); if(i === 8) out.push({ t: 'service' }); if(i === 13) out.push({ t: 'clients' }); });
+  out.push({ t: 'qr' }); return out;
+}
+function expoSlide(x){
+  const info = (kick, h, p, extra = '') => `<div class="info"><div class="kick"><i></i>${kick}</div><h2>${h}</h2>${p ? `<p>${p}</p>` : ''}${extra}</div>`;
+  if(x.t === 'm'){ const k = (x.s.k || []).slice(0, 3);
+    return `<div class="xs m" data-d="6500" ${x.l.div === 'edm' ? 'data-edm="1"' : ''}><div class="wipe"></div><div class="stage"><div class="disc"></div><div class="ring"></div><img src="${x.s.img}" alt=""><div class="floor"></div></div>
+      ${info(esc(x.l.t), esc(x.s.n), esc(x.s.tag), `<div class="kc">${k.map(c => `<div><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div>`).join('')}</div>`)}</div>`; }
+  if(x.t === 'taper') return `<div class="xs t" data-d="11000"><div class="wipe"></div><div class="tstage"></div>${info('Wire cut · taper cutting', 'Tapers up to 45°', '±3° standard on N-Series and FDK LM, 15°/30° optional — up to 45° optional on Premium PS-7755/7763 and FDK-77160.')}</div>`;
+  if(x.t === 'service') return `<div class="xs m sv" data-d="7000"><div class="wipe"></div><div class="stage"><div class="disc"></div><div class="ring"></div><img src="img/mascot.webp" alt=""><div class="floor"></div></div>
+    ${info('After-sales service', 'Uptime is the product', esc(K.company.stations), `<div class="kc">${K.company.stats.slice(0, 3).map(s => `<div><b data-cnt="${esc(s[0])}">${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</div>`)}</div>`;
+  if(x.t === 'clients') return `<div class="xs m cl" data-d="7000"><div class="wipe"></div><div class="stage"><div class="disc"></div><img src="img/clients.webp" alt=""></div>${info('Trusted by', 'Our customers', '')}</div>`;
+  return `<div class="xs m qr" data-d="8000"><div class="wipe"></div><div class="stage"><div class="disc"></div><div class="ring"></div><div class="qcard"><img src="img/qr-whatsapp.svg" alt="WhatsApp QR code"><span>Scan with your phone camera</span></div></div>
+    ${info('Talk to us', 'Chat with Berlin on WhatsApp', `${esc(K.company.phone)} · ${esc(K.company.email)}<br>${esc(K.company.web)}`)}</div>`;
+}
 function attract(){
-  if(ATT) return; const d = document.createElement('div'); d.className = 'attract'; ATT = d;
-  const slides = K.lines.map(l => `<div class="sl"><div class="tx"><div class="mono" style="color:#ff8a95">${esc(l.t)}</div><div class="w disp">${l.word}</div><h2>${esc(l.head)}</h2><p>${esc(l.lead)}</p>
-    <div class="st">${l.stats.slice(0, 3).map(s => `<div><b>${esc(s[0])} <small style="font-size:.5em">${esc(s[1])}</small></b><span>${esc(s[2])}</span></div>`).join('')}</div></div><div class="im"><img src="${l.img}" alt=""></div></div>`);
-  slides.push(`<div class="sl"><div class="tx"><div class="mono" style="color:#ff8a95">After-sales service</div><div class="w disp" style="font-size:clamp(60px,10vw,150px)">UPTIME</div><h2>is the product.</h2><p>Installed, commissioned and supported by Berlin’s own field engineers. ${esc(K.company.stations)}.</p>
-    <div class="st">${K.company.stats.slice(0, 3).map(s => `<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</div></div><div class="im"><img src="img/mascot.webp" alt="" style="object-fit:contain"></div></div>`);
-  d.innerHTML = `<img class="brand" src="img/logo-wordmark.webp" alt="">${slides.join('')}<div class="touch">TOUCH TO EXPLORE</div><div class="bar"></div>`;
+  if(ATT) return; const S = expoSlides(), d = document.createElement('div'); d.className = 'attract x2'; ATT = d;
+  d.innerHTML = `<div class="xbg"><i class="o1"></i><i class="o2"></i><i class="o3"></i></div><img class="brand" src="img/logo-wordmark.webp" alt=""><div class="touch"><i></i>Touch to explore</div>
+    ${S.map(expoSlide).join('')}<canvas class="xsp"></canvas><div class="prog">${S.map(() => '<i><b></b></i>').join('')}</div>`;
   document.body.appendChild(d); if(d.requestFullscreen) d.requestFullscreen().catch(() => {});
-  const ss = $$('.sl', d); let i = 0; ss[0].classList.add('on');
-  const t = setInterval(() => { ss[i].classList.remove('on'); i = (i + 1) % ss.length; ss[i].classList.add('on'); }, 7000);
-  const exit = () => { clearInterval(t); d.remove(); ATT = null; if(document.fullscreenElement) document.exitFullscreen().catch(() => {}); location.hash = '#home'; armIdle(); };
+  const sl = $$('.xs', d), pr = $$('.prog i', d), cv = $('.xsp', d), ctx = cv.getContext('2d'); let i = -1, T = null, P = [], edm = false, live = true;
+  const fit = () => { cv.width = innerWidth; cv.height = innerHeight; }; fit(); addEventListener('resize', fit);
+  const go = n => { clearTimeout(T); if(i >= 0){ const o = sl[i]; o.classList.remove('on'); o.classList.add('off'); setTimeout(() => o.classList.remove('off'), 1100); pr[i].classList.remove('cur'); pr[i].classList.add('done'); }
+    i = n % sl.length; if(i === 0) pr.forEach(p => p.className = ''); const s = sl[i], dur = +s.dataset.d || 6500; s.classList.add('on'); pr[i].style.setProperty('--d', dur + 'ms'); pr[i].classList.add('cur'); edm = !!s.dataset.edm;
+    if(s.classList.contains('t') && !s.__sc){ s.__sc = sceneTaper($('.tstage', s), { demo: true, H: 80, max: 30 }); }
+    $$('[data-cnt]', s).forEach(b => { const m = b.dataset.cnt.match(/^(\d+)(.*)$/); if(m){ b.__v = 0; tweenTo(b, +m[1], x => Math.round(x) + m[2]); } });
+    T = setTimeout(() => go(i + 1), dur); };
+  const tick = () => { if(!live) return; ctx.clearRect(0, 0, cv.width, cv.height);
+    if(edm && !RM()){ const st = $('.xs.on .stage img', d); if(st){ const r = st.getBoundingClientRect(); if(Math.random() < .55){ const x = r.left + r.width * (.42 + Math.random() * .16), y = r.top + r.height * (.5 + Math.random() * .12); for(let k = 0; k < 5; k++) P.push({ x, y, vx: (Math.random() - .5) * 7, vy: -Math.random() * 7 - 1.5, l: 1 }); } } }
+    P = P.filter(p => p.l > 0); P.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .32; p.l -= .03; ctx.strokeStyle = `rgba(${242},${(90 + p.l * 120) | 0},${(40 + p.l * 40) | 0},${p.l})`; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.vx * 1.8, p.y - p.vy * 1.8); ctx.stroke(); });
+    requestAnimationFrame(tick); };
+  go(0); tick();
+  const exit = () => { live = false; clearTimeout(T); removeEventListener('resize', fit); d.remove(); ATT = null; if(document.fullscreenElement) document.exitFullscreen().catch(() => {}); location.hash = '#home'; armIdle(); };
   d.addEventListener('pointerdown', exit, { once: true });
 }
+
+I.calc = CICON.calc;
+
 let idleT = null;
 function armIdle(){ clearTimeout(idleT); const m = store.get('idle', 3); if(m > 0) idleT = setTimeout(() => { if(!$('.lock') && !$('.viewer') && !$('.sheet') && !$('.cam') && !$('.photov') && !window.VDIRTY) attract(); else armIdle(); }, m * 60000); }
 ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(ev => window.addEventListener(ev, () => { if(!ATT) armIdle(); }, { passive: true }));
