@@ -1,0 +1,17 @@
+{
+  "name": "Berlin Machineries · Sales & Expo Kit",
+  "short_name": "Berlin Kit",
+  "description": "Berlin Machineries 2026 catalogues, machines, industries and answers — for the sales team and expos.",
+  "id": "./",
+  "start_url": "./index.html#home",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F4F4F2",
+  "theme_color": "#F4F4F2",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

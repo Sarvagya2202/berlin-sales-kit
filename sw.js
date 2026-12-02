@@ -1,0 +1,11 @@
+/* Berlin Expo Kit service worker */
+const V = '3ee46846b6', SHELL = 'kit-shell-' + V, MEDIA = 'kit-media';
+const CORE = ["./", "./index.html", "./app.css?v=2", "./app.js?v=2", "./data.js?v=2", "./search.js?v=2", "./manifest.webmanifest", "./fonts/archivo.woff2", "./fonts/inter.woff2", "./apple-touch-icon.png", "./icon-192.png", "./img/bm-single.webp", "./img/bm-twin.webp", "./img/clients.webp", "./img/conv-column-drill.webp", "./img/conv-flg-1.webp", "./img/conv-lathe-premium.webp", "./img/conv-radial-a.webp", "./img/conv-radial-z3050.webp", "./img/conv-ram-mill.webp", "./img/conv-saw-1.webp", "./img/conv-surface-grinder.webp", "./img/conv-turret-mill.webp", "./img/d-cnc-photo.webp", "./img/d-znc.webp", "./img/h45.webp", "./img/hy-fdk77100.webp", "./img/inst-1.webp", "./img/inst-2.webp", "./img/logo-shield.webp", "./img/logo-wordmark.webp", "./img/mascot.webp", "./img/part-cavity.webp", "./img/part-four-cavity.webp", "./img/part-rib-cavity.webp", "./img/part-split-mould.webp", "./img/s-znc.webp", "./img/w-fdk7745lm.webp", "./img/w-fzt.webp", "./img/w-hyper.webp", "./img/w-mega77160.webp", "./img/w-nseries.webp", "./img/w-premium.webp", "./img/w-pservo.webp", "./img/w-sf-photo.webp", "./img/w-sf.webp", "./img/w-super.webp"];
+self.addEventListener('install', e => { e.waitUntil(caches.open(SHELL).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('kit-shell-') && k !== SHELL).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener('fetch', e => {
+  const r = e.request; if (r.method !== 'GET') return; const u = new URL(r.url); if (u.origin !== location.origin) return;
+  if (r.mode === 'navigate') { e.respondWith(fetch(r).then(x => { const c = x.clone(); caches.open(SHELL).then(k => k.put('./index.html', c)); return x; }).catch(() => caches.match('./index.html'))); return; }
+  const media = /\/(pages|pdf|ocr)\//.test(u.pathname);
+  e.respondWith(caches.match(r).then(hit => hit || fetch(r).then(x => { if (x.ok && media) { const c = x.clone(); caches.open(MEDIA).then(k => k.put(r, c)); } return x; })));
+});
