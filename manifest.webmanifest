@@ -1,7 +1,7 @@
 {
-  "name": "Berlin Machineries · Sales & Expo Kit",
+  "name": "Berlin Machineries · Sales Kit",
   "short_name": "Berlin Kit",
-  "description": "Berlin Machineries 2026 catalogues, machines, industries and answers — for the sales team and expos.",
+  "description": "Berlin Machineries 2026 catalogues, machines, customer meetings and quotations — for the sales team, at every meeting and expo.",
   "id": "./",
   "start_url": "./index.html#home",
   "scope": "./",

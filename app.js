@@ -1,4 +1,5 @@
-/* Berlin Expo Kit — iPad sales & showcase app. No prices, no internal data. */
+/* Berlin Sales Kit — showcase, customer meetings, quotations and PDF sharing.
+   The public site carries no prices: the price book, customers and quotations live only on each device. */
 (() => {
 'use strict';
 const K = window.KIT, IDX = window.IDX || {}, OBJ = window.OBJ || [];
@@ -33,6 +34,22 @@ const I = {
   lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
   gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>'
 };
+Object.assign(I, {
+  brief: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>',
+  users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2a5 5 0 0 1 6 4.8"/></svg>',
+  meet: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 4.5h11v8.5H8l-3 3v-3H3z"/><path d="M14 9h7v8h-2v3l-3-3h-5v-4"/></svg>',
+  more: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
+  quote: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5"/><path d="M9.5 11h5M9.5 13.6h5M12 11c2 0 2 3.6-.5 3.6H10l3.6 3.9"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
+  trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',
+  copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"/></svg>',
+  mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/></svg>',
+  up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>',
+  down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+  eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'
+});
 const toast = t => { $$('.toast').forEach(e => e.remove()); const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); };
 
 /* ================= PIN LOCK (soft lock for the sales team) ================= */
@@ -40,7 +57,7 @@ async function sha(s){ const b = await crypto.subtle.digest('SHA-256', new TextE
 function lockScreen(){
   return new Promise(res => {
     const d = document.createElement('div'); d.className = 'lock'; let v = '';
-    d.innerHTML = `<div class="l"><img src="img/logo-wordmark.webp" alt="Berlin Machineries" style="height:54px"><div class="mono">Sales &amp; Expo Kit · enter team PIN</div><div class="dots">${'<i></i>'.repeat(6)}</div>
+    d.innerHTML = `<div class="l"><img src="img/logo-wordmark.webp" alt="Berlin Machineries" style="height:54px"><div class="mono">Sales Kit · enter team PIN</div><div class="dots">${'<i></i>'.repeat(6)}</div>
       <div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9, '', 0, '⌫'].map(n => n === '' ? '<span></span>' : `<button data-k="${n}">${n}</button>`).join('')}</div><div class="mono">${esc(K.company.tagline)}</div></div>
       <div class="r"><div class="disp">Advanced<br>EDM &amp;<br>Conven&shy;tional</div></div>`;
     document.body.appendChild(d);
@@ -59,22 +76,28 @@ function lockScreen(){
 }
 
 /* ================= SHELL ================= */
-const NAV = [['home', 'Showcase', 'home'], ['machines', 'Machines', 'grid'], ['cats', 'Catalogues', 'book'], ['ind', 'Industries', 'factory'], ['finder', 'Finder', 'target'], ['calc', 'Calculate', 'calc'], ['answers', 'Answers', 'chat'], ['visitors', 'Visitors', 'user']];
+const NAV = [['home', 'Showcase', 'home'], ['machines', 'Machines', 'grid'], ['cats', 'Catalogues', 'book'], ['ind', 'Industries', 'factory'], ['finder', 'Finder', 'target'], ['calc', 'Calculate', 'calc'], ['answers', 'Answers', 'chat'], ['desk', 'Sales desk', 'brief']];
+const TABS = [['home', 'Showcase', 'home'], ['machines', 'Machines', 'grid'], ['cats', 'Catalogues', 'book'], ['desk', 'Desk', 'brief'], ['more', 'More', 'more']];
 function shell(){
   document.body.insertAdjacentHTML('afterbegin', `<header class="top"><a href="#home"><img class="logo" src="img/logo-wordmark.webp" alt="Berlin Machineries"></a>
-    <nav class="nav">${NAV.map(n => `<a href="#${n[0]}" data-n="${n[0]}">${n[1]}</a>`).join('')}</nav>
-    <div class="tact"><button class="pill red" id="bExpo" title="Expo mode — attract loop">${I.play}<span>Expo</span></button><a class="icon" href="#settings" title="Settings">${I.gear}</a></div></header>
-    <main id="main"></main><nav class="tabbar">${NAV.map(n => `<a href="#${n[0]}" data-n="${n[0]}">${I[n[2]]}${n[1]}</a>`).join('')}</nav>`);
+    <nav class="nav">${NAV.map(n => `<a href="#${n[0]}" data-n="${n[0]}" class="${n[0] === 'desk' ? 'dk' : ''}">${n[1]}${n[0] === 'desk' ? '<i class="nb" data-due hidden></i>' : ''}</a>`).join('')}</nav>
+    <div class="tact"><button class="pill meetb" data-meetbtn title="Start a customer meeting">${I.meet}<span>Meeting</span></button><button class="pill" id="bExpo" title="Showcase loop — full-screen attract mode">${I.play}<span>Expo</span></button><button class="me" data-me title="Profile & settings"></button></div></header>
+    <main id="main"></main><nav class="tabbar">${TABS.map(n => n[0] === 'more' ? `<a href="#" data-more>${I.more}${n[1]}</a>` : `<a href="#${n[0]}" data-n="${n[0]}">${I[n[2]]}${n[1]}${n[0] === 'desk' ? '<i class="nb" data-due hidden></i>' : ''}</a>`).join('')}</nav>`);
   $('#bExpo').onclick = () => attract();
+  $$('[data-meetbtn]').forEach(b => b.onclick = () => MEET.get() ? meetEnd() : meetStart());
+  $$('[data-me]').forEach(b => b.onclick = () => meMenu());
+  $$('[data-more]').forEach(b => b.onclick = e => { e.preventDefault(); moreSheet(); });
+  paintMe(); paintMeet();
 }
 const ROUTES = {};
 function route(){
   const h = decodeURIComponent((location.hash || '#home').slice(1)); const [v, ...a] = h.split('/');
   const fn = ROUTES[v] || ROUTES.home; const main = $('#main');
   main.innerHTML = `<div class="view">${fn(...a)}</div>`;
-  const sec = { line: 'machines', ind: 'ind' }[v] || v;
+  const sec = { line: 'machines', ind: 'ind', customers: 'desk', visitors: 'desk', quotes: 'desk', quote: 'desk' }[v] || v;
   $$('[data-n]').forEach(x => x.classList.toggle('on', x.dataset.n === sec));
   window.scrollTo(0, 0); (AFTER[v] || (() => {}))(...a);
+  if(v === 'line' && a[0] && lineById(a[0])) meetTrack('lines', a[0]); paintDue();
 }
 const AFTER = {};
 
@@ -134,7 +157,7 @@ ROUTES.line = id => {
   const pg = (c, p) => c || l.cat[0];
   return `<a class="back" href="#machines">${I.l} All machines</a>
   <section class="lhero ${l.div}"><div class="a"><div class="mono">${esc(l.t)}</div><div class="w disp">${l.word}</div><h1>${esc(l.head)}</h1><p class="lead">${esc(l.lead)}</p>
-    <div class="btnrow" style="margin-top:auto">${l.cat.map(c => `<button class="pill dark" data-view="${c}|1">${I.book} ${esc(catById(c).t)}</button>`).join('')}<button class="pill" data-share="${l.cat.join(',')}">${I.share} Share</button></div></div>
+    <div class="btnrow" style="margin-top:auto">${l.cat.map(c => `<button class="pill dark" data-view="${c}|1">${I.book} ${esc(catById(c).t)}</button>`).join('')}<button class="pill" data-share="${l.cat.join(',')}">${I.wa} Send PDF</button></div></div>
     <div class="b"><img src="${l.img}" alt=""></div></section>
   <div class="kstats">${l.stats.map(s => `<div><b>${esc(s[0])}<small>${esc(s[1])}</small></b><span>${esc(s[2])}</span></div>`).join('')}</div>
   <div class="sec"><h2 class="disp">Series</h2><span class="mono">Tap for details</span></div>
@@ -147,15 +170,15 @@ ROUTES.line = id => {
   <p class="foot">${esc(K.company.disclaimer)}</p>`;
 };
 function seriesSheet(lid, i){
-  const l = lineById(lid), s = l.series[+i], c = s.c || l.cat[0];
+  const l = lineById(lid), s = l.series[+i], c = s.c || l.cat[0]; meetTrack('lines', lid); meetTrack('series', lid + '|' + i);
   const d = document.createElement('div'); d.className = 'sheet';
   d.innerHTML = `<div class="in"><div class="grab"></div><div class="sd"><div class="pic">${s.img ? `<img src="${s.img}" alt="">` : `<img src="${pageImg(c, s.p)}" alt="">`}</div>
     <div><div class="mono">${esc(l.t)}</div><h2 class="disp">${esc(s.n)}</h2><div class="red" style="font-weight:700">${esc(s.tag)}</div><div class="mono" style="margin:6px 0 10px">${esc(s.models)}</div>
     <div class="k2">${s.k.map(k => `<div><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('')}</div>
     <ul class="tick">${s.pts.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
-    <div class="btnrow"><button class="pill dark" data-view="${c}|${s.p}">${I.book} Catalogue page ${s.p}</button>${(s.more || []).map(m => `<button class="pill" data-view="${c}|${m[1]}">${esc(m[0])} · p.${m[1]}</button>`).join('')}<button class="pill" data-sharepage="${c}|${s.p}|${esc(s.n)}">${I.share} Share</button></div>
+    <div class="btnrow"><button class="pill dark" data-view="${c}|${s.p}">${I.book} Catalogue page ${s.p}</button>${(s.more || []).map(m => `<button class="pill" data-view="${c}|${m[1]}">${esc(m[0])} · p.${m[1]}</button>`).join('')}<button class="pill" data-sharepage="${c}|${s.p}|${esc(s.n)}">${I.wa} Send PDF</button><button class="pill red" data-qadd="${lid}|${i}">${I.quote} Quotation</button></div>
     <p class="mono" style="margin-top:14px;text-transform:none;letter-spacing:0">Source: ${esc(catById(c).t)} catalogue 2026, page ${s.p}. Final figures are confirmed in the quotation.</p></div></div></div>`;
-  d.addEventListener('click', e => { if(e.target === d) d.remove(); });
+  d.addEventListener('click', e => { if(e.target === d || e.target.closest('[data-qadd]')) d.remove(); });
   let y0 = null; const inr = $('.in', d);
   inr.addEventListener('touchstart', e => { y0 = inr.scrollTop <= 0 ? e.touches[0].clientY : null; }, { passive: true });
   inr.addEventListener('touchend', e => { if(y0 != null && e.changedTouches[0].clientY - y0 > 90) d.remove(); }, { passive: true });
@@ -169,7 +192,7 @@ ROUTES.cats = () => {
   return `<div class="sec" style="margin-top:0"><h2 class="disp" style="font-size:44px">Catalogues</h2>
     <div class="btnrow" style="margin:0"><button class="pill ${SEL ? 'red' : ''}" id="bSel">${I.share} ${SEL ? 'Cancel' : 'Send a pack'}</button><button class="pill" id="bOff">${I.dl} Save for offline</button></div></div>
   <div class="tabs2">${[['all', 'All'], ['edm', 'Advanced EDM'], ['conv', 'Conventional'], ['ctrl', 'Control manuals']].map(f => `<button class="chip ${LIBF === f[0] ? 'on' : ''}" data-f="${f[0]}">${f[1]}</button>`).join('')}</div>
-  ${SEL ? '<p class="note">Tap the catalogues to send, then press <b>Send</b>. The customer receives download links.</p>' : ''}
+  ${SEL ? '<p class="note">Tap the catalogues to send, then press <b>Send</b>. They go as PDF files on WhatsApp, with a formal message.</p>' : ''}
   ${[['edm', 'Advanced EDM'], ['conv', 'Conventional machinery'], ['ctrl', 'Control manuals']].filter(g => list.some(c => c.div === g[0])).map(g => `<h3 class="mono" style="margin:18px 0 10px">${g[1]}</h3><div class="lib ${g[0] === 'edm' ? 'wide' : ''} ${SEL ? 'selmode' : ''}">${list.filter(c => c.div === g[0]).map(c => { const ix = IDX[c.id] || {}; const man = isManual(c.id);
     return `<div class="cat ${SEL && SEL.has(c.id) ? 'sel' : ''}" data-cat="${c.id}"><span class="tick">✓</span><button class="cv ${ix.w > ix.h ? 'land' : ''}" data-open="${c.id}" style="width:100%">${man ? `<div class="man"><span>${esc(c.word)}</span><small>${esc(c.t)}</small></div>` : `<img src="${pageImg(c.id, 1, 1)}" alt="" loading="lazy">`}</button>
       <div class="ti">${esc(c.t)}</div><div class="vo">${esc(c.vol)} · ${ix.n || ''} pages · ${ix.mb || ''} MB</div>
@@ -182,31 +205,17 @@ AFTER.cats = () => {
   $('#bOff').onclick = () => offline();
   const bs = $('#bSend'); if(bs) bs.onclick = () => { if(!SEL.size){ toast('Select at least one catalogue'); return; } sendPack([...SEL]); };
 };
-function sendPack(ids, to){
-  const me = store.get('me', {});
-  const txt = `Berlin Machineries — catalogues as discussed:\n\n${ids.map(id => `• ${catById(id).t}: ${absUrl(pdfUrl(id))}`).join('\n')}\n\n${me.name ? me.name + ' · ' + (me.phone || '') + '\n' : ''}${K.company.phone} · ${K.company.email}\n${K.company.web}`;
-  const d = document.createElement('div'); d.className = 'sheet';
-  d.innerHTML = `<div class="in" style="max-width:720px"><div class="grab"></div><h2 class="disp" style="font-size:30px;margin:0 0 6px">Send catalogues</h2><p class="mono" style="text-transform:none;letter-spacing:0">${ids.length} catalogue${ids.length > 1 ? 's' : ''}</p>
-    <label style="display:block;margin:12px 0 6px;font-weight:650">Customer WhatsApp number (optional)</label><input class="inp" id="pkPh" inputmode="tel" placeholder="e.g. 98xxxxxxxx" value="${esc(to || '')}" style="width:100%">
-    <textarea class="inp" id="pkTx" rows="9" style="width:100%;margin-top:12px">${esc(txt)}</textarea>
-    <div class="btnrow"><button class="pill red" id="pkWa">${I.wa} WhatsApp</button><button class="pill dark" id="pkMail">✉ E-mail</button><button class="pill" id="pkShare">${I.share} More…</button><button class="pill" id="pkCopy">Copy</button></div></div>`;
-  d.addEventListener('click', e => { if(e.target === d) d.remove(); }); document.body.appendChild(d);
-  const tx = () => $('#pkTx').value;
-  $('#pkWa').onclick = () => { let n = ($('#pkPh').value || '').replace(/\D/g, ''); if(n.length === 10) n = '91' + n; window.open('https://wa.me/' + n + '?text=' + encodeURIComponent(tx()), '_blank'); };
-  $('#pkMail').onclick = () => { location.href = 'mailto:?subject=' + encodeURIComponent('Berlin Machineries — catalogues') + '&body=' + encodeURIComponent(tx()); };
-  $('#pkShare').onclick = async () => { try{ await navigator.share({ title: 'Berlin Machineries catalogues', text: tx() }); }catch(e){ if(e.name !== 'AbortError') toast('Sharing is not available here'); } };
-  $('#pkCopy').onclick = async () => { try{ await navigator.clipboard.writeText(tx()); toast('Copied'); }catch(e){ toast('Copy not available'); } };
-}
+function sendPack(ids, to){ shareCats(ids, to && typeof to === 'object' ? to : (to ? { phone: to } : null)); }
 
 /* ================= VIEWER / PRESENT ================= */
 function viewer(cid, page = 1){
   const c = catById(cid), ix = IDX[cid];
-  if(!c || !ix) return;
+  if(!c || !ix) return; meetTrack('cats', cid);
   if(isManual(cid)){ window.open(pdfUrl(cid), '_blank', 'noopener'); return; }
   const n = ix.n; page = Math.max(1, Math.min(n, +page || 1));
   const v = document.createElement('div'); v.className = 'viewer';
   v.innerHTML = `<div class="vb"><button class="icon" data-x title="Close">${I.x}</button><span class="ttl">${esc(c.t)}</span><span class="pn"><span id="pn">${page}</span> / ${n}</span>
-    <button class="icon" data-clean title="Present full screen">${I.expand}</button><button class="icon" data-shr title="Share this page">${I.share}</button><a class="icon" href="${pdfUrl(cid)}" download target="_blank" rel="noopener" title="Download PDF">${I.dl}</a></div>
+    <button class="icon" data-clean title="Present full screen">${I.expand}</button><button class="icon" data-shr title="Send this catalogue as PDF">${I.wa}</button><a class="icon" href="${pdfUrl(cid)}" download target="_blank" rel="noopener" title="Download PDF">${I.dl}</a></div>
     <div style="position:relative;flex:1;display:flex;min-height:0"><button class="nav-arr l" data-p="-1">${I.l}</button><div class="strip">${Array.from({ length: n }, (_, i) => `<div class="slide"><img data-src="${pageImg(cid, i + 1)}" alt="Page ${i + 1}"></div>`).join('')}</div><button class="nav-arr r" data-p="1">${I.r}</button></div>
     <div class="thumbs">${Array.from({ length: n }, (_, i) => `<button data-t="${i + 1}"><img src="${pageImg(cid, i + 1, 1)}" alt="" loading="lazy"></button>`).join('')}</div>`;
   document.body.appendChild(v);
@@ -232,11 +241,7 @@ function viewer(cid, page = 1){
   document.addEventListener('keydown', kd);
   window.addEventListener('resize', () => go(cur), { once: false });
 }
-function sharePage(cid, p){
-  const c = catById(cid); const url = absUrl(pdfUrl(cid));
-  const text = `${c.t} — Berlin Machineries catalogue 2026 (see page ${p}): ${url}`;
-  if(navigator.share) navigator.share({ title: c.t, text }).catch(() => {}); else sendPack([cid]);
-}
+function sharePage(cid, p){ shareCats([cid], null, { page: p }); }
 
 /* ================= INDUSTRIES ================= */
 ROUTES.ind = id => {
@@ -310,7 +315,7 @@ function paintAns(){
     ${pg.length ? `<h3 class="mono" style="margin-top:18px">Catalogue & manual pages (${r.pages.length})</h3><div class="hits">${pg.map(x => { const c = catById(x[1]); const man = isManual(x[1]);
       return `<button class="hit" data-view="${x[1]}|${x[2]}">${man ? `<span style="width:96px;height:72px;border-radius:8px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800">PDF</span>` : `<img src="${pageImg(x[1], x[2], 1)}" alt="" loading="lazy">`}<span><b>${esc(c.t)} · p.${x[2]}</b><small>${snippet(x[3], r.terms)}</small></span></button>`; }).join('')}</div>` : ''}
     ${r.obj.length ? `<h3 class="mono" style="margin-top:18px">Objection handling · sales team</h3>${r.obj.slice(0, 4).map(objHTML).join('')}` : ''}
-    ${!r.faq.length && !r.ser.length && !pg.length && !r.obj.length ? `<div class="box"><b>No match in the catalogues.</b><p>Note the question in <a class="red" href="#visitors">Visitors</a> and confirm the answer with Berlin before replying.</p></div>` : ''}`;
+    ${!r.faq.length && !r.ser.length && !pg.length && !r.obj.length ? `<div class="box"><b>No match in the catalogues.</b><p>Note the question on the customer in <a class="red" href="#customers">Customers</a> and confirm the answer with Berlin before replying.</p></div>` : ''}`;
 }
 
 const LINES_SHORT = () => K.lines.map(l => [l.id, l.word + ' · ' + l.t]);
@@ -319,9 +324,9 @@ const catsFor = ints => [...new Set((ints || []).flatMap(i => (lineById(i) || { 
    Everything (records + photos) lives in this iPad's IndexedDB. Only the enquiry form goes to Bitrix24. */
 const DB = (() => {
   let p = null, mem = null;
-  const open = () => p || (p = new Promise((res, rej) => { try{ const r = indexedDB.open('berlin-kit', 1);
-    r.onupgradeneeded = () => { const d = r.result; ['visitors', 'photos'].forEach(n => { if(!d.objectStoreNames.contains(n)) d.createObjectStore(n, { keyPath: 'id' }); }); };
-    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }catch(e){ rej(e); } }).catch(() => { mem = { visitors: new Map(), photos: new Map() }; return null; }));
+  const open = () => p || (p = new Promise((res, rej) => { try{ const r = indexedDB.open('berlin-kit', 2);
+    r.onupgradeneeded = () => { const d = r.result; ['visitors', 'photos', 'quotes'].forEach(n => { if(!d.objectStoreNames.contains(n)) d.createObjectStore(n, { keyPath: 'id' }); }); };
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }catch(e){ rej(e); } }).catch(() => { mem = { visitors: new Map(), photos: new Map(), quotes: new Map() }; return null; }));
   const tx = async (st, mode, fn) => { const d = await open();
     if(!d){ const m = mem[st]; return fn({ getAll: () => ({ result: [...m.values()] }), get: k => ({ result: m.get(k) }), put: v => { m.set(v.id, v); return {}; }, delete: k => { m.delete(k); return {}; }, clear: () => { m.clear(); return {}; } }).result; }
     return new Promise((res, rej) => { const t = d.transaction(st, mode); const q = fn(t.objectStore(st)); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error); }); };
@@ -337,7 +342,7 @@ async function loadVS0(){
   VS.sort((a, b) => a.at < b.at ? 1 : -1); VS_READY = true;
 }
 const saveV = async v => { await DB.put('visitors', v); const i = VS.findIndex(x => x.id === v.id); if(i < 0) VS.unshift(v); else VS[i] = v; };
-const EVT = () => store.get('event', '');
+const EVT = () => OCC().name || '';
 const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('image')); i.src = src; });
 const loadScript = src => new Promise((res, rej) => { if($(`script[src="${src}"]`)) return res(); const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('Could not load ' + src)); document.head.appendChild(s); });
 function scaled(src, max){ const w = src.naturalWidth || src.videoWidth || src.width, h = src.naturalHeight || src.videoHeight || src.height; const s = Math.min(1, max / Math.max(w, h)); const c = document.createElement('canvas'); c.width = Math.round(w * s); c.height = Math.round(h * s); c.getContext('2d').drawImage(src, 0, 0, c.width, c.height); return c; }
@@ -498,7 +503,7 @@ function parseCard(lines){
 }
 
 /* ---------- Bitrix24 (inbound webhook, called straight from the iPad) ---------- */
-const B24D = { on: false, url: '', mode: 'lead', src: 'TRADE_SHOW', user: '', cat: '0', photos: false, blind: false, srcs: null, cats: null };
+const B24D = { on: false, url: '', mode: 'lead', src: 'TRADE_SHOW', src2: 'OTHER', qAttach: true, user: '', cat: '0', photos: false, blind: false, srcs: null, cats: null };
 const B24 = {
   cfg: () => Object.assign({}, B24D, store.get('b24', {})),
   ready: c => { c = c || B24.cfg(); return !!(c.on && c.url); },
@@ -519,12 +524,13 @@ function qs(o, pre, out){ out = out || []; for(const k of Object.keys(o)){ const
 function b24Fields(v, c){
   const parts = (v.name || '').trim().split(/\s+/), first = parts.shift() || v.name, last = parts.join(' ');
   const ints = (v.int || []).map(i => (lineById(i) || {}).t).filter(Boolean);
-  const rows = [['Exhibition', v.event], ['Interested in', ints.join(', ')], ['Industry', v.industry], ['Lead', v.stage], ['Buying timeline', v.when], ['Next step', (v.tags || []).join(', ')], ['Notes', v.notes], ['Met by', v.by], ['Met on', new Date(v.at).toLocaleString('en-IN')],
-    ['Photos', (v.photos || []).length ? (v.photos || []).map(p => KIND[p.k]).filter((x, i, a) => a.indexOf(x) === i).join(', ') + (c.photos && !c.blind ? ' — attached in the timeline' : ' — kept on the expo iPad') : '']].filter(r => r[1]);
+  const rows = [['Occasion', occLabel(v)], ['Interested in', ints.join(', ')], ['Industry', v.industry], ['Lead', v.stage], ['Buying timeline', v.when], ['Next step', (v.tags || []).join(', ')], ['Follow up on', v.follow ? fmtD(v.follow) : ''], ['Notes', v.notes], ['Met by', v.by], ['Met on', new Date(v.at).toLocaleString('en-IN')],
+    ['Meetings', (v.log || []).filter(l => l.t === 'meet').slice(0, 5).map(l => fmtD(l.at) + ' — ' + l.d).join(' | ')],
+    ['Photos', (v.photos || []).length ? (v.photos || []).map(p => KIND[p.k]).filter((x, i, a) => a.indexOf(x) === i).join(', ') + (c.photos && !c.blind ? ' — attached in the timeline' : ' — kept on the sales kit') : '']].filter(r => r[1]);
   const multi = (val, type) => val ? [{ VALUE: val, VALUE_TYPE: type }] : null;
-  return { TITLE: (v.event || 'Expo') + ' — ' + (v.company || v.name), NAME: first, LAST_NAME: last, POST: v.desig, COMPANY_TITLE: v.company,
+  return { TITLE: occLabel(v) + ' — ' + (v.company || v.name), NAME: first, LAST_NAME: last, POST: v.desig, COMPANY_TITLE: v.company,
     PHONE: [v.phone, v.phone2].filter(Boolean).map(x => ({ VALUE: x, VALUE_TYPE: /^(\+?91)?[6-9]\d{9}$/.test(x.replace(/[^\d+]/g, '')) ? 'MOBILE' : 'WORK' })), EMAIL: multi(v.email, 'WORK'), WEB: multi(v.web, 'WORK'),
-    ADDRESS: v.address, ADDRESS_CITY: v.city, SOURCE_ID: c.src, SOURCE_DESCRIPTION: [v.event, v.by].filter(Boolean).join(' · '), COMMENTS: rows.map(r => `[B]${r[0]}:[/B] ${r[1]}`).join('\n'), ASSIGNED_BY_ID: c.user, OPENED: 'Y' };
+    ADDRESS: v.address, ADDRESS_CITY: v.city, SOURCE_ID: v.mtype && v.mtype !== 'expo' ? (c.src2 || c.src) : c.src, SOURCE_DESCRIPTION: [occLabel(v), v.by].filter(Boolean).join(' · '), COMMENTS: rows.map(r => `[B]${r[0]}:[/B] ${r[1]}`).join('\n'), ASSIGNED_BY_ID: (TEAM.get(v.uid) || {}).b24 || c.user, OPENED: 'Y' };
 }
 const pick = (o, ks) => Object.fromEntries(ks.filter(k => o[k] != null && o[k] !== '').map(k => [k, o[k]]));
 async function b24Send(v){
@@ -562,6 +568,7 @@ async function b24Sync(manual){
       catch(e){ v.b24.err = e.message; if(e.net){ wait = true; await saveV(v); break; } v.b24.state = 'error'; bad++; await saveV(v); }
       await new Promise(r => setTimeout(r, 400));
     }
+    if(!wait){ try{ await loadQS(); await b24Quotes(); }catch(e){} }
   } finally { SYNCING = false; }
   if(ok || bad || manual) toast(bad ? `${ok} sent to Bitrix24 · ${bad} failed — open the visitor to see why` : wait ? (ok ? `${ok} sent · rest waiting for internet` : 'Waiting for internet') : ok ? `${ok} enquir${ok > 1 ? 'ies' : 'y'} sent to Bitrix24` : 'Everything is already in Bitrix24');
   paintSync();
@@ -573,22 +580,23 @@ function paintSync(){ const n = pendingN(), e = VS.filter(v => v.b24 && v.b24.st
 }
 addEventListener('online', () => b24Sync());
 setInterval(() => { if(pendingN()) b24Sync(); }, 60000);
-function badge(v){ const b = v.b24 || {}; const m = { sent: ['ok', b.id ? `Bitrix #${b.id}` : 'In Bitrix'], pending: ['wait', 'To send'], update: ['wait', 'Update to send'], error: ['err', 'Bitrix failed'], off: ['off', 'iPad only'] }[b.state || 'off'] || ['off', 'iPad only'];
+function badge(v){ const b = v.b24 || {}; const m = { sent: ['ok', b.id ? `Bitrix #${b.id}` : 'In Bitrix'], pending: ['wait', 'To send'], update: ['wait', 'Update to send'], error: ['err', 'Bitrix failed'], off: ['off', 'Device only'] }[b.state || 'off'] || ['off', 'Device only'];
   return `<span class="bx ${m[0]}" data-vb="${v.id}">${m[1]}</span>`; }
 const b24Link = v => { const b = v.b24 || {}; return b.id && b.host ? `https://${b.host}/crm/${b.type === 'deal' ? 'deal' : 'lead'}/details/${b.id}/` : ''; };
 
 /* ---------- capture form ---------- */
 let FORM = null;
-const newForm = () => ({ id: null, photos: [], auto: new Set(), ocr: '', int: new Set(), tags: new Set(), stage: '', when: '' });
+const newForm = () => ({ id: null, photos: [], auto: new Set(), ocr: '', int: new Set(), tags: new Set(), stage: '', when: '', follow: '', mtype: '', meet: '' });
+let PENDING_CAP = null;
 const FIELDS = [['name', 'Name *', 'text'], ['desig', 'Designation', 'text'], ['company', 'Company', 'text'], ['phone', 'Mobile / WhatsApp *', 'tel'], ['phone2', 'Other phone', 'tel'], ['email', 'E-mail', 'email'], ['web', 'Website', 'url'], ['city', 'City', 'text']];
 const STAGES = ['Hot', 'Warm', 'Cold'], WHEN = ['Immediate', '1–3 months', '3–6 months', 'Exploring'], NEXT = ['Send quotation', 'Factory visit', 'Demo / trial cut', 'Call back', 'Send catalogue'];
 const slug = s => String(s || 'visitor').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'visitor';
 function fileName(v, p){ const same = (v.photos || []).filter(x => x.k === p.k), n = same.length > 1 ? '-' + (same.indexOf(p) + 1) : ''; return `${(v.at || '').slice(0, 10)}_${slug(v.company || v.name)}_${{ card: 'card', back: 'card-back', sheet: 'sheet' }[p.k]}${n}.jpg`; }
 const filled = v => (v.photos || []).length;
 ROUTES.visitors = () => {
-  if(!FORM) FORM = newForm(); const F = FORM, ev = EVT(), c = B24.cfg(), editing = F.id && VS.find(x => x.id === F.id);
-  const warn = isIOS() && !isStandalone() ? `<div class="note" style="margin-bottom:14px"><b>Open the kit from its Home Screen icon.</b> Visitors saved in a Safari tab are kept separately and Safari may clear them. In Safari tap Share → Add to Home Screen.</div>` : DB.isMem() ? `<div class="note" style="margin-bottom:14px">This preview cannot keep data — visitors here are lost when you close it. On the iPad app they are stored safely.</div>` : '';
-  return `${warn}<div class="sec" style="margin-top:0"><div><h2 class="disp" style="font-size:44px">Visitors</h2><button class="evchip" id="vEv">${ev ? '● ' + esc(ev) : '+ Set exhibition name'}</button></div>
+  if(!FORM) FORM = newForm(); const F = FORM, ev = EVT(), o = OCC(), c = B24.cfg(), editing = F.id && VS.find(x => x.id === F.id);
+  const warn = isIOS() && !isStandalone() ? `<div class="note" style="margin-bottom:14px"><b>Open the kit from its Home Screen icon.</b> Customers saved in a Safari tab are kept separately and Safari may clear them. In Safari tap Share → Add to Home Screen.</div>` : DB.isMem() ? `<div class="note" style="margin-bottom:14px">This preview cannot keep data — customers here are lost when you close it. In the installed app they are stored safely.</div>` : '';
+  return `${deskTabs('customers')}${warn}<div class="sec" style="margin-top:0"><div><h2 class="disp" style="font-size:44px">Customers</h2><button class="evchip" id="vEv">● ${esc(mtName(o.type))}${o.name ? ' · ' + esc(o.name) : ''} <span style="color:var(--mute);font-weight:600">· change</span></button></div>
     <div class="btnrow" style="margin:0"><button class="pill" data-syncpill ${B24.ready() ? '' : 'hidden'}>${IC.sync}<span>Bitrix24</span></button><button class="pill" id="vExp">${I.dl} Export</button></div></div>
   <div class="vgrid"><form class="box" id="vf" autocomplete="off">${editing ? `<div class="editbar">Editing <b>${esc(editing.name)}</b><button type="button" class="pill" id="vCancel">Cancel</button></div>` : ''}
     <div class="caps"><button type="button" class="cap main" data-cap="card">${IC.card}<b>${F.photos.some(p => p.k === 'card') ? 'Rescan card' : 'Scan visiting card'}</b><small>Reads the card and fills the form</small></button>
@@ -603,24 +611,28 @@ ROUTES.visitors = () => {
     <div class="two"><div><div class="flbl">Lead</div><div class="seg" data-seg="stage">${STAGES.map(s => `<button type="button" class="${F.stage === s ? 'on' : ''} s-${s.toLowerCase()}" data-v="${s}">${s}</button>`).join('')}</div></div>
       <div><div class="flbl">Buying timeline</div><div class="seg" data-seg="when">${WHEN.map(s => `<button type="button" class="${F.when === s ? 'on' : ''}" data-v="${s}">${s}</button>`).join('')}</div></div></div>
     <div class="flbl">Next step</div><div class="chips">${NEXT.map(t => `<button type="button" class="chip${F.tags.has(t) ? ' on' : ''}" data-tag="${t}">${t}</button>`).join('')}</div>
+    <div class="flbl">Follow up on</div><div class="fu"><input class="inp" type="date" name="follow" value="${esc(editing ? editing.follow || '' : F.follow || '')}">${[['Tomorrow', 1], ['3 days', 3], ['1 week', 7], ['2 weeks', 14]].map(x => `<button type="button" class="chip" data-fd="${x[1]}">${x[0]}</button>`).join('')}</div>
     <label class="flbl" style="display:flex;flex-direction:column;gap:6px">Notes — job, material, size, quantity<textarea class="inp" name="notes" rows="3">${esc(editing ? editing.notes || '' : '')}</textarea></label>
-    <div class="btnrow"><button class="pill red big" type="submit">${editing ? 'Save changes' : 'Save visitor'}</button>${editing ? '' : `<label class="chk"><input type="checkbox" name="send" ${store.get('vsend', true) ? 'checked' : ''}> Then send catalogues on WhatsApp</label>`}</div>
-    <p class="dest">${B24.ready(c) ? `${IC.sync} Saved on this iPad and sent to Bitrix24 as a ${c.mode === 'deal' ? 'deal' : 'lead'}. Photos stay on the iPad${c.photos ? ' (and are attached in Bitrix)' : ''}.` : `Saved on this iPad only. <a class="red" href="#settings">Connect Bitrix24</a> to send enquiries to the CRM.`}</p></form>
-  <div><div class="vhead"><div class="inpw">${I.search}<input class="inp" id="vq" placeholder="Search visitors" value="${esc(VQ)}"></div><select class="inp" id="vfe"><option value="cur" ${VF === 'cur' ? 'selected' : ''}>${ev ? 'This exhibition' : 'No exhibition set'}</option><option value="all" ${VF === 'all' ? 'selected' : ''}>All exhibitions</option></select></div>
+    <div class="btnrow"><button class="pill red big" type="submit">${editing ? 'Save changes' : 'Save customer'}</button>${editing ? '' : `<label class="chk"><input type="checkbox" name="send" ${store.get('vsend', true) ? 'checked' : ''}> Then send the catalogue PDFs on WhatsApp</label>`}</div>
+    <p class="dest">${B24.ready(c) ? `${IC.sync} Saved on this device and sent to Bitrix24 as a ${c.mode === 'deal' ? 'deal' : 'lead'}, assigned to ${esc(ME().name || 'the webhook user')}. Photos stay on the device${c.photos ? ' (and are attached in Bitrix)' : ''}.` : `Saved on this device only. <a class="red" href="#settings/crm">Connect Bitrix24</a> to send enquiries to the CRM.`}</p></form>
+  <div><div class="vhead"><div class="inpw">${I.search}<input class="inp" id="vq" placeholder="Search customers" value="${esc(VQ)}"></div><select class="inp" id="vfe">${[['cur', o.type === 'expo' && ev ? 'This exhibition' : 'Today'], ['mine', 'My customers'], ['due', 'Follow-ups due'], ['all', 'Everyone on this device']].map(x => `<option value="${x[0]}" ${VF === x[0] ? 'selected' : ''}>${x[1]}</option>`).join('')}</select></div>
     <div id="vlist" class="vlist"></div></div></div>`;
 };
 let VQ = '', VF = 'cur';
-function listFiltered(){ const ev = EVT(), q = norm(VQ).trim(); return VS.filter(v => (VF === 'all' || (v.event || '') === ev) && (!q || norm([v.name, v.company, v.phone, v.city, v.email, v.notes].join(' ')).includes(q))); }
+function listFiltered(){ const ev = EVT(), o = OCC(), q = norm(VQ).trim(), td = ymd(), me = ME();
+  const inScope = v => VF === 'all' || (VF === 'mine' && (!me.id || v.uid === me.id || (!v.uid && v.by === me.name))) || (VF === 'due' && dueOf(v)) || (VF === 'cur' && (o.type === 'expo' && ev ? (v.event || '') === ev : ymd(new Date(v.at)) === td || (v.log || []).some(l => l.t === 'meet' && ymd(new Date(l.at)) === td)));
+  const r = VS.filter(v => inScope(v) && (!q || norm([v.name, v.company, v.phone, v.city, v.email, v.notes].join(' ')).includes(q))); if(VF === 'due') r.sort((a, b) => a.follow < b.follow ? -1 : 1); return r; }
 function paintList(){ const el = $('#vlist'); if(!el) return; const vs = listFiltered();
-  el.innerHTML = `<h3 class="mono" style="margin:4px 0 2px">${vs.length} visitor${vs.length === 1 ? '' : 's'}${VF === 'cur' && EVT() ? ' at ' + esc(EVT()) : ''}</h3>` + (vs.map(v => `<div class="vrow" data-vopen="${v.id}"><div class="vt" data-vth="${v.id}">${esc(((v.name || '?').match(/\b[A-Za-z]/g) || ['?']).slice(0, 2).join('').toUpperCase())}</div>
+  el.innerHTML = `<h3 class="mono" style="margin:4px 0 2px">${vs.length} customer${vs.length === 1 ? '' : 's'}${VF === 'cur' ? (OCC().type === 'expo' && EVT() ? ' at ' + esc(EVT()) : ' today') : VF === 'due' ? ' to follow up' : ''}</h3>` + (vs.map(v => `<div class="vrow" data-vopen="${v.id}"><div class="vt" data-vth="${v.id}">${esc(((v.name || '?').match(/\b[A-Za-z]/g) || ['?']).slice(0, 2).join('').toUpperCase())}</div>
     <div><b>${esc(v.name)}</b>${v.company ? ` · ${esc(v.company)}` : ''}<small>${esc([v.phone, v.city, v.stage, v.when].filter(Boolean).join(' · '))}</small><small>${esc((v.int || []).map(i => (lineById(i) || {}).word).join(' · '))}</small>
-    <div class="vmeta">${badge(v)}${filled(v) ? `<span class="bx off">${IC.cam} ${filled(v)}</span>` : ''}<span class="tm">${new Date(v.at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}${v.by ? ' · ' + esc(v.by) : ''}</span></div></div>
-    <button class="icon" data-vwa="${v.id}" title="Send catalogues">${I.wa}</button></div>`).join('') || '<p class="note">No visitors yet. Scan a visiting card to start.</p>');
+    <div class="vmeta">${badge(v)}${v.follow ? `<span class="bx ${dueOf(v) ? 'err' : 'off'}">${I.cal} ${esc(v.follow === ymd() ? 'Today' : fmtD(v.follow))}</span>` : ''}${QS.some(q => q.cid === v.id) ? `<span class="bx off">${I.quote} ${QS.filter(q => q.cid === v.id).length}</span>` : ''}${filled(v) ? `<span class="bx off">${IC.cam} ${filled(v)}</span>` : ''}<span class="tm">${new Date(v.at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}${v.by ? ' · ' + esc(v.by) : ''}</span></div></div>
+    <button class="icon" data-vwa="${v.id}" title="Send catalogue PDFs">${I.wa}</button></div>`).join('') || '<p class="note">No customers here yet. Scan a visiting card to start.</p>');
   vs.slice(0, 80).forEach(async v => { if(!v.th) return; const el2 = $(`[data-vth="${v.id}"]`); if(el2){ const u = URL.createObjectURL(v.th); el2.innerHTML = `<img src="${u}" alt="">`; } });
 }
 AFTER.visitors = () => {
   const F = FORM, f = $('#vf');
-  if(!VS_READY){ loadVS().then(() => { if(location.hash.startsWith('#visitors')) route(); }); }
+  if(!VS_READY){ loadVS().then(() => { if(/^#(visitors|customers)/.test(location.hash)) route(); }); }
+  if(!QS_READY) loadQS().then(() => paintList());
   if(F.vals){ Object.entries(F.vals).forEach(([k, x]) => { const el = f.elements[k]; if(el && el.type !== 'checkbox') el.value = x; }); F.vals = null; }
   paintList(); paintSync();
   const dirty = () => { window.VDIRTY = F.photos.length || $$('#vf input.inp, #vf textarea').some(i => i.value.trim()); };
@@ -629,15 +641,16 @@ AFTER.visitors = () => {
   $$('[data-tag]', f).forEach(b => b.onclick = () => { b.classList.toggle('on'); F.tags[b.classList.contains('on') ? 'add' : 'delete'](b.dataset.tag); });
   $$('[data-seg]', f).forEach(g => g.onclick = e => { const b = e.target.closest('[data-v]'); if(!b) return; const k = g.dataset.seg, on = F[k] !== b.dataset.v; F[k] = on ? b.dataset.v : ''; $$('button', g).forEach(x => x.classList.toggle('on', on && x === b)); });
   $$('[data-cap]', f).forEach(b => b.onclick = () => capture(b.dataset.cap));
+  $$('[data-fd]', f).forEach(b => b.onclick = () => { f.elements.follow.value = addDays(+b.dataset.fd); F.follow = f.elements.follow.value; });
   $('#vth').onclick = e => { const r = e.target.closest('[data-trm]'); if(r){ const p = F.photos.splice(+r.dataset.trm, 1)[0]; if(p && p.url) URL.revokeObjectURL(p.url); keepForm(); route(); return; } const t = e.target.closest('[data-tview]'); if(t) photoView([F.photos[+t.dataset.tview]]); };
   const cn = $('#vCancel'); if(cn) cn.onclick = () => { FORM = null; window.VDIRTY = false; route(); };
   f.onsubmit = async e => { e.preventDefault(); const d = Object.fromEntries(new FormData(f).entries()); Object.keys(d).forEach(k => d[k] = typeof d[k] === 'string' ? d[k].trim() : d[k]);
-    if(!d.name){ toast('Add the visitor’s name'); f.elements.name.focus(); return; }
+    if(!d.name){ toast('Add the customer’s name'); f.elements.name.focus(); return; }
     if(!d.phone && !d.email){ toast('Add a mobile number or e-mail'); f.elements.phone.focus(); return; }
     if(d.send !== undefined || !F.id) store.set('vsend', !!d.send);
-    const me = store.get('me', {}), old = F.id ? VS.find(x => x.id === F.id) : null, c = B24.cfg();
-    const v = Object.assign(old || { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), at: new Date().toISOString(), event: EVT(), by: me.name || '', b24: { state: B24.ready(c) ? 'pending' : 'off' } },
-      { name: d.name, desig: d.desig, company: d.company, phone: d.phone, phone2: d.phone2, email: d.email.toLowerCase(), web: d.web, city: d.city, address: d.address, industry: d.industry, notes: d.notes, int: [...F.int], tags: [...F.tags], stage: F.stage, when: F.when, ocr: F.ocr || (old && old.ocr) || '' });
+    const me = ME(), old = F.id ? VS.find(x => x.id === F.id) : null, c = B24.cfg(), mt = F.mtype || OCC().type;
+    const v = Object.assign(old || { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), at: new Date().toISOString(), event: mt === 'expo' ? EVT() : (OCC().type === mt ? EVT() : ''), mtype: mt, by: me.name || '', uid: me.id || '', log: F.meet ? [{ at: new Date().toISOString(), t: 'meet', d: F.meet, by: me.name || '' }] : [], b24: { state: B24.ready(c) ? 'pending' : 'off' } },
+      { follow: d.follow || '', name: d.name, desig: d.desig, company: d.company, phone: d.phone, phone2: d.phone2, email: d.email.toLowerCase(), web: d.web, city: d.city, address: d.address, industry: d.industry, notes: d.notes, int: [...F.int], tags: [...F.tags], stage: F.stage, when: F.when, ocr: F.ocr || (old && old.ocr) || '' });
     try{
       const keep = new Set(F.photos.filter(p => p.id).map(p => p.id));
       for(const p of (old ? old.photos : [])) if(!keep.has(p.id)) await DB.del('photos', p.id);
@@ -649,18 +662,19 @@ AFTER.visitors = () => {
     }catch(er){ toast('Could not save — iPad storage may be full'); return; }
     if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
     F.photos.forEach(p => p.url && URL.revokeObjectURL(p.url)); FORM = null; window.VDIRTY = false;
-    toast(old ? 'Changes saved' : B24.ready(c) ? 'Visitor saved · sending to Bitrix24' : 'Visitor saved on this iPad');
+    toast(old ? 'Changes saved' : B24.ready(c) ? 'Customer saved · sending to Bitrix24' : 'Customer saved on this device');
     route(); b24Sync();
-    if(!old && d.send){ const ids = catsFor(v.int); sendPack(ids.length ? ids : K.catalogues.filter(x => x.div !== 'ctrl').slice(0, 4).map(x => x.id), v.phone); }
+    if(!old && d.send){ const ids = catsFor(v.int); shareCats(ids.length ? ids : [K.catalogues[0].id], v); }
   };
   $('#vq').oninput = e => { VQ = e.target.value; paintList(); };
   $('#vfe').onchange = e => { VF = e.target.value; paintList(); };
-  $('#vlist').onclick = e => { const w = e.target.closest('[data-vwa]'); if(w){ e.stopPropagation(); const v = VS.find(x => x.id === w.dataset.vwa); if(v) sendPack(catsFor(v.int).length ? catsFor(v.int) : [K.catalogues[0].id], v.phone); return; }
+  $('#vlist').onclick = e => { const w = e.target.closest('[data-vwa]'); if(w){ e.stopPropagation(); const v = VS.find(x => x.id === w.dataset.vwa); if(v) shareCats(catsFor(v.int).length ? catsFor(v.int) : [K.catalogues[0].id], v); return; }
     const o = e.target.closest('[data-vopen]'); if(o) visitorSheet(o.dataset.vopen); };
-  $('#vEv').onclick = () => eventSheet();
+  $('#vEv').onclick = () => occSheet();
   $('#vExp').onclick = () => exportSheet();
   $$('[data-syncpill]').forEach(b => b.onclick = () => b24Sync(true));
   dirty();
+  if(PENDING_CAP){ const k = PENDING_CAP; PENDING_CAP = null; setTimeout(() => capture(k), 200); }
 };
 function keepForm(){ const f = $('#vf'); if(!f) return; const d = Object.fromEntries(new FormData(f).entries()); FORM.vals = d; }
 const thumbOf = async blob => { const u = URL.createObjectURL(blob); try{ const im = await loadImg(u); return await new Promise(r => scaled(im, 240).toBlob(r, 'image/jpeg', .7)); } finally { URL.revokeObjectURL(u); } };
@@ -689,27 +703,33 @@ async function readCard(cv){
 
 /* ---------- visitor detail, photos, exhibition name, export ---------- */
 async function visitorSheet(id){
-  const v = VS.find(x => x.id === id); if(!v) return; const b = v.b24 || {}, link = b24Link(v);
+  await loadQS(); const v = VS.find(x => x.id === id); if(!v) return; const b = v.b24 || {}, link = b24Link(v), vq = QS.filter(q => q.cid === v.id);
   const ph = []; for(const p of v.photos || []){ const r = await DB.get('photos', p.id); if(r && r.blob) ph.push({ id: p.id, k: p.k, blob: r.blob, url: URL.createObjectURL(r.blob), name: fileName(v, p) }); }
   const row = (k, x) => x ? `<div><span>${k}</span>${esc(x)}</div>` : '';
   const d = document.createElement('div'); d.className = 'sheet';
-  d.innerHTML = `<div class="in" style="max-width:980px"><div class="grab"></div><div class="vsh"><div><div class="mono">${esc(v.event || 'Visitor')}${v.by ? ' · met by ' + esc(v.by) : ''} · ${new Date(v.at).toLocaleString('en-IN')}</div><h2 class="disp" style="font-size:34px;margin:6px 0 2px">${esc(v.name)}</h2><p style="margin:0;color:var(--steel);font-weight:600">${esc([v.desig, v.company].filter(Boolean).join(' · '))}</p></div>${badge(v)}</div>
+  d.innerHTML = `<div class="in" style="max-width:980px"><div class="grab"></div><div class="vsh"><div><div class="mono">${esc(occLabel(v))}${v.by ? ' · met by ' + esc(v.by) : ''} · ${new Date(v.at).toLocaleString('en-IN')}</div><h2 class="disp" style="font-size:34px;margin:6px 0 2px">${esc(v.name)}</h2><p style="margin:0;color:var(--steel);font-weight:600">${esc([v.desig, v.company].filter(Boolean).join(' · '))}</p></div>${badge(v)}</div>
     ${ph.length ? `<div class="vphotos">${ph.map((p, i) => `<figure data-pv="${i}"><img src="${p.url}" alt=""><figcaption>${KIND[p.k]}</figcaption></figure>`).join('')}</div>` : ''}
-    <div class="kv">${row('Mobile', v.phone)}${row('Other phone', v.phone2)}${row('E-mail', v.email)}${row('Website', v.web)}${row('City', v.city)}${row('Address', v.address)}${row('Industry', v.industry)}${row('Interested in', (v.int || []).map(i => (lineById(i) || {}).t).join(', '))}${row('Lead', v.stage)}${row('Buying timeline', v.when)}${row('Next step', (v.tags || []).join(', '))}${row('Notes', v.notes)}</div>
+    <div class="kv">${row('Mobile', v.phone)}${row('Other phone', v.phone2)}${row('E-mail', v.email)}${row('Website', v.web)}${row('City', v.city)}${row('Address', v.address)}${row('Industry', v.industry)}${row('Interested in', (v.int || []).map(i => (lineById(i) || {}).t).join(', '))}${row('Lead', v.stage)}${row('Buying timeline', v.when)}${row('Next step', (v.tags || []).join(', '))}${row('Follow up on', v.follow ? fmtD(v.follow) + (dueOf(v) ? ' · due' : '') : '')}${row('Notes', v.notes)}</div>
+    ${vq.length ? `<div class="flbl">Quotations</div><div class="qlist">${vq.map(qRow).join('')}</div>` : ''}
+    ${(v.log || []).length ? `<div class="flbl">Activity</div><div class="alog">${v.log.slice(0, 12).map(l => `<div class="al al-${l.t}"><i></i><div><b>${esc(fmtD(l.at))}</b>${l.by ? ` · ${esc(l.by)}` : ''}<span>${esc(l.d)}</span></div></div>`).join('')}</div>` : ''}
     ${b.state === 'error' ? `<p class="note" style="margin-top:14px"><b>Bitrix24 did not accept this enquiry:</b> ${esc(b.err || '')}</p>` : b.err && b.state !== 'sent' ? `<p class="note" style="margin-top:14px">${esc(b.err)}</p>` : ''}
-    <div class="btnrow"><button class="pill red" data-a="wa">${I.wa} Send catalogues</button>${v.phone ? `<a class="pill" href="tel:${esc(v.phone.replace(/[^\d+]/g, ''))}">Call</a>` : ''}<button class="pill" data-a="edit">${IC.edit} Edit</button>${ph.length ? `<button class="pill" data-a="share">${I.share} Share photos</button>` : ''}
+    <div class="btnrow"><button class="pill wa" data-a="wa">${I.wa} Send catalogues</button><button class="pill dark" data-a="quote">${I.quote} Quotation</button><button class="pill" data-a="msg">${I.chat} Message</button><button class="pill" data-a="meet">${I.meet} Start meeting</button>${v.follow ? `<button class="pill" data-a="fudone">${I.check} Follow-up done</button>` : ''}${v.phone ? `<a class="pill" href="tel:${esc(v.phone.replace(/[^\d+]/g, ''))}">Call</a>` : ''}<button class="pill" data-a="edit">${IC.edit} Edit</button>${ph.length ? `<button class="pill" data-a="share">${I.share} Share photos</button>` : ''}
       ${B24.ready() && b.state !== 'sent' ? `<button class="pill dark" data-a="sync">${IC.sync} Send to Bitrix24</button>` : ''}${link ? `<a class="pill" href="${esc(link)}" target="_blank" rel="noopener">Open in Bitrix24 ${I.r}</a>` : ''}<button class="pill" data-a="del" style="margin-left:auto">${I.x} Delete</button></div></div>`;
   const close = () => { ph.forEach(p => URL.revokeObjectURL(p.url)); d.remove(); };
   d.addEventListener('click', async e => { if(e.target === d){ close(); return; }
     const pv = e.target.closest('[data-pv]'); if(pv){ photoView(ph, +pv.dataset.pv); return; }
     const a = e.target.closest('[data-a]'); if(!a) return; const k = a.dataset.a;
-    if(k === 'wa') sendPack(catsFor(v.int).length ? catsFor(v.int) : [K.catalogues[0].id], v.phone);
+    if(k === 'wa') shareCats(catsFor(v.int).length ? catsFor(v.int) : [K.catalogues[0].id], v);
+    if(k === 'quote'){ close(); newQuote({ cid: v.id }); }
+    if(k === 'meet'){ close(); meetStart(v); }
+    if(k === 'msg') shareMsg(v, dueOf(v) || (v.at && ymd(new Date(v.at)) !== ymd()) ? 'follow' : 'thanks');
+    if(k === 'fudone'){ const was = v.follow; v.follow = ''; v.log = v.log || []; v.log.unshift({ at: new Date().toISOString(), t: 'fu', d: 'Follow-up done (was due ' + fmtD(was) + ')', by: ME().name || '' }); await saveV(v); close(); paintList(); paintDue(); toast('Follow-up marked done — set the next one with Edit'); }
     if(k === 'share') shareFiles(ph.map(p => new File([p.blob], p.name, { type: 'image/jpeg' })), v.name);
     if(k === 'sync'){ if(b.state === 'off' || b.state === 'error') v.b24.state = v.b24.id ? 'update' : 'pending'; await saveV(v); close(); b24Sync(true); }
     if(k === 'edit'){ FORM = newForm(); FORM.id = v.id; FORM.int = new Set(v.int || []); FORM.tags = new Set(v.tags || []); FORM.stage = v.stage || ''; FORM.when = v.when || ''; FORM.ocr = v.ocr || '';
       FORM.photos = ph.map(p => ({ id: p.id, k: p.k, blob: p.blob, url: URL.createObjectURL(p.blob) })); close(); location.hash === '#visitors' ? route() : location.hash = '#visitors'; window.scrollTo(0, 0); }
     if(k === 'del'){ if(!a.dataset.armed){ a.dataset.armed = 1; a.classList.add('red'); a.lastChild.textContent = ' Tap again to delete'; setTimeout(() => { if(a.isConnected){ delete a.dataset.armed; a.classList.remove('red'); a.lastChild.textContent = ' Delete'; } }, 3000); return; }
-      for(const p of v.photos || []) await DB.del('photos', p.id); await DB.del('visitors', v.id); VS = VS.filter(x => x.id !== v.id); close(); toast(b.state === 'sent' ? 'Deleted from this iPad (stays in Bitrix24)' : 'Visitor deleted'); paintList(); }
+      for(const p of v.photos || []) await DB.del('photos', p.id); await DB.del('visitors', v.id); VS = VS.filter(x => x.id !== v.id); close(); toast(b.state === 'sent' ? 'Deleted from this device (stays in Bitrix24)' : 'Customer deleted'); paintList(); }
   });
   document.body.appendChild(d);
 }
@@ -724,20 +744,11 @@ async function shareFiles(files, title){
   files.forEach((f, i) => setTimeout(() => { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }, i * 300));
   return true;
 }
-function eventSheet(){
-  const recent = [...new Set(VS.map(v => v.event).filter(Boolean))].slice(0, 8), cur = EVT();
-  const d = document.createElement('div'); d.className = 'sheet';
-  d.innerHTML = `<div class="in" style="max-width:640px"><div class="grab"></div><h2 class="disp" style="font-size:30px;margin:0 0 6px">Exhibition</h2><p style="color:var(--steel);margin:0 0 14px">Every visitor is tagged with this name, and it goes to Bitrix24 as the lead source detail. Set it once per expo.</p>
-    <input class="inp" id="evN" style="width:100%" placeholder="e.g. IMTEX 2027 · Bengaluru · Hall 3" value="${esc(cur)}">${recent.length ? `<div class="chips" style="margin-top:12px">${recent.map(e => `<button class="chip" data-e="${esc(e)}">${esc(e)}</button>`).join('')}</div>` : ''}
-    <div class="btnrow"><button class="pill red" id="evS">Save</button>${cur ? '<button class="pill" id="evC">Clear</button>' : ''}</div></div>`;
-  document.body.appendChild(d); const set = val => { store.set('event', val.trim()); d.remove(); VF = 'cur'; route(); toast(val.trim() ? 'Exhibition: ' + val.trim() : 'Exhibition cleared'); };
-  d.addEventListener('click', e => { if(e.target === d) d.remove(); const c = e.target.closest('[data-e]'); if(c) $('#evN').value = c.dataset.e; if(e.target.closest('#evS')) set($('#evN').value); if(e.target.closest('#evC')) set(''); });
-  setTimeout(() => $('#evN').focus(), 300);
-}
+function eventSheet(){ occSheet(); }
 function visitorsCsv(vs){
-  const h = ['Date', 'Exhibition', 'Name', 'Designation', 'Company', 'Mobile', 'Other phone', 'E-mail', 'Website', 'City', 'Address', 'Industry', 'Interested in', 'Lead', 'Buying timeline', 'Next step', 'Notes', 'Met by', 'Bitrix24', 'Bitrix24 ID', 'Photo files'];
+  const h = ['Date', 'Occasion', 'Name', 'Designation', 'Company', 'Mobile', 'Other phone', 'E-mail', 'Website', 'City', 'Address', 'Industry', 'Interested in', 'Lead', 'Buying timeline', 'Next step', 'Notes', 'Follow up on', 'Met by', 'Quotations', 'Bitrix24', 'Bitrix24 ID', 'Photo files'];
   const st = { sent: 'Sent', pending: 'Not sent yet', update: 'Update not sent', error: 'Failed', off: 'Not connected' };
-  const rows = vs.map(v => [new Date(v.at).toLocaleString('en-IN'), v.event, v.name, v.desig, v.company, v.phone, v.phone2, v.email, v.web, v.city, v.address, v.industry, (v.int || []).map(i => (lineById(i) || {}).t).join('; '), v.stage, v.when, (v.tags || []).join('; '), v.notes, v.by, st[(v.b24 || {}).state || 'off'], (v.b24 || {}).id || '', (v.photos || []).map(p => 'photos/' + fileName(v, p)).join('; ')]);
+  const rows = vs.map(v => [new Date(v.at).toLocaleString('en-IN'), occLabel(v), v.name, v.desig, v.company, v.phone, v.phone2, v.email, v.web, v.city, v.address, v.industry, (v.int || []).map(i => (lineById(i) || {}).t).join('; '), v.stage, v.when, (v.tags || []).join('; '), v.notes, v.follow || '', v.by, QS.filter(q => q.cid === v.id).map(q => q.no + ' (' + q.status + ')').join('; '), st[(v.b24 || {}).state || 'off'], (v.b24 || {}).id || '', (v.photos || []).map(p => 'photos/' + fileName(v, p)).join('; ')]);
   return '﻿' + [h].concat(rows).map(r => r.map(x => { x = x == null ? '' : String(x); return /[",\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; }).join(',')).join('\r\n');
 }
 const CRC = (() => { const t = new Uint32Array(256); for(let n = 0; n < 256; n++){ let c = n; for(let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
@@ -756,20 +767,20 @@ function zipStore(files){ // files: [{name, data: Uint8Array}] — "stored" zip 
 function exportSheet(){
   const ev = EVT(), cur = VS.filter(v => (v.event || '') === ev);
   const d = document.createElement('div'); d.className = 'sheet';
-  d.innerHTML = `<div class="in" style="max-width:640px"><div class="grab"></div><h2 class="disp" style="font-size:30px;margin:0 0 6px">Export visitors</h2><p style="color:var(--steel);margin:0 0 14px">Make a backup at the end of every expo day — save it to Files, AirDrop it or send it to yourself.</p>
-    <div class="seg" id="exS"><button class="on" data-v="cur">${ev ? esc(ev) : 'No exhibition'} · ${cur.length}</button><button data-v="all">All · ${VS.length}</button></div>
+  d.innerHTML = `<div class="in" style="max-width:640px"><div class="grab"></div><h2 class="disp" style="font-size:30px;margin:0 0 6px">Export customers</h2><p style="color:var(--steel);margin:0 0 14px">Make a backup at the end of every day of meetings or exhibition — save it to Files, AirDrop it or send it to yourself.</p>
+    <div class="seg" id="exS"><button class="on" data-v="cur">${ev ? esc(ev) : 'No exhibition name'} · ${cur.length}</button><button data-v="all">All · ${VS.length}</button></div>
     <div class="exo"><button class="box" data-x="zip"><b>Full backup (.zip)</b><small>Excel sheet + every card and discussion-sheet photo</small></button><button class="box" data-x="csv"><b>Excel sheet only (.csv)</b><small>Opens in Excel / Google Sheets</small></button></div>
-    <p class="mono" style="text-transform:none;letter-spacing:0;margin-top:12px">${store.get('lastBackup', '') ? 'Last backup: ' + new Date(store.get('lastBackup')).toLocaleString('en-IN') : 'No backup made on this iPad yet.'}</p></div>`;
+    <p class="mono" style="text-transform:none;letter-spacing:0;margin-top:12px">${store.get('lastBackup', '') ? 'Last backup: ' + new Date(store.get('lastBackup')).toLocaleString('en-IN') : 'No backup made on this device yet.'}</p></div>`;
   document.body.appendChild(d); let scope = 'cur';
   d.addEventListener('click', async e => { if(e.target === d){ d.remove(); return; }
     const s = e.target.closest('#exS [data-v]'); if(s){ scope = s.dataset.v; $$('#exS button', d).forEach(b => b.classList.toggle('on', b === s)); return; }
-    const x = e.target.closest('[data-x]'); if(!x) return; const vs = scope === 'all' ? VS : cur; if(!vs.length){ toast('No visitors to export'); return; }
-    const base = 'berlin-expo-visitors_' + slug(scope === 'all' ? 'all' : ev || 'visitors') + '_' + new Date().toISOString().slice(0, 10), csv = visitorsCsv(vs);
-    if(x.dataset.x === 'csv'){ await shareFiles([new File([csv], base + '.csv', { type: 'text/csv' })], 'Expo visitors'); }
+    const x = e.target.closest('[data-x]'); if(!x) return; const vs = scope === 'all' ? VS : cur; if(!vs.length){ toast('No customers to export'); return; }
+    const base = 'berlin-customers_' + slug(scope === 'all' ? 'all' : ev || 'customers') + '_' + new Date().toISOString().slice(0, 10), csv = visitorsCsv(vs);
+    if(x.dataset.x === 'csv'){ await shareFiles([new File([csv], base + '.csv', { type: 'text/csv' })], 'Customers'); }
     else { x.querySelector('small').textContent = 'Preparing…'; const files = [{ name: 'visitors.csv', data: new TextEncoder().encode(csv) }];
       for(const v of vs) for(const p of v.photos || []){ const r = await DB.get('photos', p.id); if(r && r.blob) files.push({ name: 'photos/' + fileName(v, p), data: new Uint8Array(await r.blob.arrayBuffer()) }); }
       files.push({ name: 'visitors.json', data: new TextEncoder().encode(JSON.stringify(vs.map(v => Object.assign({}, v, { th: undefined })), null, 1)) });
-      await shareFiles([new File([zipStore(files)], base + '.zip', { type: 'application/zip' })], 'Expo visitors backup'); }
+      await shareFiles([new File([zipStore(files)], base + '.zip', { type: 'application/zip' })], 'Customers backup'); }
     store.set('lastBackup', new Date().toISOString()); d.remove();
   });
 }
@@ -787,71 +798,7 @@ async function b24Test(c){
     return { ok: false, net: !!e.net, msg: e.message };
   }
 }
-ROUTES.settings = () => { const me = store.get('me', {}), c = B24.cfg(), host = c.url ? B24.host(c) : '', offN = VS.filter(v => !v.b24 || v.b24.state === 'off').length;
-  const srcs = c.srcs && c.srcs.length ? c.srcs : [['TRADE_SHOW', 'Trade show / exhibition']], cats = c.cats && c.cats.length ? c.cats : [['0', 'General']];
-  const st = !c.url ? ['off', 'Not set up'] : !c.on ? ['off', 'Switched off'] : c.blind ? ['wait', 'Connected · no confirmation'] : ['ok', 'Connected'];
-  return `<div class="sec" style="margin-top:0"><h2 class="disp" style="font-size:44px">Settings</h2></div>
-  <div class="twocol"><div class="box"><h3>This iPad</h3><div class="vform" style="grid-template-columns:1fr">
-     <label>Salesperson name (added to messages and enquiries)<input class="inp" id="meN" value="${esc(me.name || '')}"></label><label>Salesperson phone<input class="inp" id="meP" inputmode="tel" value="${esc(me.phone || '')}"></label>
-     <label>Current exhibition<input class="inp" id="meE" placeholder="e.g. IMTEX 2027 · Bengaluru · Hall 3" value="${esc(EVT())}"></label>
-     <label>Expo mode starts after idle (minutes, 0 = off)<input class="inp" id="meI" type="number" min="0" max="60" value="${store.get('idle', 3)}"></label></div>
-     <div class="btnrow"><button class="pill red" id="meS">Save</button></div>
-     <h3 style="margin-top:24px">Offline</h3><p>Save every catalogue page, PDF and the card reader on this iPad so the kit works without internet at the expo (about 70 MB).</p><div class="btnrow"><button class="pill dark" id="offB">${I.dl} Save everything for offline</button></div><div id="offS" class="mono" style="margin-top:10px;text-transform:none;letter-spacing:0"></div>
-     <h3 style="margin-top:24px">Install on iPad</h3><p>In Safari tap <b>Share</b> → <b>Add to Home Screen</b>, then always open the kit from that icon. Visitors are stored inside the Home Screen app.</p>
-     <h3 style="margin-top:24px">Team PIN</h3><p>Change the PIN for this iPad only.</p><div class="btnrow"><input class="inp" id="pinN" inputmode="numeric" maxlength="6" placeholder="New 6-digit PIN" style="width:200px"><button class="pill" id="pinS">Change PIN</button><button class="pill" id="lockB">${I.lock} Lock now</button></div></div>
-   <div class="box"><div class="b24h"><h3 style="margin:0">Bitrix24 CRM</h3><span class="bx ${st[0]}">${st[1]}</span></div>
-     <p>Each visitor enquiry is sent to your Bitrix24 as soon as the iPad is on Wi-Fi. If the expo Wi-Fi drops, enquiries wait safely on the iPad and go automatically when it is back. Card and discussion-sheet photos stay on the iPad.</p>
-     <label class="chk" style="margin-top:14px"><input type="checkbox" id="bOn" ${c.on || !c.url ? 'checked' : ''}> Send visitor enquiries to Bitrix24</label>
-     <div class="flbl">Inbound webhook URL</div>${host ? `<div class="masked" id="bMask"><span>${esc(host)} · key hidden</span><button class="pill" id="bChg">Change</button></div>` : ''}
-     <input class="inp" id="bUrl" ${host ? 'hidden' : ''} style="width:100%" placeholder="https://yourcompany.bitrix24.in/rest/1/abc123xyz/" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="url">
-     <div class="flbl">Create each visitor in Bitrix24 as</div><div class="seg" id="bMode"><button class="${c.mode !== 'deal' ? 'on' : ''}" data-v="lead">Lead</button><button class="${c.mode === 'deal' ? 'on' : ''}" data-v="deal">Deal + contact + company</button></div>
-     <div class="vform" style="margin-top:12px"><label>Source<select class="inp" id="bSrc">${srcs.map(x => `<option value="${esc(x[0])}" ${x[0] === c.src ? 'selected' : ''}>${esc(x[1])}</option>`).join('')}</select></label>
-       <label id="bCatW" ${c.mode === 'deal' ? '' : 'hidden'}>Deal pipeline<select class="inp" id="bCat">${cats.map(x => `<option value="${esc(x[0])}" ${String(x[0]) === String(c.cat) ? 'selected' : ''}>${esc(x[1])}</option>`).join('')}</select></label>
-       <label>Responsible user ID (optional)<input class="inp" id="bUser" inputmode="numeric" placeholder="Webhook owner" value="${esc(c.user || '')}"></label></div>
-     <label class="chk" style="margin-top:12px"><input type="checkbox" id="bPh" ${c.photos ? 'checked' : ''}> Also attach card and sheet photos to the Bitrix24 record</label>
-     <div class="btnrow"><button class="pill red" id="bSave">Save &amp; test connection</button>${c.url && c.on ? `<button class="pill" data-syncpill>${IC.sync}<span>Sync now</span></button>` : ''}${c.url && c.on && offN ? `<button class="pill" id="bOld">Send ${offN} earlier visitor${offN > 1 ? 's' : ''}</button>` : ''}</div>
-     <div id="bRes">${c.blind ? '<p class="note" style="margin-top:12px">Bitrix24 accepts enquiries from this iPad but does not let it read the reply, so the kit cannot confirm each one. Check the first few in Bitrix24.</p>' : ''}</div>
-     <details class="help"><summary>How to get the webhook URL (once, about 2 minutes)</summary><ol><li>In Bitrix24 open <b>Developer resources → Other → Inbound webhook</b>.</li><li>Under permissions tick <b>CRM (crm)</b> only, then <b>Save</b>.</li><li>Copy the webhook URL and paste it above, then tap <b>Save &amp; test connection</b>.</li><li>Create it while signed in as a user who is allowed to add leads — enquiries are recorded as created by that user unless you set a responsible user ID.</li></ol>
-       <p>On a Bitrix24 set to simple CRM (no leads), choose <b>Deal + contact + company</b>, or keep Lead — Bitrix24 turns it into a deal automatically.</p><p>The webhook URL works like a password. It is stored only on this iPad and never in the kit’s public files. If an iPad is lost, delete that webhook in Bitrix24 and make a new one.</p></details></div></div>
-  <div class="box" style="margin-top:16px"><h3>Visitor data on this iPad</h3><p id="vStat">Checking…</p><div class="btnrow"><button class="pill" id="vBk">${I.dl} Export / backup</button><button class="pill" id="vClr">Delete all visitor data…</button></div></div>
-  <p class="foot">Berlin Expo Kit · catalogues 2026 · ${esc(K.company.web)}</p>`; };
-AFTER.settings = () => {
-  if(!VS_READY){ loadVS().then(() => { if(location.hash === '#settings') route(); }); }
-  $('#meS').onclick = () => { store.set('me', { name: $('#meN').value.trim(), phone: $('#meP').value.trim() }); store.set('event', $('#meE').value.trim()); store.set('idle', Math.max(0, +$('#meI').value || 0)); armIdle(); toast('Saved'); };
-  $('#offB').onclick = () => offline($('#offS'));
-  $('#pinS').onclick = async () => { const p = $('#pinN').value.trim(); if(!/^\d{6}$/.test(p)){ toast('Enter 6 digits'); return; } store.set('pin', await sha(p)); $('#pinN').value = ''; toast('PIN changed on this iPad'); };
-  $('#lockB').onclick = () => { sessionStorage.removeItem('kit.ok'); lockScreen(); };
-  offStatus($('#offS'));
-  let mode = B24.cfg().mode === 'deal' ? 'deal' : 'lead';
-  $('#bMode').onclick = e => { const b = e.target.closest('[data-v]'); if(!b) return; mode = b.dataset.v; $$('#bMode button').forEach(x => x.classList.toggle('on', x === b)); $('#bCatW').hidden = mode !== 'deal'; };
-  const chg = $('#bChg'); if(chg) chg.onclick = () => { $('#bMask').hidden = true; $('#bUrl').hidden = false; $('#bUrl').focus(); };
-  $('#bSave').onclick = async () => {
-    const old = B24.cfg(), raw = ($('#bUrl').hidden ? old.url : $('#bUrl').value.trim()) || '';
-    const m = raw.match(/^(https:\/\/[^/\s]+\/rest\/\d+\/[A-Za-z0-9_]+)(?:\/.*)?$/);
-    if(!m){ toast(raw ? 'That is not a Bitrix24 webhook URL' : 'Paste the webhook URL first'); $('#bUrl').hidden = false; $('#bUrl').focus(); return; }
-    const c = Object.assign({}, old, { url: m[1] + '/', on: $('#bOn').checked, mode, src: $('#bSrc').value, cat: $('#bCat').value, user: $('#bUser').value.replace(/\D/g, ''), photos: $('#bPh').checked, blind: false });
-    if(c.url !== old.url){ c.srcs = null; c.cats = null; }
-    $('#bRes').innerHTML = '<p class="note" style="margin-top:12px">Testing the connection…</p>';
-    const r = await b24Test(c);
-    if(!r.ok && !r.net) c.on = false;
-    store.set('b24', c); route();
-    $('#bRes').innerHTML = r.ok ? `<p class="note ok" style="margin-top:12px"><b>Connected to ${esc(B24.host(c))}.</b> ${r.blind ? 'Bitrix24 accepts enquiries but does not let the iPad read replies, so each one cannot be confirmed. Leads mode is used.' : 'New visitors will go to Bitrix24 as ' + (c.mode === 'deal' ? 'deals.' : 'leads.')}</p>`
-      : r.net ? `<p class="note" style="margin-top:12px"><b>Saved, but not tested:</b> ${esc(r.msg)}. Enquiries will be sent when the iPad is online.</p>`
-      : `<p class="note" style="margin-top:12px"><b>Bitrix24 refused the connection:</b> ${esc(r.msg)}. Sending is switched off until this is fixed.</p>`;
-    if(r.ok) b24Sync();
-  };
-  const bo = $('#bOld'); if(bo) bo.onclick = async () => { for(const v of VS.filter(x => !x.b24 || x.b24.state === 'off')){ v.b24 = Object.assign(v.b24 || {}, { state: 'pending' }); await saveV(v); } route(); b24Sync(true); };
-  $$('[data-syncpill]').forEach(b => b.onclick = () => b24Sync(true)); paintSync();
-  $('#vBk').onclick = () => exportSheet();
-  $('#vClr').onclick = e => { const b = e.currentTarget, unsent = VS.filter(v => v.b24 && ['pending', 'update', 'error'].includes(v.b24.state)).length;
-    if(!b.dataset.armed){ b.dataset.armed = 1; b.classList.add('red'); b.textContent = unsent ? `${unsent} not in Bitrix24 yet — tap again to delete anyway` : 'Tap again to delete everything'; setTimeout(() => { if(b.isConnected){ delete b.dataset.armed; b.classList.remove('red'); b.textContent = 'Delete all visitor data…'; } }, 4000); return; }
-    DB.clear('visitors').then(() => DB.clear('photos')).then(() => { VS = []; toast('All visitor data deleted from this iPad'); route(); }); };
-  (async () => { const el = $('#vStat'); if(!el) return; const n = VS.length, p = VS.reduce((a, v) => a + (v.photos || []).length, 0); let sz = '';
-    try{ if(navigator.storage && navigator.storage.estimate){ const e = await navigator.storage.estimate(); sz = ` · the kit uses ${Math.round((e.usage || 0) / 1048576)} MB of this iPad`; } }catch(er){}
-    let per = ''; try{ if(navigator.storage && navigator.storage.persisted) per = (await navigator.storage.persisted()) ? ' · protected from automatic clean-up' : ''; }catch(er){}
-    el.textContent = `${n} visitor${n === 1 ? '' : 's'} and ${p} photo${p === 1 ? '' : 's'}${sz}${per}. ${store.get('lastBackup', '') ? 'Last backup ' + new Date(store.get('lastBackup')).toLocaleString('en-IN') + '.' : 'No backup made yet.'}`; })();
-};
-const OCR_FILES = ['ocr/tesseract.min.js', 'ocr/worker.min.js', 'ocr/tesseract-core-simd-lstm.wasm.js', 'ocr/tesseract-core-lstm.wasm.js', 'ocr/eng.traineddata.gz'];
+const OCR_FILES = ['lib/jspdf.umd.min.js', 'lib/pdf-fonts.js', 'ocr/tesseract.min.js', 'ocr/worker.min.js', 'ocr/tesseract-core-simd-lstm.wasm.js', 'ocr/tesseract-core-lstm.wasm.js', 'ocr/eng.traineddata.gz'];
 function allAssets(){ const a = OCR_FILES.slice(); K.catalogues.forEach(c => { a.push(pdfUrl(c.id)); const ix = IDX[c.id]; if(ix && ix.w) for(let p = 1; p <= ix.n; p++){ a.push(pageImg(c.id, p)); a.push(pageImg(c.id, p, 1)); } }); return a; }
 async function offStatus(el){ if(!el || !('caches' in window)) return; try{ const c = await caches.open('kit-media'); const keys = await c.keys(); const all = allAssets(); el.textContent = `${Math.min(keys.length, all.length)} of ${all.length} files saved on this iPad.`; }catch(e){} }
 async function offline(el){
@@ -1161,8 +1108,857 @@ function attract(){
 I.calc = CICON.calc;
 
 let idleT = null;
-function armIdle(){ clearTimeout(idleT); const m = store.get('idle', 3); if(m > 0) idleT = setTimeout(() => { if(!$('.lock') && !$('.viewer') && !$('.sheet') && !$('.cam') && !$('.photov') && !window.VDIRTY) attract(); else armIdle(); }, m * 60000); }
+function armIdle(){ clearTimeout(idleT); const m = store.get('idle', 3); if(m > 0 && OCC().type === 'expo') idleT = setTimeout(() => { if(!$('.lock') && !$('.viewer') && !$('.sheet') && !$('.cam') && !$('.photov') && !window.VDIRTY && !MEET.get() && !/^#(quote|settings)/.test(location.hash)) attract(); else armIdle(); }, m * 60000); }
 ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(ev => window.addEventListener(ev, () => { if(!ATT) armIdle(); }, { passive: true }));
+
+/* =====================================================================
+   SALES DESK — team, occasions, meetings, quotations, PDF sharing
+   Everything below stays on the device (IndexedDB / localStorage). Prices are never part of the public site.
+   ===================================================================== */
+const ymd = d => { d = d || new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const addDays = (n, from) => { const d = from ? new Date(from + 'T00:00') : new Date(); d.setDate(d.getDate() + n); return ymd(d); };
+const fmtD = s => s ? new Date(String(s).length === 10 ? s + 'T00:00' : s).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+const ini = n => ((String(n || '').match(/\b[A-Za-z]/g) || ['?']).slice(0, 2).join('')).toUpperCase();
+const HUES = ['#AD1423', '#3D6E99', '#111418', '#1E6B34', '#8A5A00', '#5B3E99'];
+const hue = s => HUES[[...String(s || '')].reduce((a, c) => a + c.charCodeAt(0), 0) % HUES.length];
+const av = (m, cls = '') => `<span class="av ${cls}" style="--h:${hue(m && m.name)}">${esc(ini(m && m.name))}</span>`;
+const uid36 = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const inr = (n, d = 0) => (isFinite(n) ? +n : 0).toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d });
+const num = v => { const n = parseFloat(String(v == null ? '' : v).replace(/[,\s₹]/g, '')); return isFinite(n) ? n : 0; };
+const waNum = p => { let n = String(p || '').replace(/\D/g, ''); if(n.length === 11 && n[0] === '0') n = n.slice(1); if(n.length === 10) n = '91' + n; return n; };
+const sheetEl = (html, cls = '', max = 760) => { const d = document.createElement('div'); d.className = 'sheet ' + cls; d.innerHTML = `<div class="in" style="max-width:${max}px"><div class="grab"></div>${html}</div>`; d.addEventListener('click', e => { if(e.target === d) d.remove(); }); document.body.appendChild(d); return d; };
+const safeName = s => String(s || '').replace(/[·•|]/g, '-').replace(/&/g, 'and').replace(/[\/\\:*?"<>#%'’]/g, '-').replace(/\s*-\s*-+\s*/g, ' - ').replace(/\s+/g, ' ').trim().replace(/[.\s-]+$/, '');
+
+/* ---------- Indian states (for GST: CGST+SGST inside Maharashtra, IGST outside) ---------- */
+const STATES = ['Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh', 'Jharkhand', 'Karnataka', 'Kerala', 'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha', 'Punjab', 'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal', 'Andaman and Nicobar Islands', 'Chandigarh', 'Dadra and Nagar Haveli and Daman and Diu', 'Delhi', 'Jammu and Kashmir', 'Ladakh', 'Lakshadweep', 'Puducherry'];
+const STATE_OF = (() => { const m = {}; Object.entries({
+  'Maharashtra': 'Navi Mumbai,Chhatrapati Sambhajinagar,Pimpri Chinchwad,Pimpri,Chinchwad,Bhosari,Chakan,Talegaon,Ranjangaon,Hinjewadi,Pune,Mumbai,Thane,Vasai,Bhiwandi,Palghar,Nashik,Sinnar,Aurangabad,Nagpur,Kolhapur,Satara,Sangli,Ahmednagar,Jalgaon,Solapur',
+  'Gujarat': 'Ahmedabad,Vadodara,Baroda,Surat,Rajkot,Jamnagar,Bhavnagar,Vapi,Ankleshwar,Bharuch,Morbi,Gandhinagar,Mehsana,Sanand,Halol',
+  'Delhi': 'Delhi,New Delhi', 'Chandigarh': 'Chandigarh', 'Bihar': 'Patna', 'Assam': 'Guwahati', 'Goa': 'Goa,Margao,Panaji',
+  'Uttar Pradesh': 'Greater Noida,Noida,Ghaziabad,Lucknow,Kanpur,Agra,Aligarh,Meerut,Moradabad,Bareilly,Varanasi,Prayagraj,Allahabad,Gorakhpur',
+  'Haryana': 'Gurgaon,Gurugram,Faridabad,Manesar,Sonipat,Bahadurgarh,Rewari,Dharuhera,Bawal,Panchkula,Ambala,Yamunanagar,Karnal,Panipat,Rohtak,Hisar',
+  'Punjab': 'Ludhiana,Jalandhar,Amritsar,Mohali', 'Rajasthan': 'Jaipur,Jodhpur,Udaipur,Kota,Bhiwadi,Neemrana,Alwar,Ajmer,Bhilwara',
+  'Madhya Pradesh': 'Indore,Pithampur,Bhopal,Jabalpur,Gwalior,Dewas', 'Chhattisgarh': 'Raipur,Bhilai,Durg,Bilaspur', 'Uttarakhand': 'Rudrapur,Haridwar,Dehradun',
+  'West Bengal': 'Kolkata,Howrah,Durgapur,Asansol,Siliguri,Haldia', 'Jharkhand': 'Jamshedpur,Ranchi,Dhanbad,Bokaro', 'Odisha': 'Bhubaneswar,Cuttack,Rourkela',
+  'Telangana': 'Hyderabad,Secunderabad', 'Andhra Pradesh': 'Visakhapatnam,Vizag,Vijayawada,Guntur,Nellore,Tirupati,Kakinada',
+  'Karnataka': 'Bengaluru,Bangalore,Mysuru,Mysore,Tumakuru,Belagavi,Belgaum,Hubballi,Hubli,Dharwad,Mangaluru,Mangalore',
+  'Tamil Nadu': 'Hosur,Chennai,Coimbatore,Tiruppur,Madurai,Trichy,Tiruchirappalli,Salem,Erode,Sriperumbudur,Oragadam,Ambattur',
+  'Kerala': 'Kochi,Cochin,Thiruvananthapuram,Trivandrum,Kozhikode,Calicut,Thrissur,Palakkad',
+  'Dadra and Nagar Haveli and Daman and Diu': 'Silvassa,Daman', 'Himachal Pradesh': 'Baddi,Parwanoo', 'Jammu and Kashmir': 'Jammu,Srinagar'
+}).forEach(([st, cs]) => cs.split(',').forEach(c => m[c.toLowerCase()] = st)); return m; })();
+const stateOf = city => { const c = String(city || '').toLowerCase().trim(); if(!c) return ''; if(STATE_OF[c]) return STATE_OF[c]; const hit = Object.keys(STATE_OF).find(k => new RegExp('\\b' + k + '\\b').test(c)); return hit ? STATE_OF[hit] : ''; };
+
+/* ================= TEAM (several salespeople, one kit) ================= */
+const TEAM = {
+  list(){ let t = store.get('team', null);
+    if(!t){ t = (K.team || []).filter(m => m && m.name).map((m, i) => Object.assign({ id: 'u-' + slug(m.name), role: i ? 'sales' : 'admin' }, m));
+      const me = store.get('me', {}); if(me.name && !t.some(m => norm(m.name) === norm(me.name))) t.unshift({ id: uid36(), name: me.name, phone: me.phone || '', role: t.length ? 'sales' : 'admin' });
+      if(t.length) store.set('team', t); }
+    return t; },
+  save(t){ store.set('team', t); paintMe(); },
+  get(id){ return TEAM.list().find(m => m.id === id) || null; },
+  cur(){ return TEAM.get(store.get('uid', '')); },
+  isAdmin(){ const t = TEAM.list(); if(!t.some(m => m.role === 'admin')) return true; const c = TEAM.cur(); return !!(c && c.role === 'admin'); }
+};
+const ME = () => TEAM.cur() || (() => { const me = store.get('me', {}); return { id: '', name: me.name || '', phone: me.phone || '' }; })();
+const memberHash = (m, pin) => sha('member:' + m.id + ':' + pin);
+function paintMe(){ const m = ME(); $$('[data-me]').forEach(b => { b.innerHTML = m.name ? av(m) : `<span class="av" style="--h:#5A6068">${I.user}</span>`; b.title = m.name ? m.name + ' · profile & settings' : 'Profile & settings'; }); }
+
+function whoPick(cancelable){
+  return new Promise(res => {
+    const d = document.createElement('div'); d.className = 'lock who'; let pinFor = null, v = '';
+    const finish = m => { if(m){ store.set('uid', m.id); sessionStorage.setItem('kit.who', '1'); } d.remove(); document.removeEventListener('keydown', kd); paintMe(); if(m && cancelable) route(); res(m); };
+    const side = `<div class="r"><div class="disp">Who’s<br>selling<br>today?</div></div>`;
+    const paint = () => { const t = TEAM.list(), cur = TEAM.cur();
+      if(!t.length){
+        d.innerHTML = `<div class="l"><img src="img/logo-wordmark.webp" alt="Berlin Machineries" style="height:50px"><div class="wbox"><div class="mono">First time on this device</div><h2 class="disp">Your profile</h2>
+          <p>Your name and number go on the messages, catalogues and quotations you send. Add the rest of the team later in Settings → Team.</p>
+          <form id="wF" class="vform" style="grid-template-columns:1fr 1fr"><label class="wide">Your name *<input class="inp" name="name" autocomplete="name"></label><label>Designation<input class="inp" name="desig" placeholder="e.g. Sales Manager"></label><label>Region<input class="inp" name="region" placeholder="e.g. Pune"></label>
+            <label>Mobile<input class="inp" name="phone" inputmode="tel"></label><label>E-mail<input class="inp" name="email" inputmode="email" autocapitalize="off"></label>
+            <div class="wide btnrow" style="margin:4px 0 0"><button class="pill red big" type="submit">Continue ${I.r}</button></div></form>
+          <p class="mono" style="text-transform:none;letter-spacing:0">You become the kit’s admin on this device: team, price book and quotation terms.</p></div></div>${side}`;
+        $('#wF', d).onsubmit = e => { e.preventDefault(); const f = Object.fromEntries(new FormData(e.target).entries()); if(!f.name.trim()){ toast('Add your name'); return; }
+          const m = { id: uid36(), name: f.name.trim(), desig: f.desig.trim(), region: f.region.trim(), phone: f.phone.trim(), email: f.email.trim().toLowerCase(), code: ini(f.name), role: 'admin' }; TEAM.save([m]); finish(m); };
+        setTimeout(() => { const i = $('#wF input', d); if(i) i.focus(); }, 300); return; }
+      if(pinFor){ d.innerHTML = `<div class="l">${av(pinFor, 'xl')}<div class="mono">${esc(pinFor.name)} · personal PIN</div><div class="dots">${'<i></i>'.repeat(pinFor.pinLen || 4)}</div>
+          <div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9, '‹', 0, '⌫'].map(n => `<button data-k="${n}">${n}</button>`).join('')}</div><div class="mono">‹ back to the team</div></div>${side}`; return; }
+      d.innerHTML = `<div class="l"><img src="img/logo-wordmark.webp" alt="Berlin Machineries" style="height:46px"><div class="wbox"><div class="mono">Berlin Sales Kit · ${t.length} in the team</div><h2 class="disp">Choose your profile</h2>
+        <div class="wgrid">${t.map(m => `<button class="wcard ${cur && cur.id === m.id ? 'on' : ''}" data-m="${m.id}">${av(m, 'lg')}<b>${esc(m.name)}</b><small>${esc([m.desig, m.region].filter(Boolean).join(' · ') || (m.role === 'admin' ? 'Admin' : 'Sales'))}</small>${m.pin ? `<i class="lk">${I.lock}</i>` : ''}</button>`).join('')}</div>
+        ${cancelable ? '<div class="btnrow"><button class="pill" data-x>Cancel</button></div>' : ''}</div></div>${side}`;
+    };
+    const key = async k => { if(!pinFor) return; const n = pinFor.pinLen || 4;
+      if(k === '‹'){ pinFor = null; v = ''; paint(); return; } if(k === '⌫'){ v = v.slice(0, -1); } else if(v.length < n) v += k;
+      $$('.dots i', d).forEach((i, x) => i.classList.toggle('f', x < v.length));
+      if(v.length === n){ const ok = (await memberHash(pinFor, v)) === pinFor.pin; if(ok) finish(pinFor); else { $('.dots', d).classList.add('err'); setTimeout(() => { v = ''; $$('.dots i', d).forEach(i => i.classList.remove('f')); $('.dots', d).classList.remove('err'); }, 450); } } };
+    d.addEventListener('click', e => { if(e.target.closest('[data-x]')){ finish(null); return; }
+      const c = e.target.closest('[data-m]'); if(c){ const m = TEAM.get(c.dataset.m); if(!m) return; if(m.pin && !(cancelable === 'free')){ pinFor = m; v = ''; paint(); } else finish(m); return; }
+      const k = e.target.closest('[data-k]'); if(k) key(k.dataset.k); });
+    const kd = e => { if(!pinFor) return; if(/^\d$/.test(e.key)) key(e.key); if(e.key === 'Backspace') key('⌫'); if(e.key === 'Escape') key('‹'); };
+    document.addEventListener('keydown', kd);
+    paint(); document.body.appendChild(d);
+  });
+}
+async function ensureWho(){ const t = TEAM.list();
+  if(!t.length || !TEAM.cur() || (store.get('shared', false) && sessionStorage.getItem('kit.who') !== '1')) await whoPick(false); paintMe(); }
+function meMenu(){ const m = ME(), adm = TEAM.isAdmin(), o = OCC();
+  const d = sheetEl(`<div class="mecard">${av(m, 'xl')}<div><h2 class="disp" style="font-size:28px;margin:0">${esc(m.name || 'Not set')}</h2><div style="color:var(--steel);font-weight:600">${esc([m.desig, m.region].filter(Boolean).join(' · ') || (m.role === 'admin' ? 'Admin' : 'Sales team'))}</div><div class="mono" style="margin-top:4px;text-transform:none;letter-spacing:0">${esc([m.phone, m.email].filter(Boolean).join(' · '))}</div></div></div>
+    <button class="occbar" data-a="occ"><span class="mono">Now</span><b>${esc(mtName(o.type))}${o.name ? ' · ' + esc(o.name) : ''}</b><span class="red">Change ${I.r}</span></button>
+    <div class="mlist">${[['desk', I.brief, 'Sales desk', 'Follow-ups, customers and quotations'], ['quote', I.quote, 'New quotation', 'Pick a machine, add the price, send the PDF'], ['who', I.users, 'Switch user', TEAM.list().length > 1 ? 'Hand the kit to a colleague' : 'Add colleagues in Settings → Team'], ['settings', I.gear, 'Settings', adm ? 'Team, price book, quotation terms, Bitrix24' : 'This device, offline, PIN'], ['lock', I.lock, 'Lock the kit', 'Ask for the team PIN again']]
+      .map(x => `<button data-a="${x[0]}">${x[1]}<span><b>${x[2]}</b><small>${x[3]}</small></span>${I.r}</button>`).join('')}</div>`, '', 560);
+  d.addEventListener('click', async e => { const a = e.target.closest('[data-a]'); if(!a) return; d.remove(); const k = a.dataset.a;
+    if(k === 'desk') location.hash = '#desk'; if(k === 'settings') location.hash = '#settings'; if(k === 'quote') newQuote({});
+    if(k === 'occ') occSheet(); if(k === 'who') whoPick(true);
+    if(k === 'lock'){ sessionStorage.removeItem('kit.ok'); sessionStorage.removeItem('kit.who'); await lockScreen(); await ensureWho(); route(); } });
+}
+
+/* ================= OCCASIONS (expo, customer visit, office meeting, call) ================= */
+const MT = [['visit', 'Customer visit'], ['office', 'At our office'], ['expo', 'Exhibition'], ['video', 'Video call'], ['call', 'Phone call']];
+const mtName = k => (MT.find(x => x[0] === k) || MT[0])[1];
+const OCC = () => { const o = store.get('occ', null); if(o) return o; const ev = store.get('event', ''); return { type: ev ? 'expo' : 'visit', name: ev }; };
+const occLabel = v => v.mtype === 'expo' || (!v.mtype && v.event) ? (v.event || 'Exhibition') : mtName(v.mtype) + (v.event ? ' · ' + v.event : '');
+function occSheet(){
+  const o = OCC(), recent = [...new Set(VS.map(v => v.event).filter(Boolean))].slice(0, 8);
+  const ph = { expo: 'e.g. IMTEX 2027 · Bengaluru · Hall 3', visit: 'Optional — e.g. Bhosari MIDC visits', office: 'Optional — e.g. Pimpri office', video: 'Optional', call: 'Optional' };
+  const d = sheetEl(`<h2 class="disp" style="font-size:30px;margin:0 0 6px">What are you doing now?</h2><p style="color:var(--steel);margin:0 0 14px">Every customer you save is tagged with this, and it goes to Bitrix24 with the enquiry. Exhibition mode also turns on the idle showcase loop.</p>
+    <div class="seg" id="ocT">${MT.map(x => `<button data-v="${x[0]}" class="${o.type === x[0] ? 'on' : ''}">${x[1]}</button>`).join('')}</div>
+    <label class="flbl" style="display:block">Name <span id="ocH" style="font-weight:500">${o.type === 'expo' ? '(the exhibition)' : '(optional)'}</span></label><input class="inp" id="ocN" style="width:100%" placeholder="${esc(ph[o.type])}" value="${esc(o.name || '')}">
+    ${recent.length ? `<div class="chips" style="margin-top:12px">${recent.map(e => `<button class="chip" data-e="${esc(e)}">${esc(e)}</button>`).join('')}</div>` : ''}
+    <div class="btnrow"><button class="pill red" id="ocS">Save</button></div>`, '', 640);
+  let t = o.type;
+  d.addEventListener('click', e => { const b = e.target.closest('#ocT [data-v]'); if(b){ t = b.dataset.v; $$('#ocT button', d).forEach(x => x.classList.toggle('on', x === b)); $('#ocN', d).placeholder = ph[t]; $('#ocH', d).textContent = t === 'expo' ? '(the exhibition)' : '(optional)'; }
+    const c = e.target.closest('[data-e]'); if(c) $('#ocN', d).value = c.dataset.e;
+    if(e.target.closest('#ocS')){ const n = $('#ocN', d).value.trim(); if(t === 'expo' && !n){ toast('Add the exhibition name'); return; } store.set('occ', { type: t, name: n }); store.set('event', t === 'expo' ? n : ''); d.remove(); VF = 'cur'; route(); armIdle(); toast(mtName(t) + (n ? ' · ' + n : '')); } });
+}
+
+/* ================= MESSAGES (formal, editable templates) ================= */
+const MSGS = () => { const o = store.get('tpl', {}); return K.messages.map(m => Object.assign({}, m, { text: o[m.id] || m.text, edited: !!o[m.id] })); };
+function signature(m){ m = m || ME(); return [m.name, m.desig, 'Berlin Machineries Pvt. Ltd., Pune', [m.phone || K.company.phone, m.email || K.company.email].filter(Boolean).join(' | '), K.company.web].filter(Boolean).join('\n'); }
+function whenPhrase(v){ const t = (v && v.mtype) || (v && v.event ? 'expo' : OCC().type), same = !v || !v.at || ymd(new Date(v.at)) === ymd();
+  if(t === 'expo'){ const ev = (v && v.event) || OCC().name; return ev ? 'at ' + ev : 'at the exhibition'; }
+  if(!same) return 'during our recent meeting';
+  return { visit: 'during our meeting today', office: 'during your visit to our office today', video: 'on our video call today', call: 'on our call today' }[t] || 'today'; }
+const interestOf = v => { const l = ((v && v.int) || []).map(i => (lineById(i) || {}).t).filter(Boolean); return l.length ? ' for ' + (l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1] : l[0]) : ''; };
+const fillMsg = (t, vars) => String(t).replace(/\{(\w+)\}/g, (m, k) => vars[k] != null ? vars[k] : '').replace(/\n{3,}/g, '\n\n').trim();
+const custOf = id => id ? VS.find(v => v.id === id) || null : null;
+
+/* ================= SEND SHEET — real PDFs on WhatsApp, with a formal message ================= */
+function sendSheet(o){
+  // o: { title, kind: 'cat'|'quote'|'msg', files: [{ name, size, make }], extra: [{ name, size, make, label, on }], cust, vars, tpl, onSent }
+  const cust = Object.assign({}, o.cust || {}), me = ME(); let tplId = o.tpl, msgEdited = false;
+  const tpls = MSGS().filter(m => m.kind === o.kind);
+  if(!tplId || !tpls.some(t => t.id === tplId)) tplId = (tpls[0] || {}).id;
+  const vars = () => Object.assign({ name: cust.name || 'Sir/Madam', company: cust.company || '', when: whenPhrase(cust.at ? cust : null), interest: interestOf(cust), signature: signature(me), me: me.name || '' }, o.vars || {});
+  const files = (o.files || []).map(f => ({ f, st: 'wait' })), extra = (o.extra || []).map(f => ({ f, st: 'off', on: !!f.on }));
+  const active = () => files.concat(extra.filter(x => x.on));
+  const d = sheetEl(`<div class="shd"><div><h2 class="disp" style="font-size:30px;margin:0">${esc(o.title || 'Send to customer')}</h2><p class="mono" style="text-transform:none;letter-spacing:0;margin:4px 0 0">${esc(cust.company || cust.name || 'Choose who it goes to')}</p></div><button class="icon" data-x>${I.x}</button></div>
+    <div class="sgrid"><div>
+      <label class="flbl" style="display:block;margin-top:6px">Customer WhatsApp number</label><div class="sto"><input class="inp" id="sTo" inputmode="tel" placeholder="98xxx xxxxx — or choose in WhatsApp" value="${esc(cust.phone || '')}"><button class="pill" id="sPick">${I.users} ${cust.id ? 'Change' : 'Customer'}</button></div>
+      ${tpls.length > 1 ? `<div class="flbl">Message</div><div class="chips" id="sTp">${tpls.map(t => `<button class="chip ${t.id === tplId ? 'on' : ''}" data-t="${t.id}">${esc(t.name)}</button>`).join('')}</div>` : '<div class="flbl">Message</div>'}
+      <textarea class="inp msg" id="sTx" rows="12" style="width:100%;margin-top:8px"></textarea>
+      <p class="cnote">*Bold* shows in bold on WhatsApp. Edit freely — standard texts are set by your admin in Settings → Messages.</p></div>
+    <div><div class="flbl" style="margin-top:6px">${o.kind === 'msg' ? 'No attachment' : 'Attachments'}</div><div class="sfiles" id="sF"></div>
+      ${extra.length ? `<div class="flbl">Also attach</div><div class="chips" id="sEx">${extra.map((x, i) => `<button class="chip ${x.on ? 'on' : ''}" data-ex="${i}">${esc(x.f.label || x.f.name)}</button>`).join('')}</div>` : ''}
+      <div class="wsteps">
+        <div class="wst"><i>1</i><div><b>Message</b><small>Opens ${esc(cust.name ? cust.name.split(' ')[0] + '’s' : 'the')} WhatsApp chat with the message ready — press send.</small></div><button class="pill wa" id="sMsg">${I.wa} Open chat</button></div>
+        ${o.kind === 'msg' ? '' : `<div class="wst"><i>2</i><div><b>PDF${active().length > 1 ? 's' : ''}</b><small>Choose WhatsApp → the same chat. ${navigator.canShare ? 'They arrive as documents.' : 'On this computer the PDFs download — drag them into WhatsApp Web.'}</small></div><button class="pill wa" id="sPdf" disabled>${I.share} Send PDF${active().length > 1 ? 's' : ''}</button></div>`}
+      </div>
+      <div class="btnrow" style="margin-top:12px">${o.kind === 'msg' ? '' : `<button class="pill" id="sAll">${I.share} PDF + message together</button><button class="pill" id="sDl">${I.dl} Download</button>`}<button class="pill" id="sMail">${I.mail} E-mail</button><button class="pill" id="sCp">${I.copy} Copy message</button></div>
+    </div></div>`, 'send', 1040);
+  const tx = $('#sTx', d), msg = () => tx.value;
+  const setTpl = () => { const t = tpls.find(x => x.id === tplId); tx.value = t ? fillMsg(t.text, vars()) : fillMsg((o.vars && o.vars.text) || '', vars()); };
+  setTpl(); tx.oninput = () => { msgEdited = true; };
+  const paintF = () => { const box = $('#sF', d); if(!box) return; const a = active();
+    box.innerHTML = o.kind === 'msg' ? '<p class="cnote" style="margin:0">Text only.</p>' : a.map(x => `<div class="sfile ${x.st}"><span class="pdf">PDF</span><div><b>${esc(x.f.name)}</b><small>${x.st === 'ok' ? (x.blob ? (x.blob.size / 1048576).toFixed(1) + ' MB · ready' : 'ready') : x.st === 'err' ? esc(x.err || 'Could not prepare') : x.f.size ? x.f.size + ' MB · preparing…' : 'Preparing…'}</small></div>${x.st === 'ok' ? `<span class="okc">${I.check}</span>` : x.st === 'err' ? '<span class="red">!</span>' : '<span class="spin"></span>'}</div>`).join('');
+    const ready = a.length && a.every(x => x.st === 'ok'), bp = $('#sPdf', d); if(bp){ bp.disabled = !ready; bp.lastChild.textContent = ready ? ` Send PDF${a.length > 1 ? 's' : ''}` : ' Preparing…'; } };
+  const prep = x => { if(x.st === 'ok' || x.st === 'busy') return; x.st = 'busy'; paintF(); Promise.resolve().then(() => x.f.make()).then(b => { x.blob = b; x.st = 'ok'; }).catch(e => { x.st = 'err'; x.err = navigator.onLine ? (e.message || 'Could not prepare') : 'Offline and not saved on this device'; }).then(paintF); };
+  files.forEach(prep); paintF();
+  const fileObjs = () => active().filter(x => x.blob).map(x => new File([x.blob], x.f.name, { type: 'application/pdf' }));
+  let logged = {};
+  const sent = how => { if(logged[how]) return; logged[how] = 1; if(o.onSent) o.onSent(how, { to: $('#sTo', d).value, files: active().map(x => x.f.name), tpl: tplId, cust }); };
+  const download = () => { fileObjs().forEach((f, i) => setTimeout(() => { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 8000); }, i * 350)); };
+  d.addEventListener('click', async e => {
+    if(e.target.closest('[data-x]')){ d.remove(); return; }
+    if(e.target.closest('#sPick')){ custPick(v => { Object.keys(cust).forEach(k => delete cust[k]); Object.assign(cust, v); $('#sTo', d).value = v.phone || ''; $('.shd .mono', d).textContent = v.company || v.name; if(!msgEdited) setTpl(); $('#sPick', d).lastChild.textContent = ' Change'; }); return; }
+    const t = e.target.closest('[data-t]'); if(t){ if(msgEdited && !confirmSwap(t)) return; tplId = t.dataset.t; msgEdited = false; $$('#sTp .chip', d).forEach(c => c.classList.toggle('on', c === t)); setTpl(); return; }
+    const ex = e.target.closest('[data-ex]'); if(ex){ const x = extra[+ex.dataset.ex]; x.on = !x.on; ex.classList.toggle('on', x.on); if(x.on) prep(x); paintF(); const bp = $('#sPdf', d); if(bp) $('b', bp.closest('.wst')).textContent = active().length > 1 ? 'PDFs' : 'PDF'; return; }
+    if(e.target.closest('#sMsg')){ const n = waNum($('#sTo', d).value); window.open(`https://wa.me/${n}?text=${encodeURIComponent(msg())}`, '_blank'); sent('whatsapp'); return; }
+    if(e.target.closest('#sPdf')){ const fs = fileObjs(); if(!fs.length) return;
+      if(navigator.canShare && navigator.canShare({ files: fs })){ try{ await navigator.share({ files: fs, title: o.title || 'Berlin Machineries' }); sent('whatsapp-pdf'); }catch(er){ if(er.name !== 'AbortError') toast('Sharing did not work — try Download'); } }
+      else { download(); sent('download'); toast('PDF downloaded — attach it in the WhatsApp chat'); } return; }
+    if(e.target.closest('#sAll') || e.target.closest('#sMail')){ const fs = fileObjs(), mail = !!e.target.closest('#sMail');
+      if(mail && (!fs.length || !(navigator.canShare && navigator.canShare({ files: fs })))){ location.href = `mailto:${encodeURIComponent(cust.email || '')}?subject=${encodeURIComponent(o.subject || o.title || 'Berlin Machineries')}&body=${encodeURIComponent(msg().replace(/\*/g, ''))}`; if(fs.length){ download(); toast('Attach the downloaded PDF to the e-mail'); } sent('email'); return; }
+      const data = { title: o.subject || o.title, text: mail ? msg().replace(/\*/g, '') : msg() }; if(fs.length) data.files = fs;
+      try{ await navigator.share(data); sent(mail ? 'email' : 'share'); }catch(er){ if(er.name !== 'AbortError'){ if(fs.length){ download(); toast('Downloaded — share sheet not available here'); } else toast('Sharing is not available here'); } } return; }
+    if(e.target.closest('#sDl')){ if(!fileObjs().length){ toast('Still preparing…'); return; } download(); sent('download'); return; }
+    if(e.target.closest('#sCp')){ try{ await navigator.clipboard.writeText(msg()); toast('Message copied'); }catch(er){ tx.select(); toast('Select and copy the text'); } }
+  });
+  function confirmSwap(t){ if(t.dataset.armed) return true; t.dataset.armed = 1; toast('Tap again to replace your edited text'); setTimeout(() => delete t.dataset.armed, 2500); return false; }
+  return d;
+}
+
+/* ---------- catalogues as PDF files ---------- */
+const catFileName = id => { const c = catById(id); return safeName(c.div === 'ctrl' ? `Berlin - ${c.t}` : `Berlin Machineries - ${c.t} - Catalogue 2026`) + '.pdf'; };
+const catFile = id => ({ name: catFileName(id), size: (IDX[id] || {}).mb || '', label: catById(id).t, make: () => fetch(pdfUrl(id)).then(r => { if(!r.ok) throw new Error('Could not download the catalogue'); return r.blob(); }) });
+function shareCats(ids, cust, o = {}){
+  ids = [...new Set(ids)].filter(catById); if(!ids.length) ids = [K.catalogues[0].id];
+  cust = cust || meetCust() || {};
+  const items = ids.map(id => `• ${catById(id).t}${o.page && ids.length === 1 ? ` — please see page ${o.page}` : ''}`).join('\n');
+  sendSheet({ title: ids.length > 1 ? `Send ${ids.length} catalogues` : 'Send catalogue', kind: 'cat', cust, files: ids.map(catFile), tpl: cust.mtype === 'expo' || (!cust.mtype && OCC().type === 'expo') ? 'catexpo' : 'cat',
+    subject: 'Berlin Machineries — product catalogue' + (ids.length > 1 ? 's' : ''), vars: { catalogues: ids.length > 1 ? 'product catalogues' : 'product catalogue', items },
+    onSent: (how, inf) => { const cu = inf.cust || {}; if(cu.id) logAct(cu.id, 'cat', `Catalogue${ids.length > 1 ? 's' : ''} sent (${how === 'whatsapp' || how === 'whatsapp-pdf' ? 'WhatsApp' : how}): ${ids.map(i => catById(i).t).join(', ')}`); } });
+}
+function shareMsg(cust, tpl){ sendSheet({ title: 'Message the customer', kind: 'msg', cust: cust || {}, tpl, onSent: (how, inf) => { const cu = inf.cust || {}; if(cu.id) logAct(cu.id, 'msg', 'WhatsApp message: ' + ((MSGS().find(m => m.id === tpl) || {}).name || 'message')); } }); }
+async function logAct(cid, t, dsc){ if(!cid) return; await loadVS(); const v = VS.find(x => x.id === cid); if(!v) return; const me = ME();
+  v.log = v.log || []; v.log.unshift({ at: new Date().toISOString(), t, d: dsc, by: me.name || '' }); if(v.log.length > 100) v.log.length = 100; await saveV(v); }
+
+/* ================= MEETING MODE — the kit notes what you show, then wraps up the meeting ================= */
+const MEET = { get: () => store.get('meet', null), set: m => { store.set('meet', m); paintMeet(); } };
+const meetCust = () => { const m = MEET.get(); if(!m) return null; return custOf(m.cid) || (m.who ? { name: m.who, company: m.co || '', phone: m.phone || '', mtype: m.mtype } : null); };
+function meetTrack(kind, key){ const m = MEET.get(); if(!m || !key) return; m[kind] = m[kind] || []; if(!m[kind].includes(key)){ m[kind].push(key); store.set('meet', m); paintMeet(); } }
+async function meetStart(v){ await loadVS();
+  if(v){ MEET.set({ id: uid36(), t0: Date.now(), cid: v.id, who: v.name, co: v.company || '', phone: v.phone || '', mtype: OCC().type === 'expo' ? 'expo' : (v.mtype && v.mtype !== 'expo' ? v.mtype : OCC().type), lines: [], series: [], cats: [] }); toast('Meeting started — show anything; the kit notes it'); return; }
+  const recent = VS.slice(0, 40); let q = '', mt = OCC().type;
+  const d = sheetEl(`<h2 class="disp" style="font-size:30px;margin:0 0 4px">Start a meeting</h2><p style="color:var(--steel);margin:0 0 12px">Pick the customer, or start now and add the visiting card at the end. While the meeting runs, the kit notes which machines and catalogues you show.</p>
+    <div class="seg" id="mT">${MT.map(x => `<button data-v="${x[0]}" class="${mt === x[0] ? 'on' : ''}">${x[1]}</button>`).join('')}</div>
+    <div class="inpw" style="margin:14px 0 10px">${I.search}<input class="inp" id="mQ" placeholder="Search customers by name, company, city"></div><div class="mpick" id="mL"></div>
+    <div class="btnrow"><button class="pill red big" id="mNew">${I.meet} Start without a customer</button></div>`, '', 720);
+  const paint = () => { const qq = norm(q).trim(), list = recent.concat(qq ? VS.slice(40) : []).filter(v => !qq || norm([v.name, v.company, v.city, v.phone].join(' ')).includes(qq)).slice(0, 12);
+    $('#mL', d).innerHTML = list.map(v => `<button class="vrow" data-c="${v.id}">${av(v)}<div><b>${esc(v.name)}</b>${v.company ? ` · ${esc(v.company)}` : ''}<small>${esc([v.city, v.stage, occLabel(v)].filter(Boolean).join(' · '))}</small></div>${I.r}</button>`).join('') || '<p class="note">No saved customers match. Start without one and add the card at the end.</p>'; };
+  paint(); $('#mQ', d).oninput = e => { q = e.target.value; paint(); };
+  d.addEventListener('click', e => { const b = e.target.closest('#mT [data-v]'); if(b){ mt = b.dataset.v; $$('#mT button', d).forEach(x => x.classList.toggle('on', x === b)); return; }
+    const c = e.target.closest('[data-c]'); if(c){ const v = VS.find(x => x.id === c.dataset.c); d.remove(); MEET.set({ id: uid36(), t0: Date.now(), cid: v.id, who: v.name, co: v.company || '', phone: v.phone || '', mtype: mt, lines: [], series: [], cats: [] }); toast('Meeting with ' + v.name + ' started'); return; }
+    if(e.target.closest('#mNew')){ d.remove(); MEET.set({ id: uid36(), t0: Date.now(), cid: '', who: '', mtype: mt, lines: [], series: [], cats: [] }); toast('Meeting started — the kit notes what you show'); } });
+}
+function paintMeet(){ const m = MEET.get(); let b = $('#mbar');
+  $$('[data-meetbtn]').forEach(x => { x.classList.toggle('live', !!m); const s = x.querySelector('span'); if(s) s.textContent = m ? 'In meeting' : 'Meeting'; });
+  if(!m){ if(b) b.remove(); document.body.classList.remove('meeting'); return; }
+  if(!b){ b = document.createElement('div'); b.id = 'mbar'; b.className = 'mbar'; document.body.appendChild(b);
+    b.addEventListener('click', e => { const a = e.target.closest('[data-mb]'); if(!a) return; const k = a.dataset.mb, mm = MEET.get(); if(!mm) return;
+      if(k === 'send'){ const ids = catsFor(mm.lines).concat(mm.cats || []); shareCats(ids.length ? ids : [K.catalogues[0].id], meetCust()); }
+      if(k === 'quote') newQuote({ cid: mm.cid, cust: custOf(mm.cid) ? null : { name: mm.who || '', company: mm.co || '', phone: mm.phone || '' } });
+      if(k === 'end') meetEnd(); }); }
+  document.body.classList.add('meeting');
+  const mins = Math.max(0, Math.round((Date.now() - m.t0) / 60000)), n = (m.lines || []).length;
+  b.innerHTML = `<i class="dot"></i><div class="mt"><b>${esc(m.who ? m.who + (m.co ? ' · ' + m.co : '') : 'Meeting in progress')}</b><small>${esc(mtName(m.mtype))} · ${mins} min${n ? ` · ${n} line${n > 1 ? 's' : ''} shown` : ''}</small></div>
+    <button data-mb="send" title="Send catalogues">${I.wa}<span>Send</span></button><button data-mb="quote" title="Make a quotation">${I.quote}<span>Quote</span></button><button data-mb="end" class="end">End</button>`;
+}
+setInterval(() => { if(MEET.get()) paintMeet(); }, 30000);
+function meetEnd(){ const m = MEET.get(); if(!m) return; const v = custOf(m.cid), mins = Math.max(1, Math.round((Date.now() - m.t0) / 60000));
+  const lines = [...new Set((m.lines || []).concat((m.series || []).map(s => s.split('|')[0])))].filter(lineById);
+  const ser = (m.series || []).map(s => { const [l, i] = s.split('|'), L = lineById(l); return L && L.series[+i] ? L.series[+i].n : null; }).filter(Boolean);
+  const int = new Set(lines.length ? lines : (v ? v.int || [] : [])), tags = new Set(); let stage = v ? v.stage || '' : '', when = v ? v.when || '' : '', follow = addDays(3);
+  const d = sheetEl(`<div class="shd"><div><div class="mono">${esc(mtName(m.mtype))} · ${mins} min</div><h2 class="disp" style="font-size:30px;margin:4px 0 0">Wrap up${m.who ? ' · ' + esc(m.who) : ''}</h2></div><button class="icon" data-x>${I.x}</button></div>
+    ${ser.length || (m.cats || []).length ? `<div class="box" style="margin:12px 0;padding:16px"><b>Shown in this meeting</b><div class="chips" style="margin-top:8px">${ser.map(s => `<span class="chip">${esc(s)}</span>`).join('')}${(m.cats || []).map(c => `<span class="chip">${I.book} ${esc(catById(c).t)}</span>`).join('')}</div></div>` : ''}
+    <div class="flbl">Interested in</div><div class="chips">${LINES_SHORT().map(x => `<button type="button" class="chip${int.has(x[0]) ? ' on' : ''}" data-int="${x[0]}">${esc(x[1])}</button>`).join('')}</div>
+    <div class="two"><div><div class="flbl">Lead</div><div class="seg" data-seg="stage">${STAGES.map(s => `<button type="button" class="${stage === s ? 'on' : ''} s-${s.toLowerCase()}" data-v="${s}">${s}</button>`).join('')}</div></div>
+      <div><div class="flbl">Buying timeline</div><div class="seg" data-seg="when">${WHEN.map(s => `<button type="button" class="${when === s ? 'on' : ''}" data-v="${s}">${s}</button>`).join('')}</div></div></div>
+    <div class="flbl">Next step</div><div class="chips">${NEXT.map(t => `<button type="button" class="chip" data-tag="${t}">${t}</button>`).join('')}</div>
+    <div class="flbl">Follow up on</div><div class="fu"><input class="inp" type="date" id="eF" value="${follow}">${[['Tomorrow', 1], ['3 days', 3], ['1 week', 7], ['2 weeks', 14]].map(x => `<button class="chip" data-fd="${x[1]}">${x[0]}</button>`).join('')}</div>
+    <label class="flbl" style="display:flex;flex-direction:column;gap:6px">Meeting notes — job, material, size, quantity, budget<textarea class="inp" id="eN" rows="4"></textarea></label>
+    <div class="btnrow"><button class="pill red big" id="eS">${v ? 'Save to ' + esc(v.name.split(' ')[0]) : 'Save & add the customer’s card'} ${I.r}</button><button class="pill" id="eD" style="margin-left:auto">Discard meeting</button></div>`, '', 900);
+  d.addEventListener('click', async e => {
+    if(e.target.closest('[data-x]')){ d.remove(); return; }
+    const ib = e.target.closest('[data-int]'); if(ib){ ib.classList.toggle('on'); int[ib.classList.contains('on') ? 'add' : 'delete'](ib.dataset.int); return; }
+    const tb = e.target.closest('[data-tag]'); if(tb){ tb.classList.toggle('on'); tags[tb.classList.contains('on') ? 'add' : 'delete'](tb.dataset.tag); return; }
+    const sb = e.target.closest('[data-seg] [data-v]'); if(sb){ const g = sb.closest('[data-seg]'), k = g.dataset.seg, on = !sb.classList.contains('on'); $$('button', g).forEach(x => x.classList.toggle('on', on && x === sb)); if(k === 'stage') stage = on ? sb.dataset.v : ''; else when = on ? sb.dataset.v : ''; return; }
+    const fd = e.target.closest('[data-fd]'); if(fd){ $('#eF', d).value = addDays(+fd.dataset.fd); return; }
+    if(e.target.closest('#eD')){ if(!e.target.closest('#eD').dataset.armed){ const b = e.target.closest('#eD'); b.dataset.armed = 1; b.classList.add('red'); b.textContent = 'Tap again to discard'; return; } MEET.set(null); d.remove(); toast('Meeting discarded'); return; }
+    if(e.target.closest('#eS')){
+      const notes = $('#eN', d).value.trim(), fu = $('#eF', d).value, summary = `${mtName(m.mtype)} · ${mins} min${ser.length ? ' · shown: ' + ser.join(', ') : ''}${notes ? ' · ' + notes : ''}`;
+      if(v){ v.int = [...new Set((v.int || []).concat([...int]))]; v.tags = [...new Set((v.tags || []).concat([...tags]))]; if(stage) v.stage = stage; if(when) v.when = when; if(fu) v.follow = fu;
+        if(notes) v.notes = (v.notes ? v.notes + '\n' : '') + `[${fmtD(ymd())}] ${notes}`;
+        v.log = v.log || []; v.log.unshift({ at: new Date().toISOString(), t: 'meet', d: summary, by: ME().name }); if(v.b24 && v.b24.state === 'sent' && v.b24.id) v.b24.state = 'update';
+        await saveV(v); MEET.set(null); d.remove(); toast('Meeting saved to ' + v.name); b24Sync(); afterMeet(v, int);
+      } else {
+        FORM = newForm(); FORM.int = int; FORM.tags = tags; FORM.stage = stage; FORM.when = when; FORM.mtype = m.mtype; FORM.follow = fu; FORM.meet = summary; FORM.vals = { name: m.who || '', company: m.co || '', phone: m.phone || '', notes };
+        MEET.set(null); d.remove(); location.hash = '#customers'; toast('Scan the visiting card to finish');
+      } } });
+}
+function afterMeet(v, int){
+  const d = sheetEl(`<h2 class="disp" style="font-size:28px;margin:0 0 6px">Follow through while it’s fresh</h2><p style="color:var(--steel);margin:0 0 14px">${esc(v.name)} is saved${v.follow ? ' · follow-up on ' + fmtD(v.follow) : ''}.</p>
+    <div class="mlist">${[['cat', I.wa, 'Send catalogues on WhatsApp', 'The PDFs for what you discussed, with a formal note'], ['quote', I.quote, 'Make the quotation', 'Machine, price, GST and terms — PDF in a minute'], ['thanks', I.chat, 'Send a thank-you message', 'Text only, from your number']].map(x => `<button data-a="${x[0]}">${x[1]}<span><b>${x[2]}</b><small>${x[3]}</small></span>${I.r}</button>`).join('')}</div>
+    <div class="btnrow"><button class="pill" data-x>Later</button></div>`, '', 600);
+  d.addEventListener('click', e => { if(e.target.closest('[data-x]')){ d.remove(); return; } const a = e.target.closest('[data-a]'); if(!a) return; d.remove();
+    if(a.dataset.a === 'cat'){ const ids = catsFor([...int]); shareCats(ids.length ? ids : catsFor(v.int), v); }
+    if(a.dataset.a === 'quote') newQuote({ cid: v.id }); if(a.dataset.a === 'thanks') shareMsg(v, 'thanks'); });
+}
+
+/* ================= QUOTATIONS — storage, numbering, totals ================= */
+let QS = [], QS_READY = false, QSP = null;
+const loadQS = () => QSP || (QSP = (async () => { try{ QS = (await DB.all('quotes')) || []; }catch(e){ QS = []; } QS.sort((a, b) => (a.upd || a.at) < (b.upd || b.at) ? 1 : -1); QS_READY = true; })());
+const saveQ = async q => { q.upd = new Date().toISOString(); q.total = qCalc(q).grand; await DB.put('quotes', q); const i = QS.findIndex(x => x.id === q.id); if(i < 0) QS.unshift(q); else QS[i] = q; };
+const QST = ['Draft', 'Sent', 'Negotiation', 'Won', 'Lost'];
+const QSET_D = () => ({ addr: K.company.city, gstin: '', state: 'Maharashtra', prefix: 'BM/Q', days: 30, gst: 18, intro: K.quoteIntro, close: K.quoteClose, terms: Object.fromEntries(K.terms.map(t => [t[0], t[2]])), bank: { name: '', acc: '', ifsc: '', branch: '' }, photos: true, specs: true, pages: true, showBank: true });
+const QSET = () => { const s = store.get('qset', {}), d = QSET_D(); return Object.assign(d, s, { terms: Object.assign(d.terms, s.terms || {}), bank: Object.assign(d.bank, s.bank || {}) }); };
+const PRICES = () => store.get('prices', {});
+const EXTRAS_D = [{ n: 'Taper set-up up to 30° (wire cut)', hsn: '8466' }, { n: 'Rotary axis (wire cut)', hsn: '8466' }, { n: 'Vise and clamp set', hsn: '8466' }, { n: 'Servo voltage stabiliser', hsn: '8504' }, { n: 'Annual maintenance contract · 1 year', hsn: '' }, { n: 'Additional operator training · per day', hsn: '' }];
+const EXTRAS = () => store.get('extras', null) || EXTRAS_D.map(x => Object.assign({ id: slug(x.n), price: 0 }, x));
+const FY = (d = new Date()) => { const y = d.getFullYear() % 100, s = d.getMonth() >= 3 ? y : y - 1; return `${String(s).padStart(2, '0')}-${String(s + 1).padStart(2, '0')}`; };
+function nextQNo(){ const me = ME(), fy = FY(), code = (me.code || ini(me.name) || 'BM').toUpperCase(), pre = `${QSET().prefix || 'BM/Q'}/${fy}/${code}/`, key = (me.id || 'x') + '|' + fy, seq = store.get('qseq', {});
+  const used = QS.map(q => q.no.startsWith(pre) ? parseInt(q.no.slice(pre.length), 10) : 0).filter(n => n > 0); seq[key] = Math.max(seq[key] || 0, ...used, 0) + 1; store.set('qseq', seq); return pre + String(seq[key]).padStart(4, '0'); }
+const qInter = q => q.taxMode ? q.taxMode === 'igst' : !!(q.cust && q.cust.state && norm(q.cust.state) !== norm(QSET().state || 'Maharashtra'));
+function qCalc(q){ const r2 = x => Math.round(x * 100) / 100;
+  const lines = (q.items || []).map(it => { const gross = r2(num(it.qty) * num(it.price)), disc = r2(gross * num(it.disc) / 100); return { gross, disc, net: r2(gross - disc) }; });
+  const sub = r2(lines.reduce((a, l) => a + l.gross, 0)), ldisc = r2(lines.reduce((a, l) => a + l.disc, 0)), spec = r2(num(q.sdisc)), frt = q.freight === 'amt' ? r2(num(q.frAmt)) : 0;
+  const taxable = r2(sub - ldisc - spec + frt), rate = num(q.gst), inter = qInter(q), half = r2(taxable * rate / 200), tax = inter ? r2(taxable * rate / 100) : r2(half * 2);
+  const pre = r2(taxable + tax), grand = Math.round(pre);
+  return { lines, sub, ldisc, spec, frt, taxable, rate, inter, tax, cgst: inter ? 0 : half, sgst: inter ? 0 : half, igst: inter ? tax : 0, round: r2(grand - pre), grand };
+}
+function inWords(n){ const a = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'], b = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+  const two = x => x < 20 ? a[x] : b[Math.floor(x / 10)] + (x % 10 ? '-' + a[x % 10] : ''), three = x => [x >= 100 ? a[Math.floor(x / 100)] + ' Hundred' : '', x % 100 ? two(x % 100) : ''].filter(Boolean).join(' ');
+  const w = r => r >= 1e7 ? [w(Math.floor(r / 1e7)), 'Crore', w(r % 1e7)].filter(Boolean).join(' ') : r >= 1e5 ? [two(Math.floor(r / 1e5)), 'Lakh', w(r % 1e5)].filter(Boolean).join(' ') : r >= 1e3 ? [two(Math.floor(r / 1e3)), 'Thousand', w(r % 1e3)].filter(Boolean).join(' ') : three(r);
+  const r = Math.floor(Math.abs(n)), p = Math.round((Math.abs(n) - r) * 100); return 'Indian Rupees ' + (w(r) || 'Zero') + (p ? ' and ' + two(p) + ' Paise' : '') + ' Only'; }
+const qCust = v => v ? { company: v.company || '', name: v.name || '', desig: v.desig || '', phone: v.phone || '', email: v.email || '', address: v.address || '', city: v.city || '', state: stateOf(v.city) || stateOf(v.address), gstin: '' } : {};
+function itemFor(lid, si, model){ const l = lineById(lid), s = l.series[+si], pr = PRICES()[`${lid}|${s.n}|${model}`];
+  return { id: uid36(), kind: 'm', line: lid, si: +si, sn: s.n, model, title: model, desc: `${l.t} — ${s.n} (${s.tag}). Supplied with the standard accessories listed in the Berlin catalogue.`,
+    specs: s.k.map(k => [k[0], k[1]]), pts: s.pts.slice(0, 3), hsn: (K.hsn || {})[lid] || '', qty: 1, price: pr || 0, disc: 0, img: s.img || '', cat: s.c || l.cat[0], page: s.p }; }
+const qSubject = q => { const m = (q.items || []).filter(i => i.kind === 'm'); if(!m.length) return q.subject || 'Machine tools'; const l = lineById(m[0].line); return `${l ? l.t : 'Machine'} — ${m.map(i => i.title).filter((x, i, a) => a.indexOf(x) === i).join(', ')}`; };
+const qFileName = q => safeName(`Berlin Quotation ${q.no.replace(/\//g, '-')} - ${q.cust.company || q.cust.name || 'Customer'}`) + '.pdf';
+async function newQuote(o = {}){ await loadQS(); await loadVS(); const me = ME(), s = QSET(), v = custOf(o.cid);
+  if(!me.name){ toast('Set up your profile first'); await whoPick(true); }
+  const q = { id: uid36(), no: nextQNo(), rev: 0, at: new Date().toISOString(), date: ymd(), days: s.days, uid: ME().id, by: ME().name, status: 'Draft', cid: v ? v.id : '', cust: v ? qCust(v) : Object.assign({ company: '', name: '', phone: '' }, o.cust || {}),
+    subject: '', items: o.item ? [o.item] : [], gst: s.gst, taxMode: '', freight: 'excl', frAmt: 0, sdisc: 0, terms: Object.assign({}, s.terms), intro: s.intro, close: s.close,
+    opt: { photos: s.photos, specs: s.specs, pages: s.pages, bank: s.showBank }, pagesOff: [], log: [] };
+  await saveQ(q); location.hash = '#quote/' + q.id; if(!o.item) setTimeout(() => machinePick(q), 350); }
+async function reviseQuote(q){ const base = q.no.replace(/-R\d+$/, ''), rev = Math.max(...QS.filter(x => x.no.replace(/-R\d+$/, '') === base).map(x => x.rev || 0)) + 1;
+  const n = JSON.parse(JSON.stringify(q)); Object.assign(n, { id: uid36(), no: `${base}-R${rev}`, rev, parent: q.id, at: new Date().toISOString(), date: ymd(), status: 'Draft', log: [], sent: null, b24: null, uid: ME().id || q.uid, by: ME().name || q.by });
+  await saveQ(n); location.hash = '#quote/' + n.id; toast('Revision ' + rev + ' created'); }
+async function dupQuote(q){ const n = JSON.parse(JSON.stringify(q)); Object.assign(n, { id: uid36(), no: nextQNo(), rev: 0, parent: null, at: new Date().toISOString(), date: ymd(), status: 'Draft', log: [], sent: null, b24: null, uid: ME().id, by: ME().name, cid: '', cust: { company: '', name: '', phone: '' } });
+  await saveQ(n); location.hash = '#quote/' + n.id; toast('Copied as ' + n.no + ' — choose the customer'); }
+function qPages(q){ const out = [], seen = new Set(), add = (c, p, t) => { const k = c + '|' + p; if(catById(c) && !isManual(c) && !seen.has(k)){ seen.add(k); out.push({ k, c, p: +p, t }); } };
+  (q.items || []).filter(i => i.kind === 'm' && lineById(i.line)).forEach(i => { const l = lineById(i.line), s = l.series[i.si] || {}, c = s.c || l.cat[0];
+    add(c, s.p || i.page, s.n); (s.more || []).forEach(m => add(c, m[1], m[0])); l.pages.filter(p => /accessor|specification/i.test(p[0])).forEach(p => add(p[2] || l.cat[0], p[1], p[0])); });
+  return out; }
+
+/* ================= SALES DESK ================= */
+const deskTabs = on => `<div class="dtabs">${[['desk', 'Overview', I.brief], ['customers', 'Customers', I.users], ['quotes', 'Quotations', I.quote]].map(t => `<a href="#${t[0]}" class="${on === t[0] ? 'on' : ''}">${t[2]}<span>${t[1]}</span></a>`).join('')}</div>`;
+let DSCOPE = 'mine';
+const mineV = v => DSCOPE === 'all' || !ME().id || v.uid === ME().id || (!v.uid && v.by === ME().name);
+const mineQ = q => DSCOPE === 'all' || !ME().id || q.uid === ME().id;
+const dueOf = v => v.follow && v.follow <= ymd() && !['Won', 'Lost'].includes(v.stage);
+ROUTES.desk = () => {
+  if(!VS_READY || !QS_READY) return `${deskTabs('desk')}<div class="box"><div class="spin"></div></div>`;
+  const me = ME(), h = new Date().getHours(), greet = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening', mon = ymd().slice(0, 7);
+  const vs = VS.filter(mineV), qs = QS.filter(mineQ), due = vs.filter(dueOf).sort((a, b) => a.follow < b.follow ? -1 : 1), next = vs.filter(v => v.follow && v.follow > ymd()).sort((a, b) => a.follow < b.follow ? -1 : 1).slice(0, 6);
+  const hot = vs.filter(v => v.stage === 'Hot'), qm = qs.filter(q => (q.date || '').startsWith(mon) && q.status !== 'Draft'), qv = qm.reduce((a, q) => a + (q.total || 0), 0), won = qs.filter(q => q.status === 'Won' && (q.upd || '').startsWith(mon)).reduce((a, q) => a + (q.total || 0), 0);
+  const met = vs.filter(v => (v.at || '').startsWith(mon)).length + vs.reduce((a, v) => a + (v.log || []).filter(l => l.t === 'meet' && (l.at || '').startsWith(mon) && ymd(new Date(l.at)) !== ymd(new Date(v.at))).length, 0);
+  const pipe = QST.map(s => [s, qs.filter(q => q.status === s).length, qs.filter(q => q.status === s).reduce((a, q) => a + (q.total || 0), 0)]);
+  const o = OCC(), m = MEET.get();
+  return `${deskTabs('desk')}<section class="dhero"><div><div class="mono">${esc(new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' }))}</div><h1 class="disp">${greet}${me.name ? ', ' + esc(me.name.split(' ')[0]) : ''}</h1>
+      <button class="occbar" id="dOcc"><span class="mono">Now</span><b>${esc(mtName(o.type))}${o.name ? ' · ' + esc(o.name) : ''}</b><span class="red">Change ${I.r}</span></button></div>
+    <div class="dscope seg" id="dSc"><button data-v="mine" class="${DSCOPE === 'mine' ? 'on' : ''}">Mine</button><button data-v="all" class="${DSCOPE === 'all' ? 'on' : ''}">Whole team on this device</button></div></section>
+  <div class="qacts">${[['meet', I.meet, m ? 'Meeting running' : 'Start a meeting', m ? 'Tap to wrap it up' : 'The kit notes what you show', 'red'], ['scan', IC.card, 'Scan a visiting card', 'Reads the card, fills the form', ''], ['quote', I.quote, 'New quotation', 'Branded PDF with GST and terms', 'dark'], ['cats', I.wa, 'Send catalogues', 'Real PDFs on WhatsApp', '']].map(x => `<button class="qact ${x[4]}" data-qa="${x[0]}">${x[1]}<b>${x[2]}</b><small>${x[3]}</small></button>`).join('')}</div>
+  <div class="kpis">${[[due.length, 'Follow-ups due', due.length ? 'today or overdue' : 'all clear', due.length ? 'red' : ''], [hot.length, 'Hot leads', 'marked Hot', ''], ['₹ ' + inr(qv), 'Quoted this month', `${qm.length} quotation${qm.length === 1 ? '' : 's'} sent`, ''], ['₹ ' + inr(won), 'Won this month', `${met} meeting${met === 1 ? '' : 's'} this month`, 'won']].map(k => `<div class="kpi ${k[3]}"><b>${k[0]}</b><span>${k[1]}</span><small>${k[2]}</small></div>`).join('')}</div>
+  <div class="dgrid"><div class="box"><div class="bh"><h3>Follow-ups</h3><a class="red" href="#customers" data-vf="due">All ${I.r}</a></div>
+      ${due.length ? due.slice(0, 8).map(v => fuRow(v, true)).join('') : '<p class="cnote" style="margin:0 0 8px">Nothing due. Set a follow-up date on every customer you meet — the desk reminds you here.</p>'}
+      ${next.length ? `<div class="flbl">Coming up</div>${next.map(v => fuRow(v, false)).join('')}` : ''}</div>
+    <div class="box"><div class="bh"><h3>Quotations</h3><a class="red" href="#quotes">All ${I.r}</a></div>
+      <div class="pipe">${pipe.map(p => `<a href="#quotes" data-qf="${p[0]}" class="ps ps-${p[0].toLowerCase()}"><b>${p[1]}</b><span>${p[0]}</span><small>₹ ${inr(p[2])}</small></a>`).join('')}</div>
+      ${qs.slice(0, 6).map(qRow).join('') || '<p class="cnote">No quotations yet. Make one from a customer, a machine page or the button above.</p>'}</div></div>
+  <p class="foot">The desk shows data saved on this device${B24.ready() ? ' — every enquiry also goes to Bitrix24' : ''}. ${QS.length ? '' : 'Prices come from the price book in Settings.'}</p>`;
+};
+const fuRow = (v, due) => `<div class="furow" data-vopen="${v.id}">${av(v)}<div><b>${esc(v.name)}</b>${v.company ? ` · ${esc(v.company)}` : ''}<small>${esc([(v.tags || []).join(', ') || 'Follow up', v.stage].filter(Boolean).join(' · '))}</small></div><span class="fd ${due ? (v.follow < ymd() ? 'late' : 'today') : ''}">${v.follow === ymd() ? 'Today' : fmtD(v.follow).replace(/ \d{4}$/, '')}</span><button class="icon" data-fumsg="${v.id}" title="Follow-up message">${I.wa}</button></div>`;
+const qRow = q => `<a class="qrow" href="#quote/${q.id}"><span class="qs qs-${(q.status || 'Draft').toLowerCase()}">${esc(q.status || 'Draft')}</span><div><b>${esc(q.cust.company || q.cust.name || 'Customer not set')}</b><small>${esc(q.no)} · ${esc(fmtD(q.date))}${q.by ? ' · ' + esc(q.by) : ''}</small></div><b class="amt">₹ ${inr(q.total || 0)}</b></a>`;
+AFTER.desk = () => {
+  if(!VS_READY || !QS_READY){ Promise.all([loadVS(), loadQS()]).then(() => { if(location.hash.startsWith('#desk')) route(); }); return; }
+  $('#dOcc').onclick = () => occSheet();
+  $('#dSc').onclick = e => { const b = e.target.closest('[data-v]'); if(b){ DSCOPE = b.dataset.v; route(); } };
+  $$('[data-qa]').forEach(b => b.onclick = () => { const k = b.dataset.qa; if(k === 'meet') MEET.get() ? meetEnd() : meetStart(); if(k === 'scan'){ PENDING_CAP = 'card'; location.hash = '#customers'; } if(k === 'quote') newQuote({}); if(k === 'cats') location.hash = '#cats'; });
+  $$('[data-vf]').forEach(a => a.onclick = () => { VF = a.dataset.vf; });
+  $$('[data-qf]').forEach(a => a.onclick = () => { QF = a.dataset.qf; });
+  $$('[data-fumsg]').forEach(b => b.onclick = e => { e.stopPropagation(); const v = custOf(b.dataset.fumsg); if(v) fuSend(v); });
+  $$('.furow[data-vopen]').forEach(r => r.onclick = () => visitorSheet(r.dataset.vopen));
+};
+function fuSend(v){ const q = QS.filter(x => x.cid === v.id && ['Sent', 'Negotiation'].includes(x.status))[0]; if(q) shareQuote(q, 'quotefu'); else shareMsg(v, 'follow'); }
+
+/* ---------- quotation list ---------- */
+let QF = 'all', QQ = '';
+ROUTES.quotes = () => {
+  if(!QS_READY) return `${deskTabs('quotes')}<div class="box"><div class="spin"></div></div>`;
+  const list = QS.filter(mineQ).filter(q => (QF === 'all' || q.status === QF) && (!QQ || norm([q.no, q.cust.company, q.cust.name, q.cust.city, qSubject(q), q.by].join(' ')).includes(norm(QQ))));
+  return `${deskTabs('quotes')}<div class="sec" style="margin-top:0"><h2 class="disp" style="font-size:44px">Quotations</h2><div class="btnrow" style="margin:0"><button class="pill" id="qCsv">${I.dl} Export</button><button class="pill red" id="qNew">${I.plus} New quotation</button></div></div>
+  <div class="vhead"><div class="inpw">${I.search}<input class="inp" id="qQ" placeholder="Search number, customer, machine" value="${esc(QQ)}"></div><div class="seg" id="qSc"><button data-v="mine" class="${DSCOPE === 'mine' ? 'on' : ''}">Mine</button><button data-v="all" class="${DSCOPE === 'all' ? 'on' : ''}">Team</button></div></div>
+  <div class="tabs2">${['all'].concat(QST).map(s => `<button class="chip ${QF === s ? 'on' : ''}" data-qf="${s}">${s === 'all' ? 'All' : s} · ${QS.filter(mineQ).filter(q => s === 'all' || q.status === s).length}</button>`).join('')}</div>
+  <div class="qlist">${list.map(qRow).join('') || '<p class="note">No quotations here yet. Tap <b>New quotation</b>, or open a customer and choose <b>Quotation</b>.</p>'}</div>
+  <p class="foot">Quotations and prices are kept on this device only. Back them up from Settings → Data.</p>`;
+};
+AFTER.quotes = () => { if(!QS_READY){ loadQS().then(() => { if(location.hash.startsWith('#quotes')) route(); }); return; }
+  $('#qNew').onclick = () => newQuote({}); $('#qCsv').onclick = () => quotesCsv();
+  $('#qQ').oninput = e => { QQ = e.target.value; const y = scrollY; route(); scrollTo(0, y); const i = $('#qQ'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); };
+  $$('[data-qf]').forEach(b => b.onclick = () => { QF = b.dataset.qf; route(); });
+  $('#qSc').onclick = e => { const b = e.target.closest('[data-v]'); if(b){ DSCOPE = b.dataset.v; route(); } };
+};
+function quotesCsv(){ const h = ['Quotation No.', 'Date', 'Status', 'Customer', 'Contact', 'City', 'State', 'Subject', 'Taxable value', 'GST', 'Grand total', 'Prepared by'];
+  const rows = QS.map(q => { const c = qCalc(q); return [q.no, q.date, q.status, q.cust.company, q.cust.name, q.cust.city, q.cust.state, q.subject || qSubject(q), c.taxable, c.tax, c.grand, q.by]; });
+  const csv = '﻿' + [h].concat(rows).map(r => r.map(x => { x = x == null ? '' : String(x); return /[",\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; }).join(',')).join('\r\n');
+  shareFiles([new File([csv], 'berlin-quotations_' + ymd() + '.csv', { type: 'text/csv' })], 'Quotations'); }
+
+/* ---------- quotation editor ---------- */
+ROUTES.quote = id => {
+  if(!QS_READY) return `${deskTabs('quotes')}<div class="box"><div class="spin"></div></div>`;
+  const q = QS.find(x => x.id === id); if(!q) return `${deskTabs('quotes')}<div class="note">This quotation is not on this device. <a class="red" href="#quotes">All quotations</a></div>`;
+  const c = q.cust || {}, S = QSET(), pages = qPages(q), cust = custOf(q.cid);
+  const fld = (k, label, o = {}) => `<label class="${o.wide ? 'wide' : ''}">${label}<input class="inp" data-q="cust.${k}" value="${esc(c[k] || '')}" ${o.attr || ''}></label>`;
+  return `${deskTabs('quotes')}<div class="qhead"><a class="back" href="#quotes">${I.l} Quotations</a><div class="qno"><span class="mono">Quotation</span><b>${esc(q.no)}</b>${q.by ? `<small>by ${esc(q.by)}</small>` : ''}</div>
+    <div class="seg qstat" id="qSt">${QST.map(s => `<button data-v="${s}" class="${q.status === s ? 'on' : ''} qs-${s.toLowerCase()}">${s}</button>`).join('')}</div></div>
+  <div class="qwrap"><div class="qmain">
+    <section class="box"><div class="bh"><h3>Customer</h3><div class="btnrow" style="margin:0"><button class="pill" id="qPick">${I.users} ${cust ? 'Change' : 'Pick from customers'}</button></div></div>
+      ${cust ? `<p class="cnote" style="margin:-4px 0 10px">Linked to <a class="red" href="#customers" data-vopen2="${cust.id}">${esc(cust.name)}</a> — sending logs it on the customer.</p>` : ''}
+      <div class="vform">${fld('company', 'Company *')}${fld('name', 'Contact person')}${fld('desig', 'Designation')}${fld('phone', 'Mobile / WhatsApp', { attr: 'inputmode="tel"' })}${fld('email', 'E-mail', { attr: 'inputmode="email" autocapitalize="off"' })}${fld('city', 'City')}
+        <label>State (for GST)<select class="inp" data-q="cust.state"><option value="">—</option>${STATES.map(s => `<option ${c.state === s ? 'selected' : ''}>${s}</option>`).join('')}</select></label>${fld('gstin', 'Customer GSTIN', { attr: 'autocapitalize="characters" maxlength="15"' })}
+        <label class="wide">Address<textarea class="inp" data-q="cust.address" rows="2">${esc(c.address || '')}</textarea></label></div></section>
+    <section class="box"><div class="bh"><h3>Machines &amp; items</h3><span class="mono">${q.items.length} item${q.items.length === 1 ? '' : 's'}</span></div>
+      <label class="flbl" style="display:flex;flex-direction:column;gap:6px;margin-top:0">Subject<input class="inp" data-q="subject" placeholder="${esc(qSubject(q))}" value="${esc(q.subject || '')}"></label>
+      <div class="qitems">${q.items.map((it, i) => qItemHTML(q, it, i)).join('') || '<p class="note">Add the machine you are offering. The description, key figures and catalogue pages fill in by themselves.</p>'}</div>
+      <div class="btnrow"><button class="pill red" id="qAddM">${I.plus} Add machine</button><button class="pill" id="qAddX">${I.plus} Accessory / service</button></div></section>
+    <section class="box"><h3>Price, tax &amp; validity</h3>
+      <div class="vform"><label>Quotation date<input class="inp" type="date" data-q="date" value="${esc(q.date)}"></label><label>Valid for (days)<input class="inp" data-q="days" inputmode="numeric" value="${esc(q.days)}"></label>
+        <label>Special discount (₹, before GST)<input class="inp" data-q="sdisc" data-n inputmode="decimal" value="${q.sdisc || ''}" placeholder="0"></label><label>GST rate (%)<input class="inp" data-q="gst" data-n inputmode="decimal" value="${esc(q.gst)}"></label></div>
+      <div class="flbl">GST type</div><div class="seg" id="qTx">${[['', 'Automatic'], ['cgst', 'CGST + SGST'], ['igst', 'IGST']].map(t => `<button data-v="${t[0]}" class="${(q.taxMode || '') === t[0] ? 'on' : ''}">${t[1]}</button>`).join('')}</div>
+      <p class="cnote" id="qTxN"></p>
+      <div class="flbl">Freight &amp; transit insurance</div><div class="fu"><div class="seg" id="qFr">${[['excl', 'Customer’s scope'], ['incl', 'Included'], ['amt', 'Charged']].map(t => `<button data-v="${t[0]}" class="${q.freight === t[0] ? 'on' : ''}">${t[1]}</button>`).join('')}</div><input class="inp" data-q="frAmt" data-n inputmode="decimal" placeholder="₹ amount" value="${q.frAmt || ''}" style="width:160px" ${q.freight === 'amt' ? '' : 'hidden'}></div></section>
+    <section class="box"><details class="qdet"><summary><h3 style="margin:0">Letter &amp; terms</h3><span class="mono">Pre-filled from Settings · edit for this customer</span></summary>
+      <label class="flbl" style="display:flex;flex-direction:column;gap:6px">Opening paragraph<textarea class="inp" data-q="intro" rows="3">${esc(q.intro)}</textarea></label>
+      ${K.terms.map(t => `<label class="flbl" style="display:flex;flex-direction:column;gap:6px">${esc(t[1])}<textarea class="inp" data-q="terms.${t[0]}" rows="2">${esc(q.terms[t[0]] == null ? '' : q.terms[t[0]])}</textarea></label>`).join('')}
+      <label class="flbl" style="display:flex;flex-direction:column;gap:6px">Closing paragraph<textarea class="inp" data-q="close" rows="3">${esc(q.close)}</textarea></label>
+      <div class="btnrow"><button class="pill" id="qRst">Reset to the standard text</button></div></details></section>
+    <section class="box"><h3>What goes in the PDF</h3><div class="qopts">${[['photos', 'Machine photos in the item table'], ['specs', 'Technical highlights (key figures)'], ['pages', 'Annexure: catalogue pages'], ['bank', 'Bank details' + (S.bank.acc ? '' : ' (add them in Settings → Quotation)')]].map(o => `<label class="chk"><input type="checkbox" data-opt="${o[0]}" ${q.opt[o[0]] ? 'checked' : ''}> ${o[1]}</label>`).join('')}</div>
+      ${pages.length && q.opt.pages ? `<div class="flbl">Catalogue pages to annex · tap to leave one out</div><div class="qpages">${pages.map(p => `<button class="qpg ${q.pagesOff.includes(p.k) ? 'off' : ''}" data-pg="${p.k}"><img src="${pageImg(p.c, p.p, 1)}" alt="" loading="lazy"><span>${esc(p.t)}</span><small>${esc(catById(p.c).vol)} · p.${p.p}</small></button>`).join('')}</div>` : ''}</section>
+  </div><aside class="qside"><div class="box qsum" id="qsum"></div></aside></div>`;
+};
+function qItemHTML(q, it, i){ const ml = it.kind === 'm' ? (K.models[`${it.line}|${it.sn}`] || []) : [];
+  return `<div class="qit" data-i="${i}"><div class="qim">${it.img ? `<img src="${it.img}" alt="">` : `<span>${it.kind === 'm' ? esc((lineById(it.line) || {}).word || '') : '+'}</span>`}</div><div class="qbd">
+    <div class="qt"><input class="inp qtitle" data-qi="${i}|title" value="${esc(it.title)}">${ml.length > 1 ? `<select class="inp qmodel" data-qmodel="${i}">${ml.map(m => `<option ${m === it.model ? 'selected' : ''}>${esc(m)}</option>`).join('')}${ml.includes(it.model) ? '' : `<option selected>${esc(it.model)}</option>`}</select>` : ''}
+      <div class="qtools"><button class="icon" data-qmv="${i}|-1" title="Move up" ${i ? '' : 'disabled'}>${I.up}</button><button class="icon" data-qmv="${i}|1" title="Move down" ${i < q.items.length - 1 ? '' : 'disabled'}>${I.down}</button><button class="icon" data-qrm="${i}" title="Remove">${I.trash}</button></div></div>
+    <textarea class="inp" data-qi="${i}|desc" rows="2">${esc(it.desc)}</textarea>
+    ${it.specs && it.specs.length ? `<div class="qspecs">${it.specs.map(s => `<span><b>${esc(s[0])}</b> ${esc(s[1])}</span>`).join('')}</div>` : ''}
+    <div class="qnums"><label>HSN<input class="inp" data-qi="${i}|hsn" value="${esc(it.hsn || '')}"></label><label>Qty<input class="inp" data-qi="${i}|qty" data-n inputmode="numeric" value="${esc(it.qty)}"></label>
+      <label class="pr">Unit price ₹<input class="inp" data-qi="${i}|price" data-n inputmode="decimal" value="${it.price ? esc(it.price) : ''}" placeholder="0"></label><label>Disc. %<input class="inp" data-qi="${i}|disc" data-n inputmode="decimal" value="${it.disc ? esc(it.disc) : ''}" placeholder="0"></label>
+      <div class="qamt"><span>Amount</span><b id="qa${i}">₹ ${inr(qCalc(q).lines[i] ? qCalc(q).lines[i].net : 0, 2)}</b></div></div>
+    ${it.kind === 'm' && !it.price ? `<p class="cnote warn" id="qw${i}">No price yet${TEAM.isAdmin() ? ' — type it here, or set it once in Settings → Price book' : ' — type it here'}.</p>` : ''}</div></div>`; }
+function paintQSum(q){ const el = $('#qsum'); if(!el) return; const C = qCalc(q), miss = [];
+  if(!q.cust.company && !q.cust.name) miss.push('customer'); if(!q.items.length) miss.push('a machine'); if(q.items.some(i => !num(i.price))) miss.push('prices');
+  el.innerHTML = `<div class="mono">Quotation value</div><div class="qgrand">₹ ${inr(C.grand)}</div><div class="cnote" style="margin:2px 0 12px">${esc(inWords(C.grand))}</div>
+    <div class="qtot">${[['Subtotal', C.sub], C.ldisc ? ['Item discounts', -C.ldisc] : null, C.spec ? ['Special discount', -C.spec] : null, C.frt ? ['Freight & insurance', C.frt] : null, ['Taxable value', C.taxable], C.inter ? [`IGST @ ${C.rate}%`, C.igst] : [`CGST @ ${C.rate / 2}%`, C.cgst], C.inter ? null : [`SGST @ ${C.rate / 2}%`, C.sgst], C.round ? ['Round off', C.round] : null].filter(Boolean).map(r => `<div><span>${r[0]}</span><b>${r[1] < 0 ? '− ' : ''}₹ ${inr(Math.abs(r[1]), 2)}</b></div>`).join('')}</div>
+    ${miss.length ? `<p class="note" style="margin:12px 0 0">Add ${miss.join(', ')} before sending.</p>` : ''}
+    <div class="qbtns"><button class="pill wa big" id="qSend" ${miss.length ? 'disabled' : ''}>${I.wa} Send on WhatsApp</button><button class="pill dark" id="qPrev">${I.eye} Preview PDF</button><button class="pill" id="qDl">${I.dl} Download PDF</button></div>
+    <div class="qbtns sm"><button class="pill" id="qRev">${I.copy} Revise</button><button class="pill" id="qDup">${I.copy} Copy for another customer</button><button class="pill" id="qDel">${I.trash} Delete</button></div>
+    ${(q.log || []).length ? `<div class="flbl">History</div><div class="qlog">${q.log.slice(0, 6).map(l => `<div><b>${esc(fmtD(l.at))}</b> ${esc(l.d)}</div>`).join('')}</div>` : ''}
+    <p class="cnote">Saved automatically on this device.</p>`;
+  const tn = $('#qTxN'); if(tn) tn.textContent = q.taxMode ? '' : (q.cust.state ? `${q.cust.state} → ${C.inter ? 'IGST (inter-state)' : 'CGST + SGST (within ' + (QSET().state || 'Maharashtra') + ')'}.` : 'Choose the customer’s state above — the kit then picks CGST + SGST or IGST.');
+  C.lines.forEach((l, i) => { const a = $('#qa' + i); if(a) a.textContent = '₹ ' + inr(l.net, 2); const w = $('#qw' + i); if(w) w.hidden = !!num((q.items[i] || {}).price); });
+}
+let QSAVE = null;
+AFTER.quote = id => {
+  if(!QS_READY){ Promise.all([loadQS(), loadVS()]).then(() => { if(location.hash.startsWith('#quote/')) route(); }); return; }
+  const q = QS.find(x => x.id === id); if(!q) return; if(!VS_READY) loadVS();
+  const save = (now) => { clearTimeout(QSAVE); QSAVE = setTimeout(() => saveQ(q), now ? 0 : 500); };
+  const set = (path, val) => { const ks = path.split('.'); let o = q; while(ks.length > 1){ const k = ks.shift(); o = o[k] = o[k] || {}; } o[ks[0]] = val; };
+  const rerender = () => { saveQ(q).then(() => { const y = scrollY; route(); scrollTo(0, y); }); };
+  paintQSum(q);
+  const main = $('.qwrap');
+  main.addEventListener('input', e => { const t = e.target;
+    if(t.dataset.q){ const v = t.dataset.n != null ? num(t.value) : t.value; set(t.dataset.q, t.dataset.q === 'days' ? Math.max(1, parseInt(t.value, 10) || 30) : v);
+      if(t.dataset.q === 'cust.city' && !q.cust.stateManual){ const st = stateOf(t.value); if(st){ q.cust.state = st; const s = $('[data-q="cust.state"]'); if(s) s.value = st; } }
+      if(t.dataset.q === 'cust.state') q.cust.stateManual = true; paintQSum(q); save(); return; }
+    if(t.dataset.qi){ const [i, k] = t.dataset.qi.split('|'), it = q.items[+i]; it[k] = t.dataset.n != null ? num(t.value) : t.value; paintQSum(q); save(); } });
+  main.addEventListener('change', e => { const t = e.target;
+    if(t.dataset.q === 'cust.state'){ q.cust.state = t.value; q.cust.stateManual = true; paintQSum(q); save(); }
+    if(t.dataset.qmodel != null){ const it = q.items[+t.dataset.qmodel]; it.model = t.value; it.title = t.value; const pr = PRICES()[`${it.line}|${it.sn}|${it.model}`]; if(pr) it.price = pr; rerender(); }
+    if(t.dataset.opt){ q.opt[t.dataset.opt] = t.checked; rerender(); } });
+  main.addEventListener('click', async e => {
+    const b = e.target.closest('button'); if(!b) { const lk = e.target.closest('[data-vopen2]'); if(lk){ e.preventDefault(); visitorSheet(lk.dataset.vopen2); } return; }
+    if(b.id === 'qPick') return custPick(v => { q.cid = v.id; q.cust = Object.assign(qCust(v), { gstin: q.cust.gstin || '' }); rerender(); });
+    if(b.id === 'qAddM') return machinePick(q);
+    if(b.id === 'qAddX') return extraPick(q);
+    if(b.id === 'qRst'){ const S = QSET(); q.terms = Object.assign({}, S.terms); q.intro = S.intro; q.close = S.close; rerender(); toast('Standard text restored'); return; }
+    if(b.dataset.qmv){ const [i, d] = b.dataset.qmv.split('|').map(Number), j = i + d; if(j < 0 || j >= q.items.length) return; [q.items[i], q.items[j]] = [q.items[j], q.items[i]]; rerender(); return; }
+    if(b.dataset.qrm != null){ if(!b.dataset.armed){ b.dataset.armed = 1; b.classList.add('armed'); setTimeout(() => { if(b.isConnected){ delete b.dataset.armed; b.classList.remove('armed'); } }, 2500); toast('Tap again to remove'); return; } q.items.splice(+b.dataset.qrm, 1); rerender(); return; }
+    if(b.dataset.pg){ const k = b.dataset.pg, i = q.pagesOff.indexOf(k); if(i < 0) q.pagesOff.push(k); else q.pagesOff.splice(i, 1); b.classList.toggle('off', i < 0); save(); return; }
+    const seg = b.closest('#qSt,#qTx,#qFr'); if(seg){ const v = b.dataset.v;
+      if(seg.id === 'qSt'){ q.status = v; (q.log = q.log || []).unshift({ at: new Date().toISOString(), d: 'Marked ' + v + (ME().name ? ' by ' + ME().name : '') }); if(q.cid && ['Won', 'Lost'].includes(v)){ const c = custOf(q.cid); if(c){ c.stage = v === 'Won' ? 'Won' : c.stage; await logAct(c.id, 'quote', `Quotation ${q.no} marked ${v}`); } } }
+      if(seg.id === 'qTx') q.taxMode = v; if(seg.id === 'qFr'){ q.freight = v; }
+      rerender(); return; } });
+  const side = $('#qsum');
+  side.addEventListener('click', async e => { const b = e.target.closest('button'); if(!b) return;
+    if(b.id === 'qSend'){ await saveQ(q); shareQuote(q); }
+    if(b.id === 'qPrev' || b.id === 'qDl'){ await saveQ(q); const t0 = b.innerHTML; b.disabled = true; b.innerHTML = '<span class="spin"></span> Making the PDF…';
+      try{ const blob = await quotePdf(q); if(b.id === 'qPrev') pdfPreview(blob, qFileName(q)); else shareFiles([new File([blob], qFileName(q), { type: 'application/pdf' })], 'Quotation'); }
+      catch(er){ console.error(er); toast('Could not make the PDF — ' + (navigator.onLine ? er.message : 'connect once so the PDF engine is saved')); }
+      b.disabled = false; b.innerHTML = t0; }
+    if(b.id === 'qRev') reviseQuote(q);
+    if(b.id === 'qDup') dupQuote(q);
+    if(b.id === 'qDel'){ if(!b.dataset.armed){ b.dataset.armed = 1; b.classList.add('red'); b.lastChild.textContent = ' Tap again to delete'; setTimeout(() => { if(b.isConnected){ delete b.dataset.armed; b.classList.remove('red'); b.lastChild.textContent = ' Delete'; } }, 3000); return; }
+      await DB.del('quotes', q.id); QS = QS.filter(x => x.id !== q.id); location.hash = '#quotes'; toast('Quotation deleted'); }
+  });
+};
+function custPick(cb){ loadVS().then(() => { let qq = '';
+  const d = sheetEl(`<h2 class="disp" style="font-size:28px;margin:0 0 10px">Choose the customer</h2><div class="inpw" style="margin-bottom:10px">${I.search}<input class="inp" id="cpQ" placeholder="Name, company, city or phone"></div><div class="mpick" id="cpL"></div>`, '', 680);
+  const paint = () => { const n = norm(qq).trim(); $('#cpL', d).innerHTML = VS.filter(v => !n || norm([v.name, v.company, v.city, v.phone].join(' ')).includes(n)).slice(0, 30).map(v => `<button class="vrow" data-c="${v.id}">${av(v)}<div><b>${esc(v.name)}</b>${v.company ? ` · ${esc(v.company)}` : ''}<small>${esc([v.city, v.phone].filter(Boolean).join(' · '))}</small></div>${I.r}</button>`).join('') || '<p class="note">No customers saved yet — type the details in the form instead.</p>'; };
+  paint(); $('#cpQ', d).oninput = e => { qq = e.target.value; paint(); }; setTimeout(() => $('#cpQ', d).focus(), 300);
+  d.addEventListener('click', e => { const c = e.target.closest('[data-c]'); if(c){ d.remove(); cb(VS.find(v => v.id === c.dataset.c)); } }); }); }
+function machinePick(q, start){
+  let lid = start ? start[0] : null, si = start ? start[1] : null; const m = MEET.get();
+  const d = sheetEl('<div id="mpI"></div>', 'mpick-sheet', 980);
+  const add = model => { const it = itemFor(lid, si, model); d.remove();
+    if(!q){ const mm = MEET.get(); newQuote({ item: it, cid: mm && mm.cid, cust: mm && !mm.cid ? { name: mm.who || '', company: mm.co || '', phone: mm.phone || '' } : null }); return; }
+    q.items.push(it); saveQ(q).then(() => { if(location.hash === '#quote/' + q.id){ const y = scrollY; route(); scrollTo(0, y); } else location.hash = '#quote/' + q.id; toast(model + ' added'); }); };
+  const paint = () => { const box = $('#mpI', d);
+    if(!lid){ const disc = m ? (m.series || []).map(s => s.split('|')).filter(([l, i]) => lineById(l) && lineById(l).series[+i]) : [];
+      box.innerHTML = `<div class="shd"><h2 class="disp" style="font-size:30px;margin:0">Add a machine</h2><button class="icon" data-x>${I.x}</button></div>
+        ${disc.length ? `<div class="flbl">Shown in this meeting</div><div class="chips">${disc.map(([l, i]) => `<button class="chip red" data-ls="${l}|${i}">${esc(lineById(l).series[+i].n)}</button>`).join('')}</div>` : ''}
+        <div class="flbl">Choose the line</div><div class="mplines">${K.lines.map(l => `<button class="mpl ${l.div}" data-l="${l.id}"><span class="w disp">${l.word}</span><b>${esc(l.t)}</b><img src="${l.img}" alt="" loading="lazy"></button>`).join('')}</div>`; return; }
+    const l = lineById(lid);
+    if(si == null){ box.innerHTML = `<div class="shd"><button class="back" data-bk="l">${I.l} All lines</button><button class="icon" data-x>${I.x}</button></div><h2 class="disp" style="font-size:30px;margin:0 0 12px">${esc(l.t)}</h2>
+        <div class="series">${l.series.map((s, i) => `<button class="scard" data-s="${i}"><div class="im">${s.img ? `<img src="${s.img}" alt="" loading="lazy">` : `<img class="pg" src="${pageImg(s.c || l.cat[0], s.p, 1)}" alt="" loading="lazy">`}</div><div class="bd"><div class="tg">${esc(s.tag)}</div><h3>${esc(s.n)}</h3><div class="m">${esc(s.models)}</div></div></button>`).join('')}</div>`; return; }
+    const s = l.series[si], ml = K.models[`${lid}|${s.n}`] || [s.models], P = PRICES();
+    box.innerHTML = `<div class="shd"><button class="back" data-bk="s">${I.l} ${esc(l.t)}</button><button class="icon" data-x>${I.x}</button></div>
+      <div class="sd"><div class="pic">${s.img ? `<img src="${s.img}" alt="">` : `<img src="${pageImg(s.c || l.cat[0], s.p, 1)}" alt="">`}</div><div><div class="mono">${esc(l.t)}</div><h2 class="disp" style="font-size:34px;margin:6px 0">${esc(s.n)}</h2><div class="red" style="font-weight:700">${esc(s.tag)}</div>
+        <div class="flbl">Choose the model</div><div class="mpmodels">${ml.map(x => { const p = P[`${lid}|${s.n}|${x}`]; return `<button class="mpm" data-m="${esc(x)}"><b>${esc(x)}</b><small>${p ? '₹ ' + inr(p) : 'price not set'}</small></button>`; }).join('')}</div>
+        <div class="flbl">Or type another model / configuration</div><div class="fu"><input class="inp" id="mpX" placeholder="e.g. ${esc(ml[0] || '')} with 30° taper" style="flex:1"><button class="pill red" id="mpXa">Add</button></div></div></div>`;
+  };
+  paint();
+  d.addEventListener('click', e => { if(e.target.closest('[data-x]')){ d.remove(); return; }
+    const bk = e.target.closest('[data-bk]'); if(bk){ if(bk.dataset.bk === 'l'){ lid = null; si = null; } else si = null; paint(); return; }
+    const ls = e.target.closest('[data-ls]'); if(ls){ [lid, si] = ls.dataset.ls.split('|'); si = +si; paint(); return; }
+    const lb = e.target.closest('[data-l]'); if(lb){ lid = lb.dataset.l; const l = lineById(lid); si = l.series.length === 1 ? 0 : null; paint(); return; }
+    const sb = e.target.closest('[data-s]'); if(sb){ si = +sb.dataset.s; paint(); return; }
+    const mb = e.target.closest('[data-m]'); if(mb){ add(mb.dataset.m); return; }
+    if(e.target.closest('#mpXa')){ const v = $('#mpX', d).value.trim(); if(v) add(v); else toast('Type the model'); } });
+}
+function extraPick(q){ const X = EXTRAS();
+  const d = sheetEl(`<div class="shd"><h2 class="disp" style="font-size:28px;margin:0">Accessory or service</h2><button class="icon" data-x>${I.x}</button></div>
+    <div class="flbl">From the price book</div><div class="mpmodels">${X.map((x, i) => `<button class="mpm" data-x2="${i}"><b>${esc(x.n)}</b><small>${x.price ? '₹ ' + inr(x.price) : 'price not set'}</small></button>`).join('')}</div>
+    <div class="flbl">Or a custom line</div><div class="vform"><label class="wide">Description<input class="inp" id="xN" placeholder="e.g. Optional: high-pressure dielectric pump"></label><label>HSN / SAC<input class="inp" id="xH"></label><label>Unit price ₹<input class="inp" id="xP" inputmode="decimal"></label></div>
+    <div class="btnrow"><button class="pill red" id="xA">${I.plus} Add line</button></div>`, '', 760);
+  const add = it => { q.items.push(Object.assign({ id: uid36(), kind: 'x', qty: 1, disc: 0, desc: '', specs: [], img: '' }, it)); d.remove(); saveQ(q).then(() => { const y = scrollY; route(); scrollTo(0, y); }); };
+  d.addEventListener('click', e => { if(e.target.closest('[data-x]')){ d.remove(); return; }
+    const b = e.target.closest('[data-x2]'); if(b){ const x = X[+b.dataset.x2]; add({ title: x.n, model: x.n, hsn: x.hsn || '', price: num(x.price) }); return; }
+    if(e.target.closest('#xA')){ const n = $('#xN', d).value.trim(); if(!n){ toast('Describe the item'); return; } add({ title: n, model: n, hsn: $('#xH', d).value.trim(), price: num($('#xP', d).value) }); } });
+}
+function pdfPreview(blob, name){ const u = URL.createObjectURL(blob);
+  const d = document.createElement('div'); d.className = 'viewer pdfv'; d.innerHTML = `<div class="vb"><button class="icon" data-x title="Close">${I.x}</button><span class="ttl">${esc(name)}</span><button class="icon" data-dl title="Download">${I.dl}</button></div><iframe src="${u}#view=FitH" title="Quotation preview"></iframe>`;
+  document.body.appendChild(d); d.addEventListener('click', e => { if(e.target.closest('[data-x]')){ d.remove(); URL.revokeObjectURL(u); } if(e.target.closest('[data-dl]')) shareFiles([new File([blob], name, { type: 'application/pdf' })], name); }); }
+function shareQuote(q, tpl){ const C = qCalc(q), cust = Object.assign({}, custOf(q.cid) || {}, { name: q.cust.name || (custOf(q.cid) || {}).name, company: q.cust.company, phone: q.cust.phone || (custOf(q.cid) || {}).phone, email: q.cust.email, id: q.cid });
+  const cats = [...new Set(q.items.filter(i => i.kind === 'm').map(i => i.cat).filter(catById))];
+  const valid = fmtD(addDays(+q.days || 30, q.date));
+  sendSheet({ title: 'Send quotation', kind: 'quote', cust, tpl: tpl || (q.rev ? 'quoterev' : (q.status === 'Draft' ? 'quote' : 'quotefu')), subject: `Quotation ${q.no} — Berlin Machineries`,
+    files: [{ name: qFileName(q), make: () => quotePdf(q) }], extra: cats.map(c => Object.assign(catFile(c), { label: catById(c).t + ' catalogue', on: false })),
+    vars: { qno: q.no, qdate: fmtD(q.date), valid, subject: q.subject || qSubject(q), total: inr(C.grand) },
+    onSent: async how => { if(q.status === 'Draft') q.status = 'Sent'; (q.log = q.log || []).unshift({ at: new Date().toISOString(), d: `Sent (${how.startsWith('whatsapp') ? 'WhatsApp' : how}) by ${ME().name || 'team'}` }); q.sent = q.sent || new Date().toISOString();
+      if(B24.ready() && B24.cfg().qAttach !== false) q.b24 = { state: 'pending' };
+      await saveQ(q); if(q.cid) await logAct(q.cid, 'quote', `Quotation ${q.no} · ₹ ${inr(C.grand)} sent`); if(location.hash === '#quote/' + q.id) paintQSum(q); b24Sync(); } });
+}
+
+/* ================= QUOTATION PDF (A4, Polar White · Glacier Blue · Racing Red) ================= */
+const PC = { ink: [17, 20, 24], red: [173, 20, 35], blue: [61, 110, 153], ice: [234, 243, 250], polar: [246, 248, 250], steel: [90, 96, 104], mute: [120, 126, 134], line: [222, 226, 230], white: [255, 255, 255] };
+let PDFLIB = null; const IMGC = {};
+const pdfLib = () => PDFLIB || (PDFLIB = (async () => { await loadScript('lib/jspdf.umd.min.js'); await loadScript('lib/pdf-fonts.js'); if(!window.jspdf || !window.PDF_FONTS) throw new Error('PDF engine not loaded'); return window.jspdf.jsPDF; })().catch(e => { PDFLIB = null; throw e; }));
+async function imgData(src, o = {}){ const k = src + '|' + JSON.stringify(o); if(IMGC[k]) return IMGC[k];
+  const im = await loadImg(src), c = scaled(im, o.max || 1600); let data;
+  if(o.png) data = c.toDataURL('image/png'); else { const c2 = document.createElement('canvas'); c2.width = c.width; c2.height = c.height; const x = c2.getContext('2d'); x.fillStyle = o.bg || '#fff'; x.fillRect(0, 0, c2.width, c2.height); x.drawImage(c, 0, 0); data = c2.toDataURL('image/jpeg', o.q || .86); }
+  return IMGC[k] = { data, w: c.width, h: c.height, fmt: o.png ? 'PNG' : 'JPEG' }; }
+async function quotePdf(q){
+  const jsPDF = await pdfLib(), FT = window.PDF_FONTS, S = QSET(), C = qCalc(q), me = TEAM.get(q.uid) || ME(), cu = q.cust || {};
+  const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
+  [['r', 'Inter', 'normal'], ['b', 'Inter', 'bold'], ['sb', 'InterSB', 'normal'], ['d', 'Archivo', 'normal']].forEach(([k, n, st]) => { const fn = `${n}-${k}.ttf`; doc.addFileToVFS(fn, FT[k]); doc.addFont(fn, n, st); });
+  doc.setLineHeightFactor(1.42);
+  doc.setProperties({ title: `Quotation ${q.no}`, subject: q.subject || qSubject(q), author: 'Berlin Machineries Pvt. Ltd.', creator: 'Berlin Sales Kit' });
+  const W = 210, H = 297, M = 14, CW = W - 2 * M, BOT = H - 20;
+  const F = (f, sz, c = 'ink') => { const m = { r: ['Inter', 'normal'], b: ['Inter', 'bold'], sb: ['InterSB', 'normal'], d: ['Archivo', 'normal'] }[f]; doc.setFont(m[0], m[1]); doc.setFontSize(sz); doc.setTextColor(...PC[c]); };
+  const fill = c => doc.setFillColor(...PC[c]), stroke = c => doc.setDrawColor(...PC[c]);
+  const T = (s, x, yy, o) => doc.text(Array.isArray(s) ? s : String(s), x, yy, o), wrap = (s, w) => doc.splitTextToSize(String(s || ''), w), lh = sz => sz * 0.3528 * 1.42;
+  const logo = await imgData('img/logo-wordmark.webp', { png: true, max: 700 }).catch(() => null);
+  let y = 0;
+  const miniHead = () => { fill('red'); doc.rect(0, 0, W, 1.6, 'F'); if(logo) doc.addImage(logo.data, 'PNG', M, 7, 34, 34 * logo.h / logo.w);
+    F('sb', 8, 'mute'); T(`Quotation ${q.no}`, W - M, 12, { align: 'right' }); stroke('line'); doc.setLineWidth(.25); doc.line(M, 17, W - M, 17); y = 24; };
+  const need = h => { if(y + h > BOT){ doc.addPage('a4', 'portrait'); miniHead(); return true; } return false; };
+  const label = (s, x, yy, c = 'blue') => { F('sb', 6.8, c); doc.setCharSpace(.35); T(s.toUpperCase(), x, yy); doc.setCharSpace(0); };
+
+  /* header */
+  fill('red'); doc.rect(0, 0, W, 2.4, 'F'); fill('blue'); doc.rect(0, 2.4, W, .6, 'F');
+  if(logo) doc.addImage(logo.data, 'PNG', M, 9, 58, 58 * logo.h / logo.w);
+  F('d', 25, 'ink'); T('QUOTATION', W - M, 19.5, { align: 'right' });
+  const valid = addDays(+q.days || 30, q.date), meta = [['No.', q.no], ['Date', fmtD(q.date)], ['Valid until', fmtD(valid)]].concat(q.rev ? [['Revision', 'R' + q.rev]] : []);
+  meta.forEach((m, i) => { const yy = 26 + i * 4.6; F('r', 8, 'mute'); T(m[0], W - M - 46, yy); F('sb', 8.4, 'ink'); T(m[1], W - M, yy, { align: 'right' }); });
+  y = Math.max(26 + meta.length * 4.6, 31) + 2;
+  const coLine = ['Berlin Machineries Pvt. Ltd.', S.addr, S.gstin ? 'GSTIN ' + S.gstin : '', K.company.phone, K.company.email, K.company.web].filter(Boolean).join('   ·   ');
+  F('r', 7.4, 'steel'); const cl = wrap(coLine, CW - 8); fill('polar'); doc.roundedRect(M, y, CW, 5 + cl.length * 3.4, 1.6, 1.6, 'F'); T(cl, M + 4, y + 4.6); y += 5 + cl.length * 3.4 + 6;
+
+  /* parties */
+  const bw = (CW - 6) / 2, toL = [], byL = [];
+  F('r', 8.6); const pushW = (arr, s, f = 'r', sz = 8.6, c = 'ink') => { if(!s) return; F(f, sz); wrap(s, bw - 10).forEach(t => arr.push([t, f, sz, c])); };
+  pushW(toL, cu.company || cu.name || 'Customer', 'b', 10.5); if(cu.company && cu.name) pushW(toL, 'Kind attn.: ' + cu.name + (cu.desig ? ', ' + cu.desig : ''), 'sb', 8.6);
+  pushW(toL, cu.address, 'r', 8.2, 'steel'); pushW(toL, [cu.city, cu.state].filter(Boolean).join(', '), 'r', 8.2, 'steel'); pushW(toL, [cu.phone, cu.email].filter(Boolean).join('  ·  '), 'r', 8.2, 'steel'); if(cu.gstin) pushW(toL, 'GSTIN ' + cu.gstin, 'sb', 8.2);
+  pushW(byL, me.name || 'Berlin Machineries', 'b', 10.5); pushW(byL, me.desig, 'sb', 8.6); pushW(byL, 'Berlin Machineries Pvt. Ltd.', 'r', 8.2, 'steel'); pushW(byL, [me.phone || K.company.phone, me.email || K.company.email].filter(Boolean).join('  ·  '), 'r', 8.2, 'steel'); if(me.region) pushW(byL, me.region, 'r', 8.2, 'steel');
+  const hL = arr => arr.reduce((a, l) => a + lh(l[2]), 0), bh = Math.max(hL(toL), hL(byL)) + 13;
+  [[M, 'Prepared for', toL], [M + bw + 6, 'Prepared by', byL]].forEach(([x, t, arr], k) => { fill(k ? 'polar' : 'ice'); doc.roundedRect(x, y, bw, bh, 2, 2, 'F'); fill(k ? 'steel' : 'blue'); doc.rect(x, y + 3, .9, bh - 6, 'F');
+    label(t, x + 5, y + 6.5, k ? 'steel' : 'blue'); let yy = y + 11.5; arr.forEach(l => { F(l[1], l[2], l[3]); T(l[0], x + 5, yy); yy += lh(l[2]); }); });
+  y += bh + 7;
+
+  /* subject + letter */
+  F('b', 10.4); const subj = wrap('Subject: Quotation for ' + (q.subject || qSubject(q)), CW); T(subj, M, y); y += subj.length * lh(10.4) + 2.5;
+  F('r', 9.2); T('Dear ' + (cu.name || 'Sir/Madam') + ',', M, y); y += lh(9.2) + 1.2; const intro = wrap(q.intro, CW); F('r', 9.2, 'steel'); T(intro, M, y); y += intro.length * lh(9.2) + 4;
+
+  /* item table */
+  const cols = [['#', 8, 'center'], ['Description', 0, 'left'], ['HSN', 15, 'center'], ['Qty', 11, 'center'], ['Unit price (₹)', 27, 'right'], ['Amount (₹)', 28, 'right']];
+  cols[1][1] = CW - cols.reduce((a, c) => a + c[1], 0); let cx = M; cols.forEach(c => { c.x = cx; cx += c[1]; });
+  const tHead = () => { fill('ink'); doc.rect(M, y, CW, 8, 'F'); F('sb', 7.6, 'white'); cols.forEach(c => { const x = c[2] === 'center' ? c.x + c[1] / 2 : c[2] === 'right' ? c.x + c[1] - 2.5 : c.x + 2.5; T(c[0], x, y + 5.3, { align: c[2] }); }); y += 8; };
+  need(30); tHead();
+  for(let i = 0; i < q.items.length; i++){ const it = q.items[i], L = C.lines[i], dw = cols[1][1] - 5, img = q.opt.photos && it.img ? await imgData(it.img, { max: 360, q: .82 }).catch(() => null) : null, tx = img ? 20 : 0;
+    F('b', 9.4); const tl = wrap(it.title || it.model, dw - tx); F('r', 7.9); const dl = wrap(it.desc, dw - tx); const sl = it.specs && it.specs.length ? (F('r', 7.2), wrap(it.specs.map(s => s[0] + ' ' + (/^[A-Z][a-z]/.test(s[1]) ? s[1][0].toLowerCase() + s[1].slice(1) : s[1])).join('  ·  '), dw - tx)) : [];
+    const disc = num(it.disc) ? `Less ${num(it.disc)}% discount: − ₹ ${inr(L.disc, 2)}` : '';
+    const rh = Math.max(tl.length * lh(9.4) + dl.length * lh(7.9) + sl.length * lh(7.2) + (disc ? lh(7.6) : 0) + 7, img ? 22 : 0);
+    if(need(rh + 2)) tHead();
+    if(i % 2){ fill('polar'); doc.rect(M, y, CW, rh, 'F'); }
+    let yy = y + 5.4; F('sb', 8.6, 'mute'); T(String(i + 1), cols[0].x + cols[0][1] / 2, yy, { align: 'center' });
+    if(img){ const s = Math.min(17 / img.w, 17 / img.h); doc.addImage(img.data, 'JPEG', cols[1].x + 2.5 + (17 - img.w * s) / 2, y + 3, img.w * s, img.h * s); }
+    const x1 = cols[1].x + 2.5 + tx; F('b', 9.4, 'ink'); T(tl, x1, yy); yy += tl.length * lh(9.4); F('r', 7.9, 'steel'); T(dl, x1, yy); yy += dl.length * lh(7.9);
+    if(sl.length){ F('r', 7.2, 'blue'); T(sl, x1, yy); yy += sl.length * lh(7.2); } if(disc){ F('sb', 7.6, 'red'); T(disc, x1, yy); }
+    F('r', 8.6, 'ink'); const vy = y + 5.4; T(it.hsn || '—', cols[2].x + cols[2][1] / 2, vy, { align: 'center' }); T(String(num(it.qty)), cols[3].x + cols[3][1] / 2, vy, { align: 'center' });
+    T(inr(num(it.price), 2), cols[4].x + cols[4][1] - 2.5, vy, { align: 'right' }); F('sb', 8.8, 'ink'); T(inr(L.net, 2), cols[5].x + cols[5][1] - 2.5, vy, { align: 'right' });
+    y += rh; stroke('line'); doc.setLineWidth(.2); doc.line(M, y, W - M, y); }
+  y += 5;
+
+  /* totals */
+  const rows = [['Subtotal', C.sub], C.ldisc ? ['Less: item discounts', -C.ldisc] : null, C.spec ? ['Less: special discount', -C.spec] : null, q.freight === 'amt' ? ['Freight & transit insurance', C.frt] : null, ['Taxable value', C.taxable, 1],
+    C.inter ? [`IGST @ ${C.rate}%`, C.igst] : [`CGST @ ${C.rate / 2}%`, C.cgst], C.inter ? null : [`SGST @ ${C.rate / 2}%`, C.sgst], C.round ? ['Round off', C.round] : null].filter(Boolean);
+  const tw = 84, th = rows.length * 6 + 14; need(th + 4); const tx0 = W - M - tw, ty0 = y;
+  rows.forEach((r, i) => { const yy = y + 4.6 + i * 6; F(r[2] ? 'sb' : 'r', 8.4, r[2] ? 'ink' : 'steel'); T(r[0], tx0 + 3, yy); F(r[2] ? 'sb' : 'r', 8.6, 'ink'); T((r[1] < 0 ? '− ' : '') + inr(Math.abs(r[1]), 2), W - M - 3, yy, { align: 'right' }); if(r[2]){ stroke('line'); doc.line(tx0 + 3, yy - 4.2, W - M - 3, yy - 4.2); } });
+  y += rows.length * 6 + 1; fill('red'); doc.roundedRect(tx0, y, tw, 11, 1.8, 1.8, 'F'); F('sb', 8, 'white'); T('GRAND TOTAL', tx0 + 4, y + 7); F('b', 12.5, 'white'); T('₹ ' + inr(C.grand, 2), W - M - 4, y + 7.4, { align: 'right' });
+  const lw = CW - tw - 6; fill('ice'); doc.roundedRect(M, ty0, lw, th - 2, 2, 2, 'F'); label('Amount in words', M + 5, ty0 + 6.5); F('b', 8.8, 'ink'); const aw = wrap(inWords(C.grand), lw - 10); T(aw, M + 5, ty0 + 11.5);
+  let ny = ty0 + 11.5 + aw.length * lh(8.8) + 2; F('r', 7.6, 'steel');
+  const fr = q.freight === 'incl' ? 'Freight and transit insurance to your site are included.' : q.freight === 'amt' ? 'Freight and transit insurance are charged as shown.' : 'Freight and transit insurance are extra, in the customer’s scope.';
+  [C.inter ? `IGST applies (supply from ${S.state} to ${cu.state || 'another state'}).` : `CGST + SGST apply${cu.state ? ` (supply within ${S.state})` : ''}.`, fr].forEach(s => { wrap(s, lw - 10).forEach(t => { if(ny < ty0 + th - 4){ T(t, M + 5, ny); ny += lh(7.6); } }); });
+  y = Math.max(y + 11, ty0 + th) + 8;
+
+  /* technical highlights */
+  const mach = q.items.filter(i => i.kind === 'm' && i.specs && i.specs.length);
+  if(q.opt.specs && mach.length){ need(52 + ((mach[0].pts || []).length) * 4); F('d', 11.5, 'ink'); T('TECHNICAL HIGHLIGHTS', M, y); fill('red'); doc.rect(M, y + 2, 14, .9, 'F'); y += 8;
+    mach.forEach(it => { const pts = (it.pts || []).slice(0, 3); F('r', 7.8); const pl = pts.map(p => wrap(p, CW - 8)); const ch = 26 + pl.reduce((a, l) => a + l.length * lh(7.8), 0) + (pts.length ? 2 : 0);
+      need(ch + 4); stroke('line'); doc.setLineWidth(.25); doc.roundedRect(M, y, CW, ch, 2, 2, 'S');
+      F('b', 9.6, 'ink'); T(it.title, M + 4, y + 6); const l = lineById(it.line) || {}; F('r', 7.6, 'mute'); T(`${l.t || ''} · ${it.sn}`, W - M - 4, y + 6, { align: 'right' });
+      const n = it.specs.length, gw = (CW - 8 - (n - 1) * 3) / n; it.specs.forEach((s, k) => { const x = M + 4 + k * (gw + 3); fill('polar'); doc.roundedRect(x, y + 9, gw, 13.5, 1.5, 1.5, 'F'); F('b', 9.6, 'ink'); T(wrap(s[0], gw - 5)[0], x + 2.5, y + 15); F('r', 6.8, 'mute'); T(wrap(s[1], gw - 5).slice(0, 2), x + 2.5, y + 19); });
+      let yy = y + 27.5; pl.forEach(ls => { F('r', 7.8, 'steel'); fill('red'); doc.circle(M + 5.2, yy - 1.1, .55, 'F'); T(ls, M + 7.5, yy); yy += ls.length * lh(7.8); });
+      y += ch + 4; });
+    F('r', 7, 'mute'); const fn = wrap('Key figures from the Berlin 2026 catalogue; where a range is offered they are the largest value in the series. Model-wise specifications are in the annexed catalogue pages.', CW); need(fn.length * 3.4 + 4); T(fn, M, y); y += fn.length * lh(7) + 6; }
+
+  /* terms */
+  const tList = K.terms.map(t => [t[1], String((q.terms || {})[t[0]] == null ? t[2] : q.terms[t[0]]).replace('{days}', q.days || 30), t[0]]).filter(t => t[1].trim());
+  const def = Object.fromEntries(K.terms.map(t => [t[0], t[2]]));
+  tList.forEach(t => { if(t[2] === 'freight' && t[1] === def.freight && q.freight !== 'excl') t[1] = q.freight === 'incl' ? 'Freight and transit insurance up to your site are included in the price. Unloading and positioning at site are in the customer’s scope.' : 'Freight and transit insurance up to your site are charged as shown above. Unloading and positioning at site are in the customer’s scope.'; });
+  need(34); F('d', 11.5, 'ink'); T('TERMS & CONDITIONS', M, y); fill('red'); doc.rect(M, y + 2, 14, .9, 'F'); y += 8;
+  tList.forEach(t => { F('r', 8.1); const tl = wrap(t[1], CW - 44); const h = tl.length * lh(8.1) + 2.6; need(h); F('sb', 8.1, 'ink'); T(t[0], M, y); F('r', 8.1, 'steel'); T(tl, M + 44, y); y += h; stroke('line'); doc.setLineWidth(.15); doc.line(M, y - 1.4, W - M, y - 1.4); y += 1.2; });
+  y += 4;
+
+  /* bank */
+  if(q.opt.bank && S.bank && S.bank.acc){ need(32); fill('polar'); doc.roundedRect(M, y, CW, 28, 2, 2, 'F'); label('Bank details for payment', M + 5, y + 6.5);
+    [['Account name', 'Berlin Machineries Pvt. Ltd.'], ['Bank', S.bank.name], ['Account no.', S.bank.acc], ['IFSC', S.bank.ifsc], ['Branch', S.bank.branch]].filter(r => r[1]).forEach((r, i) => { const x = M + 5 + (i % 3) * ((CW - 10) / 3), yy = y + 12 + Math.floor(i / 3) * 9; F('r', 6.8, 'mute'); T(r[0], x, yy); F('sb', 8.2, 'ink'); T(r[1], x, yy + 3.4); });
+    y += 35; }
+
+  /* closing + signature */
+  F('r', 9); const cl2 = wrap(q.close, CW); need(cl2.length * lh(9) + 36); F('r', 9, 'steel'); T(cl2, M, y); y += cl2.length * lh(9) + 6;
+  F('r', 9, 'ink'); T('Warm regards,', M, y); y += 5.5; F('b', 9.4, 'ink'); T('For Berlin Machineries Pvt. Ltd.', M, y); y += 13;
+  stroke('line'); doc.setLineWidth(.3); doc.line(M, y - 3.5, M + 62, y - 3.5);
+  F('b', 10, 'ink'); T(me.name || 'Sales team', M, y + 1); F('r', 8.2, 'steel'); T([me.desig, [me.phone, me.email].filter(Boolean).join(' · ')].filter(Boolean), M, y + 5.4);
+  if(q.opt.pages){ const pg = qPages(q).filter(p => !q.pagesOff.includes(p.k)); if(pg.length){ F('r', 8, 'mute'); T(`Annexure: ${pg.length} catalogue page${pg.length > 1 ? 's' : ''} attached.`, W - M, y + 1, { align: 'right' }); } }
+
+  /* annexure — catalogue pages */
+  if(q.opt.pages){ const pg = qPages(q).filter(p => !q.pagesOff.includes(p.k));
+    for(let i = 0; i < pg.length; i++){ const p = pg[i], im = await imgData(pageImg(p.c, p.p), { max: 1800, q: .8 }).catch(() => null); if(!im) continue;
+      doc.addPage('a4', 'landscape'); const PW = 297, PH = 210; fill('red'); doc.rect(0, 0, PW, 1.6, 'F'); if(logo) doc.addImage(logo.data, 'PNG', M, 6, 30, 30 * logo.h / logo.w);
+      F('sb', 8, 'ink'); T(`ANNEXURE ${i + 1}  ·  ${catById(p.c).t.toUpperCase()}  ·  PAGE ${p.p}`, PW - M, 10.5, { align: 'right' });
+      const bw2 = PW - 2 * M, bh2 = PH - 16 - 14, s = Math.min(bw2 / im.w, bh2 / im.h), iw = im.w * s, ih = im.h * s; stroke('line'); doc.setLineWidth(.2); doc.rect(M + (bw2 - iw) / 2 - .3, 16 - .3, iw + .6, ih + .6, 'S'); doc.addImage(im.data, 'JPEG', M + (bw2 - iw) / 2, 16, iw, ih); } }
+
+  /* footer on every page */
+  const n = doc.getNumberOfPages();
+  for(let i = 1; i <= n; i++){ doc.setPage(i); const PW = doc.internal.pageSize.getWidth(), PH = doc.internal.pageSize.getHeight();
+    stroke('line'); doc.setLineWidth(.25); doc.line(M, PH - 12.5, PW - M, PH - 12.5);
+    F('r', 6.9, 'mute'); T(`Berlin Machineries Pvt. Ltd.  ·  ${K.company.web}  ·  ${K.company.email}  ·  ${K.company.phone}`, M, PH - 8.6);
+    T(`${q.no}  ·  Page ${i} of ${n}`, PW - M, PH - 8.6, { align: 'right' }); F('r', 6, 'mute'); T('Computer-generated quotation. Specifications may change without notice; the figures in this quotation are those offered.', M, PH - 5.2); }
+  return doc.output('blob');
+}
+
+/* ---------- Bitrix24: attach sent quotations to the customer's lead / deal ---------- */
+async function b24Quotes(){ const c = B24.cfg(); if(!B24.ready(c) || c.blind || c.qAttach === false) return 0; let n = 0;
+  for(const q of QS.filter(x => x.b24 && x.b24.state === 'pending')){ const v = custOf(q.cid), b = v && v.b24; if(!b || !b.id || b.state !== 'sent'){ continue; }
+    try{ const blob = await quotePdf(q), C = qCalc(q);
+      await B24.call('crm.timeline.comment.add', { fields: { ENTITY_ID: b.id, ENTITY_TYPE: b.type || 'lead', COMMENT: `Quotation ${q.no} · ₹ ${inr(C.grand)} incl. GST · ${q.subject || qSubject(q)} · sent by ${q.by || 'sales team'}`, FILES: [[qFileName(q), await blobB64(blob)]] } });
+      await B24.call(b.type === 'deal' ? 'crm.deal.update' : 'crm.lead.update', { id: b.id, fields: { OPPORTUNITY: C.grand, CURRENCY_ID: 'INR' } }).catch(() => {});
+      q.b24 = { state: 'sent', at: new Date().toISOString() }; await saveQ(q); n++;
+    }catch(e){ if(e.net) break; q.b24 = { state: 'error', err: e.message }; await saveQ(q); } }
+  return n; }
+
+/* ================= SETTINGS (tabs) ================= */
+const STABS = [['device', 'This device'], ['team', 'Team'], ['quote', 'Quotation'], ['prices', 'Price book'], ['messages', 'Messages'], ['crm', 'Bitrix24'], ['data', 'Data']];
+let STAB = 'device';
+const adminNote = () => TEAM.isAdmin() ? '' : `<p class="note" style="margin-bottom:14px">${I.lock} Only an admin can change this. You are signed in as <b>${esc(ME().name || 'no one')}</b>.</p>`;
+const ro = () => TEAM.isAdmin() ? '' : 'disabled';
+ROUTES.settings = tab => { STAB = STABS.some(t => t[0] === tab) ? tab : STAB;
+  const head = `<div class="sec" style="margin-top:0"><h2 class="disp" style="font-size:44px">Settings</h2></div><div class="stabs">${STABS.map(t => `<a href="#settings/${t[0]}" class="${STAB === t[0] ? 'on' : ''}">${t[1]}</a>`).join('')}</div>`;
+  return head + (SET_HTML[STAB] || SET_HTML.device)() + `<p class="foot">Berlin Sales Kit · catalogues 2026 · ${esc(K.company.web)}</p>`; };
+AFTER.settings = () => { if(!VS_READY){ loadVS().then(() => { if(location.hash.startsWith('#settings')) route(); }); } (SET_AFTER[STAB] || (() => {}))(); };
+const SET_HTML = {}, SET_AFTER = {};
+
+SET_HTML.device = () => { const m = ME(), o = OCC();
+  return `<div class="twocol"><div class="box"><h3>Signed in</h3><div class="mecard" style="margin:6px 0 14px">${av(m, 'lg')}<div><b style="font-size:18px">${esc(m.name || 'Not set')}</b><div style="color:var(--steel)">${esc([m.desig, m.region].filter(Boolean).join(' · '))}</div></div></div>
+      <div class="btnrow" style="margin-top:0"><button class="pill" id="dWho">${I.users} Switch user</button>${m.id ? `<button class="pill" id="dMe">${IC.edit} Edit my profile</button>` : ''}</div>
+      <label class="chk" style="margin-top:16px"><input type="checkbox" id="dShared" ${store.get('shared', false) ? 'checked' : ''}> Shared device — ask who is using the kit each time it is unlocked</label>
+      <h3 style="margin-top:24px">Now</h3><button class="occbar" id="dOcc2"><span class="mono">Occasion</span><b>${esc(mtName(o.type))}${o.name ? ' · ' + esc(o.name) : ''}</b><span class="red">Change ${I.r}</span></button>
+      <label class="flbl" style="display:flex;flex-direction:column;gap:6px">Showcase loop starts after idle — exhibitions only (minutes, 0 = off)<input class="inp" id="meI" type="number" min="0" max="60" value="${store.get('idle', 3)}" style="max-width:200px"></label>
+      <h3 style="margin-top:24px">Team PIN</h3><p>The PIN that unlocks the kit on this device.</p><div class="btnrow"><input class="inp" id="pinN" inputmode="numeric" maxlength="6" placeholder="New 6-digit PIN" style="width:200px"><button class="pill" id="pinS">Change PIN</button><button class="pill" id="lockB">${I.lock} Lock now</button></div></div>
+    <div class="box"><h3>Offline</h3><p>Save every catalogue page, PDF, the card reader and the PDF engine on this device so the kit — and quotations — work without internet (about 75 MB).</p><div class="btnrow"><button class="pill dark" id="offB">${I.dl} Save everything for offline</button></div><div id="offS" class="mono" style="margin-top:10px;text-transform:none;letter-spacing:0"></div>
+      <h3 style="margin-top:24px">Install</h3><p><b>iPad / iPhone:</b> in Safari tap Share → Add to Home Screen. <b>Android:</b> in Chrome tap ⋮ → Install app. Then always open the kit from that icon — customers and quotations are stored inside the installed app.</p>
+      <h3 style="margin-top:24px">Sending PDFs on WhatsApp</h3><p>Step 1 opens the customer’s chat with the formal message typed in. Step 2 hands the PDF to WhatsApp through the share sheet — choose WhatsApp, then the same chat. On a computer the PDF downloads; drag it into WhatsApp Web.</p></div></div>`; };
+SET_AFTER.device = () => {
+  $('#dWho').onclick = () => whoPick(true); const me = $('#dMe'); if(me) me.onclick = () => memberSheet(ME().id, true);
+  $('#dShared').onchange = e => { store.set('shared', e.target.checked); toast(e.target.checked ? 'The kit will ask who is using it' : 'The kit remembers the last user'); };
+  $('#dOcc2').onclick = () => occSheet();
+  $('#meI').onchange = e => { store.set('idle', Math.max(0, +e.target.value || 0)); armIdle(); toast('Saved'); };
+  $('#offB').onclick = () => offline($('#offS')); offStatus($('#offS'));
+  $('#pinS').onclick = async () => { const p = $('#pinN').value.trim(); if(!/^\d{6}$/.test(p)){ toast('Enter 6 digits'); return; } store.set('pin', await sha(p)); $('#pinN').value = ''; toast('Team PIN changed on this device'); };
+  $('#lockB').onclick = async () => { sessionStorage.removeItem('kit.ok'); sessionStorage.removeItem('kit.who'); await lockScreen(); await ensureWho(); route(); };
+};
+
+SET_HTML.team = () => { const t = TEAM.list(), adm = TEAM.isAdmin();
+  return `${adminNote()}<div class="twocol"><div class="box"><div class="bh"><h3>Sales team · ${t.length}</h3>${adm ? `<button class="pill red" id="tAdd">${I.plus} Add member</button>` : ''}</div>
+      <div class="tlist">${t.map(m => `<button class="trow" data-tm="${m.id}" ${adm || m.id === ME().id ? '' : 'disabled'}>${av(m)}<div><b>${esc(m.name)}</b>${m.id === ME().id ? ' <span class="bx ok">you</span>' : ''}<small>${esc([m.desig, m.region, m.phone].filter(Boolean).join(' · '))}</small></div><span class="bx ${m.role === 'admin' ? 'err' : 'off'}">${m.role === 'admin' ? 'Admin' : 'Sales'}</span>${m.pin ? `<span class="bx off">${I.lock} PIN</span>` : ''}</button>`).join('') || '<p class="note">No one yet.</p>'}</div>
+      <p class="cnote">Each member’s name and number go on their messages and quotations, quotation numbers carry their code, and Bitrix24 enquiries are assigned to their Bitrix24 user. Give admins a personal PIN so only they can change prices and terms.</p></div>
+    <div class="box"><h3>Set up other devices</h3><p>Make a setup file here — team, price book, quotation terms and messages — and open it on every iPad and phone in Settings → Team → Import. Send it privately: it contains prices.</p>
+      <label class="chk" style="margin-top:12px"><input type="checkbox" id="xB24" ${adm ? '' : 'disabled'}> Include the Bitrix24 connection (the webhook works like a password)</label>
+      <div class="btnrow"><button class="pill dark" id="xExp" ${ro()}>${I.share} Share setup file</button><label class="pill ${adm ? '' : 'dis'}">${I.dl} Import setup file<input type="file" accept=".json,application/json" id="xImp" hidden ${ro()}></label></div>
+      <p class="cnote">Customers and quotations are not in the setup file — every device keeps its own, and Bitrix24 brings the enquiries together.</p></div></div>`; };
+SET_AFTER.team = () => { const a = $('#tAdd'); if(a) a.onclick = () => memberSheet(null);
+  $$('[data-tm]').forEach(b => b.onclick = () => memberSheet(b.dataset.tm, b.dataset.tm === ME().id && !TEAM.isAdmin()));
+  $('#xExp').onclick = () => exportSetup($('#xB24').checked);
+  $('#xImp').onchange = e => { const f = e.target.files[0]; if(f) importSetup(f); e.target.value = ''; }; };
+function memberSheet(id, self){ const t = TEAM.list(), m = id ? TEAM.get(id) : { id: uid36(), role: t.length ? 'sales' : 'admin' }, adm = TEAM.isAdmin(), lastAdmin = m.role === 'admin' && t.filter(x => x.role === 'admin').length === 1;
+  const d = sheetEl(`<div class="shd"><h2 class="disp" style="font-size:28px;margin:0">${id ? 'Edit member' : 'Add a team member'}</h2><button class="icon" data-x>${I.x}</button></div>
+    <form id="tmF" class="vform" style="margin-top:12px"><label>Name *<input class="inp" name="name" value="${esc(m.name || '')}"></label><label>Designation<input class="inp" name="desig" value="${esc(m.desig || '')}" placeholder="e.g. Sales Engineer"></label>
+      <label>Mobile<input class="inp" name="phone" inputmode="tel" value="${esc(m.phone || '')}"></label><label>E-mail<input class="inp" name="email" inputmode="email" autocapitalize="off" value="${esc(m.email || '')}"></label>
+      <label>Region<input class="inp" name="region" value="${esc(m.region || '')}" placeholder="e.g. Pune · West"></label><label>Code on quotation numbers<input class="inp" name="code" maxlength="4" autocapitalize="characters" value="${esc(m.code || ini(m.name || ''))}"></label>
+      ${adm ? `<label>Role<select class="inp" name="role" ${lastAdmin ? 'disabled' : ''}><option value="sales" ${m.role !== 'admin' ? 'selected' : ''}>Sales — sends catalogues and quotations</option><option value="admin" ${m.role === 'admin' ? 'selected' : ''}>Admin — also team, prices, terms</option></select></label>
+      <label>Bitrix24 user ID<input class="inp" name="b24" inputmode="numeric" value="${esc(m.b24 || '')}" placeholder="Enquiries are assigned to them"></label>` : ''}
+      <label class="wide">Personal PIN (4 digits, optional)<input class="inp" name="pin" inputmode="numeric" maxlength="4" placeholder="${m.pin ? 'PIN set — type a new one to change, or 0000 to remove' : 'Leave empty for no PIN'}"></label></form>
+    <div class="btnrow"><button class="pill red" id="tmS">Save</button>${id && adm && !lastAdmin && id !== ME().id ? `<button class="pill" id="tmD" style="margin-left:auto">${I.trash} Remove</button>` : ''}</div>`, '', 760);
+  d.addEventListener('click', async e => { if(e.target.closest('[data-x]')){ d.remove(); return; }
+    if(e.target.closest('#tmS')){ const f = Object.fromEntries(new FormData($('#tmF', d)).entries()); if(!f.name.trim()){ toast('Add the name'); return; }
+      Object.assign(m, { name: f.name.trim(), desig: f.desig.trim(), phone: f.phone.trim(), email: f.email.trim().toLowerCase(), region: f.region.trim(), code: (f.code || ini(f.name)).trim().toUpperCase() });
+      if(adm){ if(f.role && !lastAdmin) m.role = f.role; m.b24 = (f.b24 || '').replace(/\D/g, ''); }
+      if(f.pin){ if(f.pin === '0000'){ delete m.pin; } else if(/^\d{4}$/.test(f.pin)){ m.pin = await memberHash(m, f.pin); m.pinLen = 4; } else { toast('PIN must be 4 digits'); return; } }
+      const list = TEAM.list(), i = list.findIndex(x => x.id === m.id); if(i < 0) list.push(m); else list[i] = m; TEAM.save(list); if(!store.get('uid', '')) store.set('uid', m.id); d.remove(); route(); toast('Saved'); }
+    const del = e.target.closest('#tmD'); if(del){ if(!del.dataset.armed){ del.dataset.armed = 1; del.classList.add('red'); del.lastChild.textContent = ' Tap again to remove'; return; } TEAM.save(TEAM.list().filter(x => x.id !== m.id)); d.remove(); route(); toast(m.name + ' removed from this device'); } });
+}
+function exportSetup(withB24){ const b = store.get('b24', null), setup = { kind: 'berlin-sales-kit-setup', v: 1, at: new Date().toISOString(), by: ME().name, team: TEAM.list(), qset: store.get('qset', {}), prices: PRICES(), extras: EXTRAS(), tpl: store.get('tpl', {}) };
+  if(withB24 && b) setup.b24 = b;
+  shareFiles([new File([JSON.stringify(setup, null, 1)], `Berlin Sales Kit setup ${ymd()}.json`, { type: 'application/json' })], 'Berlin Sales Kit setup'); }
+async function importSetup(file){ let s; try{ s = JSON.parse(await file.text()); }catch(e){ toast('That is not a setup file'); return; }
+  if(!s || s.kind !== 'berlin-sales-kit-setup'){ toast('That is not a Berlin Sales Kit setup file'); return; }
+  const d = sheetEl(`<h2 class="disp" style="font-size:28px;margin:0 0 6px">Import setup</h2><p style="color:var(--steel)">From ${esc(s.by || 'a colleague')} · ${esc(fmtD(s.at))}</p>
+    <ul class="tick">${[[s.team && s.team.length, `${(s.team || []).length} team members`], [s.prices && Object.keys(s.prices).length, `${Object.keys(s.prices || {}).length} prices`], [s.qset && Object.keys(s.qset).length, 'Quotation setup and terms'], [s.tpl && Object.keys(s.tpl).length, 'Message texts'], [s.b24, 'Bitrix24 connection']].filter(x => x[0]).map(x => `<li>${esc(x[1])}</li>`).join('')}</ul>
+    <p class="cnote">This replaces the same settings on this device. Customers and quotations here are kept.</p><div class="btnrow"><button class="pill red" id="iY">Import</button><button class="pill" data-x>Cancel</button></div>`, '', 600);
+  d.addEventListener('click', e => { if(e.target.closest('[data-x]')){ d.remove(); return; } if(!e.target.closest('#iY')) return;
+    if(s.team) store.set('team', s.team); if(s.qset) store.set('qset', s.qset); if(s.prices) store.set('prices', s.prices); if(s.extras) store.set('extras', s.extras); if(s.tpl) store.set('tpl', s.tpl); if(s.b24) store.set('b24', s.b24);
+    d.remove(); if(!TEAM.cur()) whoPick(false).then(route); else { paintMe(); route(); } toast('Setup imported'); }); }
+
+SET_HTML.quote = () => { const S = QSET(), r = ro();
+  return `${adminNote()}<div class="twocol"><div class="box"><h3>Company on the quotation</h3><div class="vform" style="grid-template-columns:1fr 1fr">
+      <label class="wide">Address line<input class="inp" data-s="addr" value="${esc(S.addr)}" ${r} placeholder="Plot, area, Pimpri, Pune 411018, Maharashtra"></label><label>Company GSTIN<input class="inp" data-s="gstin" value="${esc(S.gstin)}" ${r} autocapitalize="characters" maxlength="15"></label>
+      <label>State of supply<select class="inp" data-s="state" ${r}>${STATES.map(s => `<option ${S.state === s ? 'selected' : ''}>${s}</option>`).join('')}</select></label>
+      <label>Number prefix<input class="inp" data-s="prefix" value="${esc(S.prefix)}" ${r}></label><label>Default validity (days)<input class="inp" data-s="days" data-n inputmode="numeric" value="${S.days}" ${r}></label><label>Default GST (%)<input class="inp" data-s="gst" data-n inputmode="decimal" value="${S.gst}" ${r}></label></div>
+      <p class="cnote">Numbers look like <b>${esc(S.prefix)}/${FY()}/${esc((ME().code || ini(ME().name) || 'XX').toUpperCase())}/0001</b> — prefix, financial year, salesperson code, running number.</p>
+      <h3 style="margin-top:20px">Bank details</h3><div class="vform"><label>Bank<input class="inp" data-s="bank.name" value="${esc(S.bank.name)}" ${r}></label><label>Account number<input class="inp" data-s="bank.acc" value="${esc(S.bank.acc)}" ${r}></label><label>IFSC<input class="inp" data-s="bank.ifsc" value="${esc(S.bank.ifsc)}" ${r} autocapitalize="characters"></label><label>Branch<input class="inp" data-s="bank.branch" value="${esc(S.bank.branch)}" ${r}></label></div>
+      <h3 style="margin-top:20px">PDF defaults</h3><div class="qopts">${[['photos', 'Machine photos'], ['specs', 'Technical highlights'], ['pages', 'Catalogue pages annexure'], ['showBank', 'Bank details']].map(o => `<label class="chk"><input type="checkbox" data-s="${o[0]}" data-b ${S[o[0]] ? 'checked' : ''} ${r}> ${o[1]}</label>`).join('')}</div></div>
+    <div class="box"><h3>Standard letter &amp; terms</h3><p class="cnote" style="margin-top:0">Every new quotation starts with this text. The salesperson can still edit it for one customer.</p>
+      <label class="flbl" style="display:flex;flex-direction:column;gap:6px">Opening paragraph<textarea class="inp" data-s="intro" rows="3" ${r}>${esc(S.intro)}</textarea></label>
+      ${K.terms.map(t => `<label class="flbl" style="display:flex;flex-direction:column;gap:6px">${esc(t[1])}<textarea class="inp" data-s="terms.${t[0]}" rows="2" ${r}>${esc(S.terms[t[0]])}</textarea></label>`).join('')}
+      <label class="flbl" style="display:flex;flex-direction:column;gap:6px">Closing paragraph<textarea class="inp" data-s="close" rows="3" ${r}>${esc(S.close)}</textarea></label>
+      <p class="cnote">{days} is replaced with the validity. These are starting texts — please have them checked by accounts before the first quotation goes out.</p></div></div>`; };
+SET_AFTER.quote = () => { const v = $('.view'); const upd = t => { if(!t.dataset.s) return; const s = store.get('qset', {}), ks = t.dataset.s.split('.'); let o = s; while(ks.length > 1){ const k = ks.shift(); o = o[k] = o[k] || {}; }
+    o[ks[0]] = t.dataset.b != null ? t.checked : t.dataset.n != null ? num(t.value) : t.value; store.set('qset', s); };
+  v.addEventListener('change', e => { upd(e.target); toast('Saved'); }); v.addEventListener('input', e => { if(e.target.tagName !== 'SELECT' && e.target.type !== 'checkbox') upd(e.target); }); };
+
+SET_HTML.prices = () => { const P = PRICES(), X = EXTRAS(), r = ro(), set = Object.keys(P).filter(k => P[k]).length;
+  return `${adminNote()}<p class="note" style="margin-bottom:14px">${I.lock} Prices stay on this device and in the setup file you share privately. They are never published on the website.</p>
+  <div class="box" style="margin-bottom:16px"><div class="bh"><h3>Machines</h3><span class="mono">${set} price${set === 1 ? '' : 's'} set</span></div><p class="cnote" style="margin-top:0">Basic price per machine, before GST, in ₹. A quotation picks it up when the model is chosen; the salesperson can still change it.</p>
+    ${K.lines.map(l => `<details class="pbl"><summary><span class="w disp">${l.word}</span><b>${esc(l.t)}</b><span class="mono">${l.series.reduce((a, s) => a + (K.models[`${l.id}|${s.n}`] || []).filter(m => P[`${l.id}|${s.n}|${m}`]).length, 0)} set</span></summary>
+      ${l.series.map(s => `<div class="pser"><b>${esc(s.n)}</b><div class="prow">${(K.models[`${l.id}|${s.n}`] || []).map(m => `<label><span>${esc(m)}</span><input class="inp" data-pk="${esc(`${l.id}|${s.n}|${m}`)}" inputmode="decimal" placeholder="₹" value="${P[`${l.id}|${s.n}|${m}`] || ''}" ${r}></label>`).join('')}</div></div>`).join('')}</details>`).join('')}</div>
+  <div class="box"><div class="bh"><h3>Accessories &amp; services</h3>${TEAM.isAdmin() ? `<button class="pill" id="pxA">${I.plus} Add</button>` : ''}</div>
+    <div class="pxl">${X.map((x, i) => `<div class="pxr"><input class="inp" data-px="${i}|n" value="${esc(x.n)}" ${r}><input class="inp" data-px="${i}|hsn" value="${esc(x.hsn || '')}" placeholder="HSN/SAC" ${r}><input class="inp" data-px="${i}|price" inputmode="decimal" placeholder="₹" value="${x.price || ''}" ${r}>${TEAM.isAdmin() ? `<button class="icon" data-pxd="${i}">${I.trash}</button>` : ''}</div>`).join('')}</div></div>`; };
+SET_AFTER.prices = () => { const v = $('.view');
+  v.addEventListener('input', e => { const t = e.target;
+    if(t.dataset.pk){ const P = PRICES(); const n = num(t.value); if(n) P[t.dataset.pk] = n; else delete P[t.dataset.pk]; store.set('prices', P); }
+    if(t.dataset.px){ const X = EXTRAS(), [i, k] = t.dataset.px.split('|'); X[+i][k] = k === 'price' ? num(t.value) : t.value; store.set('extras', X); } });
+  v.addEventListener('click', e => { if(e.target.closest('#pxA')){ const X = EXTRAS(); X.push({ id: uid36(), n: 'New item', hsn: '', price: 0 }); store.set('extras', X); route(); }
+    const dl = e.target.closest('[data-pxd]'); if(dl){ const X = EXTRAS(); X.splice(+dl.dataset.pxd, 1); store.set('extras', X); route(); } }); };
+
+SET_HTML.messages = () => `${adminNote()}<p class="cnote" style="margin:0 0 14px">Formal texts used when you send catalogues, quotations and follow-ups on WhatsApp or e-mail. Placeholders: {name} {company} {when} {interest} {catalogues} {items} {subject} {qno} {qdate} {total} {valid} {signature}. Put *stars* around words for bold on WhatsApp.</p>
+  <div class="msgs">${MSGS().map(m => `<div class="box"><div class="bh"><h3>${esc(m.name)}</h3>${m.edited ? `<button class="pill" data-tr="${m.id}" ${ro()}>Reset</button>` : '<span class="mono">Standard</span>'}</div><textarea class="inp msg" data-tp="${m.id}" rows="12" ${ro()}>${esc(m.text)}</textarea></div>`).join('')}</div>`;
+SET_AFTER.messages = () => { const v = $('.view');
+  v.addEventListener('input', e => { const t = e.target; if(!t.dataset.tp) return; const o = store.get('tpl', {}); o[t.dataset.tp] = t.value; store.set('tpl', o); });
+  v.addEventListener('click', e => { const b = e.target.closest('[data-tr]'); if(!b) return; const o = store.get('tpl', {}); delete o[b.dataset.tr]; store.set('tpl', o); route(); toast('Standard text restored'); }); };
+
+SET_HTML.crm = () => { const c = B24.cfg(), host = c.url ? B24.host(c) : '', offN = VS.filter(v => !v.b24 || v.b24.state === 'off').length;
+  const srcs = c.srcs && c.srcs.length ? c.srcs : [['TRADE_SHOW', 'Trade show / exhibition'], ['OTHER', 'Other']], cats = c.cats && c.cats.length ? c.cats : [['0', 'General']];
+  const st = !c.url ? ['off', 'Not set up'] : !c.on ? ['off', 'Switched off'] : c.blind ? ['wait', 'Connected · no confirmation'] : ['ok', 'Connected'];
+  return `${adminNote()}<div class="box"><div class="b24h"><h3 style="margin:0">Bitrix24 CRM</h3><span class="bx ${st[0]}">${st[1]}</span></div>
+     <p>Each customer enquiry is sent to your Bitrix24 as soon as the device is online — from exhibitions, customer visits and office meetings alike. If the Wi-Fi drops, enquiries wait safely and go when it is back. Each one is assigned to the salesperson’s Bitrix24 user (Settings → Team).</p>
+     <label class="chk" style="margin-top:14px"><input type="checkbox" id="bOn" ${c.on || !c.url ? 'checked' : ''} ${ro()}> Send customer enquiries to Bitrix24</label>
+     <div class="flbl">Inbound webhook URL</div>${host ? `<div class="masked" id="bMask"><span>${esc(host)} · key hidden</span><button class="pill" id="bChg" ${ro()}>Change</button></div>` : ''}
+     <input class="inp" id="bUrl" ${host ? 'hidden' : ''} style="width:100%" placeholder="https://yourcompany.bitrix24.in/rest/1/abc123xyz/" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="url" ${ro()}>
+     <div class="flbl">Create each customer in Bitrix24 as</div><div class="seg" id="bMode"><button class="${c.mode !== 'deal' ? 'on' : ''}" data-v="lead">Lead</button><button class="${c.mode === 'deal' ? 'on' : ''}" data-v="deal">Deal + contact + company</button></div>
+     <div class="vform" style="margin-top:12px"><label>Source · exhibitions<select class="inp" id="bSrc">${srcs.map(x => `<option value="${esc(x[0])}" ${x[0] === c.src ? 'selected' : ''}>${esc(x[1])}</option>`).join('')}</select></label>
+       <label>Source · visits, meetings, calls<select class="inp" id="bSrc2">${srcs.map(x => `<option value="${esc(x[0])}" ${x[0] === (c.src2 || 'OTHER') ? 'selected' : ''}>${esc(x[1])}</option>`).join('')}</select></label>
+       <label id="bCatW" ${c.mode === 'deal' ? '' : 'hidden'}>Deal pipeline<select class="inp" id="bCat">${cats.map(x => `<option value="${esc(x[0])}" ${String(x[0]) === String(c.cat) ? 'selected' : ''}>${esc(x[1])}</option>`).join('')}</select></label>
+       <label>Default responsible user ID<input class="inp" id="bUser" inputmode="numeric" placeholder="Webhook owner" value="${esc(c.user || '')}"></label></div>
+     <label class="chk" style="margin-top:12px"><input type="checkbox" id="bPh" ${c.photos ? 'checked' : ''}> Also attach card and sheet photos to the Bitrix24 record</label>
+     <label class="chk" style="margin-top:8px"><input type="checkbox" id="bQa" ${c.qAttach !== false ? 'checked' : ''}> Attach each quotation PDF you send to the customer’s lead / deal and set its value</label>
+     <div class="btnrow"><button class="pill red" id="bSave" ${ro()}>Save &amp; test connection</button>${c.url && c.on ? `<button class="pill" data-syncpill>${IC.sync}<span>Sync now</span></button>` : ''}${c.url && c.on && offN ? `<button class="pill" id="bOld">Send ${offN} earlier customer${offN > 1 ? 's' : ''}</button>` : ''}</div>
+     <div id="bRes">${c.blind ? '<p class="note" style="margin-top:12px">Bitrix24 accepts enquiries from this device but does not let it read the reply, so the kit cannot confirm each one, and quotations cannot be attached. Check the first few in Bitrix24.</p>' : ''}</div>
+     <details class="help"><summary>How to get the webhook URL (once, about 2 minutes)</summary><ol><li>In Bitrix24 open <b>Developer resources → Other → Inbound webhook</b>.</li><li>Under permissions tick <b>CRM (crm)</b> only, then <b>Save</b>.</li><li>Copy the webhook URL and paste it above, then tap <b>Save &amp; test connection</b>.</li><li>Create it while signed in as a user who is allowed to add leads.</li></ol>
+       <p>On a Bitrix24 set to simple CRM (no leads), choose <b>Deal + contact + company</b>, or keep Lead — Bitrix24 turns it into a deal automatically.</p><p>The webhook URL works like a password. It is stored only on this device, never in the kit’s public files. If a device is lost, delete that webhook in Bitrix24 and make a new one.</p></details></div>`; };
+SET_AFTER.crm = () => {
+  let mode = B24.cfg().mode === 'deal' ? 'deal' : 'lead';
+  $('#bMode').onclick = e => { const b = e.target.closest('[data-v]'); if(!b || !TEAM.isAdmin()) return; mode = b.dataset.v; $$('#bMode button').forEach(x => x.classList.toggle('on', x === b)); $('#bCatW').hidden = mode !== 'deal'; };
+  const chg = $('#bChg'); if(chg) chg.onclick = () => { $('#bMask').hidden = true; $('#bUrl').hidden = false; $('#bUrl').focus(); };
+  const quick = () => { const c = B24.cfg(); Object.assign(c, { photos: $('#bPh').checked, qAttach: $('#bQa').checked, src: $('#bSrc').value, src2: $('#bSrc2').value, user: $('#bUser').value.replace(/\D/g, '') }); store.set('b24', c); };
+  ['#bPh', '#bQa', '#bSrc', '#bSrc2', '#bUser'].forEach(s => { const el = $(s); if(el) el.onchange = () => { if(TEAM.isAdmin()){ quick(); toast('Saved'); } }; });
+  $('#bSave').onclick = async () => {
+    const old = B24.cfg(), raw = ($('#bUrl').hidden ? old.url : $('#bUrl').value.trim()) || '';
+    const m = raw.match(/^(https:\/\/[^/\s]+\/rest\/\d+\/[A-Za-z0-9_]+)(?:\/.*)?$/);
+    if(!m){ toast(raw ? 'That is not a Bitrix24 webhook URL' : 'Paste the webhook URL first'); $('#bUrl').hidden = false; $('#bUrl').focus(); return; }
+    const c = Object.assign({}, old, { url: m[1] + '/', on: $('#bOn').checked, mode, src: $('#bSrc').value, src2: $('#bSrc2').value, cat: $('#bCat').value, user: $('#bUser').value.replace(/\D/g, ''), photos: $('#bPh').checked, qAttach: $('#bQa').checked, blind: false });
+    if(c.url !== old.url){ c.srcs = null; c.cats = null; }
+    $('#bRes').innerHTML = '<p class="note" style="margin-top:12px">Testing the connection…</p>';
+    const r = await b24Test(c); if(!r.ok && !r.net) c.on = false;
+    if(c.srcs && c.srcs.length && !c.srcs.some(x => x[0] === c.src2)) c.src2 = (c.srcs.find(x => x[0] === 'OTHER') || c.srcs[0])[0];
+    store.set('b24', c); route();
+    $('#bRes').innerHTML = r.ok ? `<p class="note ok" style="margin-top:12px"><b>Connected to ${esc(B24.host(c))}.</b> ${r.blind ? 'Bitrix24 accepts enquiries but does not let the device read replies, so each one cannot be confirmed. Leads mode is used.' : 'New customers will go to Bitrix24 as ' + (c.mode === 'deal' ? 'deals.' : 'leads.')}</p>`
+      : r.net ? `<p class="note" style="margin-top:12px"><b>Saved, but not tested:</b> ${esc(r.msg)}. Enquiries will be sent when the device is online.</p>`
+      : `<p class="note" style="margin-top:12px"><b>Bitrix24 refused the connection:</b> ${esc(r.msg)}. Sending is switched off until this is fixed.</p>`;
+    if(r.ok) b24Sync(); };
+  const bo = $('#bOld'); if(bo) bo.onclick = async () => { for(const v of VS.filter(x => !x.b24 || x.b24.state === 'off')){ v.b24 = Object.assign(v.b24 || {}, { state: 'pending' }); await saveV(v); } route(); b24Sync(true); };
+  $$('[data-syncpill]').forEach(b => b.onclick = () => b24Sync(true)); paintSync();
+};
+
+SET_HTML.data = () => `<div class="twocol"><div class="box"><h3>Customers on this device</h3><p id="vStat">Checking…</p><div class="btnrow"><button class="pill" id="vBk">${I.dl} Export / backup</button><button class="pill" id="vClr">Delete all customer data…</button></div></div>
+  <div class="box"><h3>Quotations on this device</h3><p>${QS_READY ? `${QS.length} quotation${QS.length === 1 ? '' : 's'} · ₹ ${inr(QS.reduce((a, q) => a + (q.total || 0), 0))} in total.` : 'Loading…'}</p><div class="btnrow"><button class="pill" id="qBk">${I.dl} Export quotations (.csv)</button></div><p class="cnote">To keep a quotation PDF, download it from the quotation — or let Bitrix24 store it on the customer’s record.</p></div></div>`;
+SET_AFTER.data = () => { if(!QS_READY) loadQS().then(() => { if(location.hash.startsWith('#settings/data')) route(); });
+  $('#vBk').onclick = () => exportSheet(); $('#qBk').onclick = () => quotesCsv();
+  $('#vClr').onclick = e => { const b = e.currentTarget, unsent = VS.filter(v => v.b24 && ['pending', 'update', 'error'].includes(v.b24.state)).length;
+    if(!b.dataset.armed){ b.dataset.armed = 1; b.classList.add('red'); b.textContent = unsent ? `${unsent} not in Bitrix24 yet — tap again to delete anyway` : 'Tap again to delete everything'; setTimeout(() => { if(b.isConnected){ delete b.dataset.armed; b.classList.remove('red'); b.textContent = 'Delete all customer data…'; } }, 4000); return; }
+    DB.clear('visitors').then(() => DB.clear('photos')).then(() => { VS = []; toast('All customer data deleted from this device'); route(); }); };
+  (async () => { const el = $('#vStat'); if(!el) return; const n = VS.length, p = VS.reduce((a, v) => a + (v.photos || []).length, 0); let sz = '';
+    try{ if(navigator.storage && navigator.storage.estimate){ const e = await navigator.storage.estimate(); sz = ` · the kit uses ${Math.round((e.usage || 0) / 1048576)} MB of this device`; } }catch(er){}
+    let per = ''; try{ if(navigator.storage && navigator.storage.persisted) per = (await navigator.storage.persisted()) ? ' · protected from automatic clean-up' : ''; }catch(er){}
+    el.textContent = `${n} customer${n === 1 ? '' : 's'} and ${p} photo${p === 1 ? '' : 's'}${sz}${per}. ${store.get('lastBackup', '') ? 'Last backup ' + new Date(store.get('lastBackup')).toLocaleString('en-IN') + '.' : 'No backup made yet.'}`; })(); };
+
+/* ---------- phone "More" sheet ---------- */
+function moreSheet(){ const d = sheetEl(`<div class="mlist">${[['#ind', I.factory, 'Industries', 'What the customer makes → which machine'], ['#finder', I.target, 'Machine finder', 'Tap through to the right machine'], ['#calc', I.calc, 'Calculators', 'Taper, cutting time, fit, spindle speed'], ['#answers', I.chat, 'Answers', 'Searches every catalogue page'], ['expo', I.play, 'Showcase loop', 'Full-screen attract mode for a stall or showroom'], ['#settings', I.gear, 'Settings', 'Team, price book, quotation, Bitrix24']].map(x => `<button data-go="${x[0]}">${x[1]}<span><b>${x[2]}</b><small>${x[3]}</small></span>${I.r}</button>`).join('')}</div>`, '', 560);
+  d.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if(!b) return; d.remove(); if(b.dataset.go === 'expo') attract(); else location.hash = b.dataset.go; }); }
+
+ROUTES.customers = (...a) => ROUTES.visitors(...a); AFTER.customers = (...a) => AFTER.visitors(...a);
+function paintDue(){ if(!VS_READY) return; const me = ME(), n = VS.filter(v => dueOf(v) && (!me.id || v.uid === me.id || (!v.uid && v.by === me.name))).length; $$('[data-due]').forEach(b => { b.hidden = !n; b.textContent = n; }); }
 
 /* ================= GLOBAL CLICKS ================= */
 document.addEventListener('click', e => {
@@ -1171,14 +1967,16 @@ document.addEventListener('click', e => {
     if(SEL){ SEL.has(cid) ? SEL.delete(cid) : SEL.add(cid); const y = window.scrollY; route(); window.scrollTo(0, y); return; } viewer(cid, 1); return; }
   const s = e.target.closest('[data-series]'); if(s){ e.preventDefault(); const [l, i] = s.dataset.series.split('|'); seriesSheet(l, i); return; }
   const sh = e.target.closest('[data-share]'); if(sh){ e.preventDefault(); sendPack(sh.dataset.share.split(',')); return; }
-  const sp = e.target.closest('[data-sharepage]'); if(sp){ e.preventDefault(); const [c, p] = sp.dataset.sharepage.split('|'); sharePage(c, p); }
+  const sp = e.target.closest('[data-sharepage]'); if(sp){ e.preventDefault(); const [c, p] = sp.dataset.sharepage.split('|'); sharePage(c, p); return; }
+  const qa = e.target.closest('[data-qadd]'); if(qa){ e.preventDefault(); const [l, i] = qa.dataset.qadd.split('|'); machinePick(null, [l, +i]); }
 });
 
 /* ================= BOOT ================= */
 (async () => {
   if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   shell(); window.addEventListener('hashchange', route); route(); armIdle();
-  loadVS().then(() => { if(/^#(visitors|settings)/.test(location.hash)) route(); b24Sync(); });
+  Promise.all([loadVS(), loadQS()]).then(() => { if(/^#(visitors|customers|settings|desk|quote)/.test(location.hash)) route(); paintDue(); b24Sync(); });
   if(sessionStorage.getItem('kit.ok') !== '1') await lockScreen();
+  await ensureWho(); if(/^#(desk|customers|visitors|quote|settings)/.test(location.hash)) route();
 })();
 })();

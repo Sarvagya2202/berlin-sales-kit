@@ -1,4 +1,4 @@
-/* Berlin Expo Kit — product content.
+/* Berlin Sales Kit — product content.
    Every figure below is taken from the Berlin 2026 product catalogues (cited by catalogue + page).
    Nothing here is a price. Catalogues state: specifications may change; the quotation confirms final figures. */
 window.KIT = {
@@ -305,6 +305,88 @@ window.KIT = {
     ['taper', 'Large tapers (to 45°)', ['Premium', 'Premium Servo', 'FDK-77160'], 'Taper to 45° optional on PS-7755 / PS-7763 and FDK-77160 (p.16–19). SF / SFX give ±6° over 80 mm as standard.'],
     ['rotary', 'Five-axis with rotary table', ['FDK-77100'], 'FDK-77100: X, Y, U, V and rotary under one 5-axis control with the MCT-250 rotary table (p.19).'],
     ['quiet', 'Clean, enclosed & quiet shop', ['SFX', 'SF', 'Premium'], 'SFX: fully enclosed, ≤ 40 dB (p.13). SF: full enclosure (p.12). Premium: fully closed body (p.16).']
+  ],
+
+  /* ---------- Sales team (optional) ----------
+     Members listed here appear on every device the first time the kit opens. Anyone can also be added in
+     Settings → Team, and a setup file can carry the team to other devices. Keep phone numbers business-only —
+     this file is public on GitHub Pages. Never put prices here. Example:
+     { name: 'Rahul Patil', desig: 'Sales Engineer', phone: '+91 98xxx xxxxx', email: 'rahul@berlinmachineries.com', region: 'Pune', code: 'RP', role: 'sales' } */
+  team: [],
+
+  /* ---------- Quotation content (no prices — prices live in the device price book) ---------- */
+  hsn: { wire: '8456', drill: '8456', spark: '8456', config: '8456', rdrill: '8459', grind: '8460', cut: '8461', turn: '8458', mill: '8459' },
+  models: {
+    'wire|N-Series': ['N35', 'N35 Pro', 'N35 Pro+', 'N45', 'N45 Pro', 'N45 Pro+'],
+    'wire|HYPER': ['HYPER 300', 'HYPER 400', 'HYPER 500', 'HYPER 600', 'HYPER 800'],
+    'wire|SF': ['SF300', 'SF400', 'SF500', 'SF600'],
+    'wire|SFX': ['SF-320X', 'SF-400X', 'SF-500X', 'SF-630X'],
+    'wire|Super': ['FK7735', 'FK7745', 'FK7755', 'FK7763'],
+    'wire|FZT': ['FZT-320', 'FZT-400', 'FZT-500', 'FZT-630'],
+    'wire|Premium': ['PS-7735', 'PS-7745', 'PS-7755', 'PS-7763'],
+    'wire|Premium Servo': ['PS-7735S', 'PS-7745S', 'PS-7755S', 'PS-7763S'],
+    'wire|FDK LM': ['FDK-7725 LM', 'FDK-7735 LM', 'FDK-7745 LM', 'FDK-7755 LM', 'FDK-7763 LM'],
+    'wire|FDK-77100': ['FDK-77100 with MCT-250 rotary table'],
+    'wire|FDK-77160': ['FDK-77160'],
+    'drill|ZNC Advance EDM Drill · FDD703': ['FDD703.30', 'FDD703.40', 'FDD703.45', 'FDD703.55', 'FDD703.63', 'FDD703.80'],
+    'drill|CNC EDM Drill · CNC-S series': ['CNC35-S', 'CNC450-S', 'CNC550-S', 'CNC630-S', 'CNC800-S', 'CNC1000-S'],
+    'spark|ZNC Spark EDM': ['ZNC 300', 'ZNC 350', 'ZNC 450', 'ZNC 540', 'ZNC 600'],
+    'spark|CNC Spark EDM · HL Series': ['HL-450', 'HL-540', 'HL-650', 'HL-760'],
+    'config|Twin-head': ['BM-1260 Twin', 'BM-1470 Twin', 'BM-1680 Twin', 'BM-1880 Twin'],
+    'config|Single-head': ['BM-540', 'BM-650', 'BM-850', 'BM-1060', 'BM-1260', 'BM-1370'],
+    'config|Bed-movement · H-Series': ['H30CNC', 'H35CNC', 'H40CNC', 'H45CNC'],
+    'rdrill|Imported radial drills': ['Z3040x13', 'Z3050x16', 'Z3063x20', 'Z3080x25'],
+    'rdrill|Imported pillar drills': ['Z5035', 'Z5040', 'Z5050'],
+    'rdrill|Indian radial drills': ['32-R', '40-R', '40-RAA'],
+    'rdrill|Indian pillar & auto-feed drills': ['20-P', '38-P', '40-P', '32-PNC', '45-P', '40-PA', '45-PA', '40-AMD', '50-PAA', '40-PAA'],
+    'grind|Manual OT & hydraulic AH': ['M-914', 'M-1020', 'M-1024', 'M-1224 OT', 'AH-500', 'AH-600', 'AH-630', 'AH-750', 'AH-7540', 'AH-1500', 'AH-1000'],
+    'grind|Column movement · FH': ['FH 25x50', 'FH 30x60', 'FH 40x80', 'FH 50x100', 'FH 60x120', 'FH 75x150'],
+    'grind|Extra large': ['BM7140 series', 'BM7163 series', 'M7150 series'],
+    'grind|Double column CNC': ['BM-4080C', 'BM-6080C', 'BM-60100C', 'BM-60120C', 'BM-80200C'],
+    'cut|Double column band saws': ['BS4220', 'BS4228', 'BS4230', 'GNC4230', 'GNC4235', 'GNC4240'],
+    'cut|BMB manual band saws': ['BMB-1', 'BMB-1HS', 'BMB-10HS', 'BMB-2HS', 'BMB-3HS', 'BMB-4HS'],
+    'cut|SL slotting machines': ['SL-7X', 'SL-8X', 'SL-10X', 'SL-12X', 'SL-16X'],
+    'turn|FLG geared lathes': ['FLG-L165', 'FLG-M215', 'FLG-M255', 'FLG-H267', 'FLG-H304', 'FLG-E406', 'FLG-E558'],
+    'turn|FL belt-drive lathes': ['FL-L165', 'FL-M215', 'FL-4S-M255', 'FL-H267', 'FL-H304', 'FL-H406', 'FL-E457', 'FL-E508', 'FL-E558'],
+    'turn|FS / FQ precision lathes': ['FS6240', 'FS6250B', 'FS6266B', 'FQ6280B', 'FS6250C', 'FS6266C', 'FQ6280C'],
+    'turn|Bench lathe F0636B': ['F0636B · A spindle', 'F0636B · B spindle'],
+    'mill|Micromill™ turret': ['FM4S', 'FM450TM', 'FM5S', 'FM6S'],
+    'mill|All-geared vertical': ['BMX5036A', 'BMX5036B'],
+    'mill|Universal knee types': ['BMX6036A', 'BMX6036B', 'BMX6036B-1', 'BXW6036B', 'BXW6036A'],
+    'mill|Universal swivel head': ['BML6436', 'BML6436CL'],
+    'mill|Ram type universal': ['BMX5746', 'BMX5750', 'BMX5750A']
+  },
+  /* Standard terms — starting text only. Admin edits them in Settings → Quotation; each quotation can be edited too. */
+  terms: [
+    ['price', 'Prices', 'Ex-works Pune, in Indian Rupees. GST is charged as shown in this quotation, at the rate in force on the date of invoice.'],
+    ['payment', 'Payment', '30% advance with the purchase order; balance 70% against proforma invoice before dispatch.'],
+    ['delivery', 'Delivery', '6–8 weeks from receipt of a techno-commercially clear purchase order and advance.'],
+    ['freight', 'Freight & insurance', 'Freight, transit insurance, unloading and positioning at site are in the customer’s scope unless stated in this quotation.'],
+    ['install', 'Installation & training', 'Installation, commissioning and operator training at your site by Berlin’s own engineers, at no extra cost.'],
+    ['warranty', 'Warranty', '12 months from the date of installation against manufacturing defects. Consumables, wear parts and damage from misuse or unstable power supply are not covered.'],
+    ['scope', 'Customer scope', 'Stable power supply with proper earthing, a level floor or foundation, and the consumables needed for the trial, as per Berlin’s pre-installation checklist.'],
+    ['validity', 'Validity', 'This offer is valid for {days} days from the date of quotation.'],
+    ['legal', 'Jurisdiction', 'Subject to Pune jurisdiction.']
+  ],
+  quoteIntro: 'Thank you for your enquiry and for the time you gave us. We are pleased to submit our offer for the following, supplied, installed and supported by Berlin’s own engineers.',
+  quoteClose: 'We trust our offer meets your requirement and look forward to your valued order. For any clarification, a demonstration or a trial cut on your component, please contact the undersigned.',
+
+  /* WhatsApp / e-mail messages. Placeholders in {braces} are filled in by the kit; *text* is bold on WhatsApp. */
+  messages: [
+    { id: 'cat', kind: 'cat', name: 'Catalogue · after a meeting',
+      text: 'Dear {name},\n\nGreetings from *Berlin Machineries Pvt. Ltd.*\n\nThank you for your valuable time {when}. As discussed, please find attached our {catalogues}:\n{items}\n\nEvery Berlin machine is installed, commissioned and supported by our own service engineers, with 10+ service stations across India. We would be glad to arrange a demonstration or a trial cut on your component.\n\nPlease feel free to contact me for any clarification.\n\nWarm regards,\n{signature}' },
+    { id: 'catexpo', kind: 'cat', name: 'Catalogue · exhibition visitor',
+      text: 'Dear {name},\n\nGreetings from *Berlin Machineries Pvt. Ltd.*\n\nThank you for visiting the Berlin stall {when}. As requested, please find attached our {catalogues}:\n{items}\n\nWe supply, install and service CNC wire cut EDM, spark EDM, EDM drills and conventional machines — a complete tool room from one supplier. Our team would be happy to visit your plant and study your requirement.\n\nWarm regards,\n{signature}' },
+    { id: 'quote', kind: 'quote', name: 'Quotation',
+      text: 'Dear {name},\n\nGreetings from *Berlin Machineries Pvt. Ltd.*\n\nWith reference to our discussion, please find attached our quotation for *{subject}*.\n\nQuotation No.: {qno}\nDate: {qdate}\nTotal value: ₹ {total} (incl. GST)\nValid until: {valid}\n\nInstallation, commissioning and operator training are carried out by our own engineers. We would be glad to clarify any point in the offer.\n\nWe look forward to your valued order.\n\nWarm regards,\n{signature}' },
+    { id: 'quoterev', kind: 'quote', name: 'Revised quotation',
+      text: 'Dear {name},\n\nGreetings from *Berlin Machineries Pvt. Ltd.*\n\nAs discussed, please find attached our *revised quotation* for *{subject}*, incorporating the points we agreed.\n\nQuotation No.: {qno}\nDate: {qdate}\nTotal value: ₹ {total} (incl. GST)\nValid until: {valid}\n\nKindly review and share your purchase order at your earliest convenience.\n\nWarm regards,\n{signature}' },
+    { id: 'quotefu', kind: 'quote', name: 'Quotation follow-up',
+      text: 'Dear {name},\n\nGreetings from *Berlin Machineries Pvt. Ltd.*\n\nThis is a gentle follow-up on our quotation *{qno}* dated {qdate} for {subject}. For your ready reference, the quotation is attached again.\n\nPlease let me know if you need any clarification, a revision, or a demonstration on your component. I would be happy to visit you at your convenience.\n\nWarm regards,\n{signature}' },
+    { id: 'thanks', kind: 'msg', name: 'Thank you for the meeting',
+      text: 'Dear {name},\n\nThank you for your time {when}. It was a pleasure understanding your requirement{interest}.\n\nI will share the catalogue and our techno-commercial offer shortly. Please feel free to call me for anything in the meantime.\n\nWarm regards,\n{signature}' },
+    { id: 'follow', kind: 'msg', name: 'Follow-up',
+      text: 'Dear {name},\n\nGreetings from *Berlin Machineries Pvt. Ltd.*\n\nHope you are doing well. I am following up on our discussion{interest}. Please let me know a convenient time to connect, or if you would like a demonstration or a trial cut on your component.\n\nWarm regards,\n{signature}' }
   ],
 
   faq: [
