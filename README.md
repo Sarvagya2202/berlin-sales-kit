@@ -12,6 +12,7 @@ The Berlin Machineries sales app for iPad, phone and laptop — for **every cust
 | **Customers** | Visiting-card scan (offline OCR), discussion-sheet photos, follow-up dates, activity log, Bitrix24 sync — for exhibitions, customer visits, office meetings, video and phone calls |
 | **Quotations** | Pick line → series → model; price from the price book; item discounts, special discount, freight; GST worked out automatically (CGST + SGST inside Maharashtra, IGST outside); amount in words; terms; revisions; branded A4 PDF with machine photos, technical highlights and catalogue pages as annexure |
 | **WhatsApp** | Catalogues and quotations go as **real PDF files**, with formal pre-written messages. Step 1 opens the customer’s chat with the message typed in; step 2 attaches the PDFs through the share sheet |
+| **Looks** | Three themes, chosen per salesperson from the profile menu or Settings → This device: **Classic**, **Carbon** (dark cockpit, carbon weave, racing-red glow) and **Showroom** (studio white, glass panels, machines on a lit turntable with floating spec tiles). The Sales desk shows a monthly-target gauge |
 | **Team** | Several salespeople on one kit: profile picker, optional personal PIN, admin role, per-person quotation numbers (`BM/Q/26-27/RP/0001`) and Bitrix24 assignment |
 
 ## First-time setup (admin, once)

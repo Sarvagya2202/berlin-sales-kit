@@ -158,7 +158,7 @@ ROUTES.line = id => {
   return `<a class="back" href="#machines">${I.l} All machines</a>
   <section class="lhero ${l.div}"><div class="a"><div class="mono">${esc(l.t)}</div><div class="w disp">${l.word}</div><h1>${esc(l.head)}</h1><p class="lead">${esc(l.lead)}</p>
     <div class="btnrow" style="margin-top:auto">${l.cat.map(c => `<button class="pill dark" data-view="${c}|1">${I.book} ${esc(catById(c).t)}</button>`).join('')}<button class="pill" data-share="${l.cat.join(',')}">${I.wa} Send PDF</button></div></div>
-    <div class="b"><img src="${l.img}" alt=""></div></section>
+    <div class="b"><img src="${l.img}" alt=""><div class="floats">${l.stats.map(s => `<div class="ft"><i></i><span>${esc(s[2])}</span><b>${esc(s[0])}<small>${esc(s[1])}</small></b></div>`).join('')}</div></div></section>
   <div class="kstats">${l.stats.map(s => `<div><b>${esc(s[0])}<small>${esc(s[1])}</small></b><span>${esc(s[2])}</span></div>`).join('')}</div>
   <div class="sec"><h2 class="disp">Series</h2><span class="mono">Tap for details</span></div>
   <div class="series">${l.series.map((s, i) => `<button class="scard" data-series="${l.id}|${i}"><div class="im">${s.img ? `<img src="${s.img}" alt="" loading="lazy">` : `<img class="pg" src="${pageImg(s.c || l.cat[0], s.p, 1)}" alt="" loading="lazy">`}</div>
@@ -1164,10 +1164,18 @@ const ME = () => TEAM.cur() || (() => { const me = store.get('me', {}); return {
 const memberHash = (m, pin) => sha('member:' + m.id + ':' + pin);
 function paintMe(){ const m = ME(); $$('[data-me]').forEach(b => { b.innerHTML = m.name ? av(m) : `<span class="av" style="--h:#5A6068">${I.user}</span>`; b.title = m.name ? m.name + ' · profile & settings' : 'Profile & settings'; }); }
 
+/* ================= THEMES — Classic · Carbon · Showroom, remembered per salesperson ================= */
+const THEMES = [['classic', 'Classic', 'Light grid, Berlin red'], ['carbon', 'Carbon', 'Dark cockpit, racing-red glow'], ['showroom', 'Showroom', 'Studio white, glass panels']];
+const THEME_BG = { classic: '#F4F4F2', carbon: '#0B0C0E', showroom: '#E8EAED' };
+const themeNow = () => { const t = store.get('themes', {}), v = t[store.get('uid', '')] || t._ || 'classic'; return THEMES.some(x => x[0] === v) ? v : 'classic'; };
+function applyTheme(){ const t = themeNow(); document.documentElement.dataset.theme = t; const m = document.querySelector('meta[name="theme-color"]'); if(m) m.content = THEME_BG[t]; $$('[data-theme-set]').forEach(b => b.classList.toggle('on', b.dataset.themeSet === t)); }
+function setTheme(id){ const t = store.get('themes', {}), u = store.get('uid', ''); if(u) t[u] = id; t._ = id; store.set('themes', t); document.documentElement.classList.add('tswitch'); applyTheme(); setTimeout(() => document.documentElement.classList.remove('tswitch'), 450); }
+const themeCards = (cls = '') => `<div class="thm ${cls}">${THEMES.map(x => `<button type="button" class="thc ${themeNow() === x[0] ? 'on' : ''}" data-theme-set="${x[0]}" aria-label="${x[1]} look"><span class="tsw tsw-${x[0]}"><i></i><i></i><i></i></span><b>${x[1]}</b><small>${x[2]}</small></button>`).join('')}</div>`;
+
 function whoPick(cancelable){
   return new Promise(res => {
     const d = document.createElement('div'); d.className = 'lock who'; let pinFor = null, v = '';
-    const finish = m => { if(m){ store.set('uid', m.id); sessionStorage.setItem('kit.who', '1'); } d.remove(); document.removeEventListener('keydown', kd); paintMe(); if(m && cancelable) route(); res(m); };
+    const finish = m => { if(m){ store.set('uid', m.id); sessionStorage.setItem('kit.who', '1'); applyTheme(); } d.remove(); document.removeEventListener('keydown', kd); paintMe(); if(m && cancelable) route(); res(m); };
     const side = `<div class="r"><div class="disp">Who’s<br>selling<br>today?</div></div>`;
     const paint = () => { const t = TEAM.list(), cur = TEAM.cur();
       if(!t.length){
@@ -1203,6 +1211,7 @@ async function ensureWho(){ const t = TEAM.list();
 function meMenu(){ const m = ME(), adm = TEAM.isAdmin(), o = OCC();
   const d = sheetEl(`<div class="mecard">${av(m, 'xl')}<div><h2 class="disp" style="font-size:28px;margin:0">${esc(m.name || 'Not set')}</h2><div style="color:var(--steel);font-weight:600">${esc([m.desig, m.region].filter(Boolean).join(' · ') || (m.role === 'admin' ? 'Admin' : 'Sales team'))}</div><div class="mono" style="margin-top:4px;text-transform:none;letter-spacing:0">${esc([m.phone, m.email].filter(Boolean).join(' · '))}</div></div></div>
     <button class="occbar" data-a="occ"><span class="mono">Now</span><b>${esc(mtName(o.type))}${o.name ? ' · ' + esc(o.name) : ''}</b><span class="red">Change ${I.r}</span></button>
+    <div class="flbl">Look</div>${themeCards('sm')}
     <div class="mlist">${[['desk', I.brief, 'Sales desk', 'Follow-ups, customers and quotations'], ['quote', I.quote, 'New quotation', 'Pick a machine, add the price, send the PDF'], ['who', I.users, 'Switch user', TEAM.list().length > 1 ? 'Hand the kit to a colleague' : 'Add colleagues in Settings → Team'], ['settings', I.gear, 'Settings', adm ? 'Team, price book, quotation terms, Bitrix24' : 'This device, offline, PIN'], ['lock', I.lock, 'Lock the kit', 'Ask for the team PIN again']]
       .map(x => `<button data-a="${x[0]}">${x[1]}<span><b>${x[2]}</b><small>${x[3]}</small></span>${I.r}</button>`).join('')}</div>`, '', 560);
   d.addEventListener('click', async e => { const a = e.target.closest('[data-a]'); if(!a) return; d.remove(); const k = a.dataset.a;
@@ -1443,12 +1452,17 @@ ROUTES.desk = () => {
   const hot = vs.filter(v => v.stage === 'Hot'), qm = qs.filter(q => (q.date || '').startsWith(mon) && q.status !== 'Draft'), qv = qm.reduce((a, q) => a + (q.total || 0), 0), won = qs.filter(q => q.status === 'Won' && (q.upd || '').startsWith(mon)).reduce((a, q) => a + (q.total || 0), 0);
   const met = vs.filter(v => (v.at || '').startsWith(mon)).length + vs.reduce((a, v) => a + (v.log || []).filter(l => l.t === 'meet' && (l.at || '').startsWith(mon) && ymd(new Date(l.at)) !== ymd(new Date(v.at))).length, 0);
   const pipe = QST.map(s => [s, qs.filter(q => q.status === s).length, qs.filter(q => q.status === s).reduce((a, q) => a + (q.total || 0), 0)]);
+  const tgt = DSCOPE === 'all' ? TEAM.list().reduce((a, x) => a + num(x.target), 0) : num(me.target), pct = tgt ? won / tgt : (qv ? won / qv : 0);
+  const gcard = `<div class="box gcard"><div class="bh"><h3>${tgt ? 'Monthly target' : 'Won this month'}</h3><span class="mono">${esc(new Date().toLocaleDateString('en-IN', { month: 'long' }))}</span></div>
+    ${gauge(pct, Math.round(pct * 100) + '%', tgt ? 'of ' + inrS(tgt) + ' target' : 'of the value quoted')}
+    <div class="gfoot"><div><b>${inrS(won)}</b><span>won</span></div><div><b>${inrS(qv)}</b><span>quoted</span></div><div><b>${tgt ? inrS(Math.max(0, tgt - won)) : met}</b><span>${tgt ? 'to go' : 'meetings'}</span></div></div>
+    ${!tgt && TEAM.isAdmin() ? '<a class="gset" href="#settings/team">Set monthly targets in Settings → Team</a>' : ''}</div>`;
   const o = OCC(), m = MEET.get();
   return `${deskTabs('desk')}<section class="dhero"><div><div class="mono">${esc(new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' }))}</div><h1 class="disp">${greet}${me.name ? ', ' + esc(me.name.split(' ')[0]) : ''}</h1>
       <button class="occbar" id="dOcc"><span class="mono">Now</span><b>${esc(mtName(o.type))}${o.name ? ' · ' + esc(o.name) : ''}</b><span class="red">Change ${I.r}</span></button></div>
     <div class="dscope seg" id="dSc"><button data-v="mine" class="${DSCOPE === 'mine' ? 'on' : ''}">Mine</button><button data-v="all" class="${DSCOPE === 'all' ? 'on' : ''}">Whole team on this device</button></div></section>
   <div class="qacts">${[['meet', I.meet, m ? 'Meeting running' : 'Start a meeting', m ? 'Tap to wrap it up' : 'The kit notes what you show', 'red'], ['scan', IC.card, 'Scan a visiting card', 'Reads the card, fills the form', ''], ['quote', I.quote, 'New quotation', 'Branded PDF with GST and terms', 'dark'], ['cats', I.wa, 'Send catalogues', 'Real PDFs on WhatsApp', '']].map(x => `<button class="qact ${x[4]}" data-qa="${x[0]}">${x[1]}<b>${x[2]}</b><small>${x[3]}</small></button>`).join('')}</div>
-  <div class="kpis">${[[due.length, 'Follow-ups due', due.length ? 'today or overdue' : 'all clear', due.length ? 'red' : ''], [hot.length, 'Hot leads', 'marked Hot', ''], ['₹ ' + inr(qv), 'Quoted this month', `${qm.length} quotation${qm.length === 1 ? '' : 's'} sent`, ''], ['₹ ' + inr(won), 'Won this month', `${met} meeting${met === 1 ? '' : 's'} this month`, 'won']].map(k => `<div class="kpi ${k[3]}"><b>${k[0]}</b><span>${k[1]}</span><small>${k[2]}</small></div>`).join('')}</div>
+  <div class="dash">${gcard}<div class="kpis">${[[due.length, 'Follow-ups due', due.length ? 'today or overdue' : 'all clear', due.length ? 'red' : ''], [hot.length, 'Hot leads', 'marked Hot', ''], [inrS(qv), 'Quoted this month', `${qm.length} quotation${qm.length === 1 ? '' : 's'} sent`, ''], [inrS(won), 'Won this month', `${met} meeting${met === 1 ? '' : 's'} this month`, 'won']].map(k => `<div class="kpi ${k[3]}"><b>${k[0]}</b><span>${k[1]}</span><small>${k[2]}</small></div>`).join('')}</div></div>
   <div class="dgrid"><div class="box"><div class="bh"><h3>Follow-ups</h3><a class="red" href="#customers" data-vf="due">All ${I.r}</a></div>
       ${due.length ? due.slice(0, 8).map(v => fuRow(v, true)).join('') : '<p class="cnote" style="margin:0 0 8px">Nothing due. Set a follow-up date on every customer you meet — the desk reminds you here.</p>'}
       ${next.length ? `<div class="flbl">Coming up</div>${next.map(v => fuRow(v, false)).join('')}` : ''}</div>
@@ -1457,6 +1471,10 @@ ROUTES.desk = () => {
       ${qs.slice(0, 6).map(qRow).join('') || '<p class="cnote">No quotations yet. Make one from a customer, a machine page or the button above.</p>'}</div></div>
   <p class="foot">The desk shows data saved on this device${B24.ready() ? ' — every enquiry also goes to Bitrix24' : ''}. ${QS.length ? '' : 'Prices come from the price book in Settings.'}</p>`;
 };
+const inrS = n => { n = +n || 0; return n >= 1e7 ? '₹ ' + (n / 1e7).toFixed(2).replace(/\.?0+$/, '') + ' Cr' : n >= 1e5 ? '₹ ' + (n / 1e5).toFixed(1).replace(/\.0$/, '') + ' L' : '₹ ' + inr(n); };
+function gauge(pct, big, small){ const R = 84, C = 2 * Math.PI * R, arc = C * .75, p = Math.max(0, Math.min(1, pct || 0));
+  const ticks = Array.from({ length: 31 }, (_, i) => { const a = (135 + i * 9) * Math.PI / 180, r1 = i % 5 ? 69 : 64, r2 = 74, f = n => n.toFixed(1); return `<line x1="${f(100 + r1 * Math.cos(a))}" y1="${f(100 + r1 * Math.sin(a))}" x2="${f(100 + r2 * Math.cos(a))}" y2="${f(100 + r2 * Math.sin(a))}" class="${i % 5 ? '' : 'mj'}${i / 30 <= p && p > 0 ? ' lit' : ''}"/>`; }).join('');
+  return `<div class="gauge" style="--p:${p}"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="gt" cx="100" cy="100" r="${R}" stroke-dasharray="${arc.toFixed(1)} ${C.toFixed(1)}" transform="rotate(135 100 100)"/><circle class="gv" cx="100" cy="100" r="${R}" stroke-dasharray="${(arc * p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(135 100 100)"/><g class="gk">${ticks}</g></svg><div class="gc"><b>${esc(big)}</b><span>${esc(small)}</span></div></div>`; }
 const fuRow = (v, due) => `<div class="furow" data-vopen="${v.id}">${av(v)}<div><b>${esc(v.name)}</b>${v.company ? ` · ${esc(v.company)}` : ''}<small>${esc([(v.tags || []).join(', ') || 'Follow up', v.stage].filter(Boolean).join(' · '))}</small></div><span class="fd ${due ? (v.follow < ymd() ? 'late' : 'today') : ''}">${v.follow === ymd() ? 'Today' : fmtD(v.follow).replace(/ \d{4}$/, '')}</span><button class="icon" data-fumsg="${v.id}" title="Follow-up message">${I.wa}</button></div>`;
 const qRow = q => `<a class="qrow" href="#quote/${q.id}"><span class="qs qs-${(q.status || 'Draft').toLowerCase()}">${esc(q.status || 'Draft')}</span><div><b>${esc(q.cust.company || q.cust.name || 'Customer not set')}</b><small>${esc(q.no)} · ${esc(fmtD(q.date))}${q.by ? ' · ' + esc(q.by) : ''}</small></div><b class="amt">₹ ${inr(q.total || 0)}</b></a>`;
 AFTER.desk = () => {
@@ -1807,9 +1825,10 @@ SET_HTML.device = () => { const m = ME(), o = OCC();
       <h3 style="margin-top:24px">Now</h3><button class="occbar" id="dOcc2"><span class="mono">Occasion</span><b>${esc(mtName(o.type))}${o.name ? ' · ' + esc(o.name) : ''}</b><span class="red">Change ${I.r}</span></button>
       <label class="flbl" style="display:flex;flex-direction:column;gap:6px">Showcase loop starts after idle — exhibitions only (minutes, 0 = off)<input class="inp" id="meI" type="number" min="0" max="60" value="${store.get('idle', 3)}" style="max-width:200px"></label>
       <h3 style="margin-top:24px">Team PIN</h3><p>The PIN that unlocks the kit on this device.</p><div class="btnrow"><input class="inp" id="pinN" inputmode="numeric" maxlength="6" placeholder="New 6-digit PIN" style="width:200px"><button class="pill" id="pinS">Change PIN</button><button class="pill" id="lockB">${I.lock} Lock now</button></div></div>
+    <div><div class="box" style="margin-bottom:16px"><h3>Look</h3><p class="cnote" style="margin-top:0">Your own choice — each salesperson keeps theirs on this device.</p>${themeCards()}</div>
     <div class="box"><h3>Offline</h3><p>Save every catalogue page, PDF, the card reader and the PDF engine on this device so the kit — and quotations — work without internet (about 75 MB).</p><div class="btnrow"><button class="pill dark" id="offB">${I.dl} Save everything for offline</button></div><div id="offS" class="mono" style="margin-top:10px;text-transform:none;letter-spacing:0"></div>
       <h3 style="margin-top:24px">Install</h3><p><b>iPad / iPhone:</b> in Safari tap Share → Add to Home Screen. <b>Android:</b> in Chrome tap ⋮ → Install app. Then always open the kit from that icon — customers and quotations are stored inside the installed app.</p>
-      <h3 style="margin-top:24px">Sending PDFs on WhatsApp</h3><p>Step 1 opens the customer’s chat with the formal message typed in. Step 2 hands the PDF to WhatsApp through the share sheet — choose WhatsApp, then the same chat. On a computer the PDF downloads; drag it into WhatsApp Web.</p></div></div>`; };
+      <h3 style="margin-top:24px">Sending PDFs on WhatsApp</h3><p>Step 1 opens the customer’s chat with the formal message typed in. Step 2 hands the PDF to WhatsApp through the share sheet — choose WhatsApp, then the same chat. On a computer the PDF downloads; drag it into WhatsApp Web.</p></div></div></div>`; };
 SET_AFTER.device = () => {
   $('#dWho').onclick = () => whoPick(true); const me = $('#dMe'); if(me) me.onclick = () => memberSheet(ME().id, true);
   $('#dShared').onchange = e => { store.set('shared', e.target.checked); toast(e.target.checked ? 'The kit will ask who is using it' : 'The kit remembers the last user'); };
@@ -1838,13 +1857,14 @@ function memberSheet(id, self){ const t = TEAM.list(), m = id ? TEAM.get(id) : {
       <label>Mobile<input class="inp" name="phone" inputmode="tel" value="${esc(m.phone || '')}"></label><label>E-mail<input class="inp" name="email" inputmode="email" autocapitalize="off" value="${esc(m.email || '')}"></label>
       <label>Region<input class="inp" name="region" value="${esc(m.region || '')}" placeholder="e.g. Pune · West"></label><label>Code on quotation numbers<input class="inp" name="code" maxlength="4" autocapitalize="characters" value="${esc(m.code || ini(m.name || ''))}"></label>
       ${adm ? `<label>Role<select class="inp" name="role" ${lastAdmin ? 'disabled' : ''}><option value="sales" ${m.role !== 'admin' ? 'selected' : ''}>Sales — sends catalogues and quotations</option><option value="admin" ${m.role === 'admin' ? 'selected' : ''}>Admin — also team, prices, terms</option></select></label>
-      <label>Bitrix24 user ID<input class="inp" name="b24" inputmode="numeric" value="${esc(m.b24 || '')}" placeholder="Enquiries are assigned to them"></label>` : ''}
+      <label>Bitrix24 user ID<input class="inp" name="b24" inputmode="numeric" value="${esc(m.b24 || '')}" placeholder="Enquiries are assigned to them"></label>
+      <label>Monthly order target (₹)<input class="inp" name="target" inputmode="numeric" value="${m.target || ''}" placeholder="e.g. 5000000 — drives the desk gauge"></label>` : ''}
       <label class="wide">Personal PIN (4 digits, optional)<input class="inp" name="pin" inputmode="numeric" maxlength="4" placeholder="${m.pin ? 'PIN set — type a new one to change, or 0000 to remove' : 'Leave empty for no PIN'}"></label></form>
     <div class="btnrow"><button class="pill red" id="tmS">Save</button>${id && adm && !lastAdmin && id !== ME().id ? `<button class="pill" id="tmD" style="margin-left:auto">${I.trash} Remove</button>` : ''}</div>`, '', 760);
   d.addEventListener('click', async e => { if(e.target.closest('[data-x]')){ d.remove(); return; }
     if(e.target.closest('#tmS')){ const f = Object.fromEntries(new FormData($('#tmF', d)).entries()); if(!f.name.trim()){ toast('Add the name'); return; }
       Object.assign(m, { name: f.name.trim(), desig: f.desig.trim(), phone: f.phone.trim(), email: f.email.trim().toLowerCase(), region: f.region.trim(), code: (f.code || ini(f.name)).trim().toUpperCase() });
-      if(adm){ if(f.role && !lastAdmin) m.role = f.role; m.b24 = (f.b24 || '').replace(/\D/g, ''); }
+      if(adm){ if(f.role && !lastAdmin) m.role = f.role; m.b24 = (f.b24 || '').replace(/\D/g, ''); m.target = num(f.target); }
       if(f.pin){ if(f.pin === '0000'){ delete m.pin; } else if(/^\d{4}$/.test(f.pin)){ m.pin = await memberHash(m, f.pin); m.pinLen = 4; } else { toast('PIN must be 4 digits'); return; } }
       const list = TEAM.list(), i = list.findIndex(x => x.id === m.id); if(i < 0) list.push(m); else list[i] = m; TEAM.save(list); if(!store.get('uid', '')) store.set('uid', m.id); d.remove(); route(); toast('Saved'); }
     const del = e.target.closest('#tmD'); if(del){ if(!del.dataset.armed){ del.dataset.armed = 1; del.classList.add('red'); del.lastChild.textContent = ' Tap again to remove'; return; } TEAM.save(TEAM.list().filter(x => x.id !== m.id)); d.remove(); route(); toast(m.name + ' removed from this device'); } });
@@ -1968,13 +1988,14 @@ document.addEventListener('click', e => {
   const s = e.target.closest('[data-series]'); if(s){ e.preventDefault(); const [l, i] = s.dataset.series.split('|'); seriesSheet(l, i); return; }
   const sh = e.target.closest('[data-share]'); if(sh){ e.preventDefault(); sendPack(sh.dataset.share.split(',')); return; }
   const sp = e.target.closest('[data-sharepage]'); if(sp){ e.preventDefault(); const [c, p] = sp.dataset.sharepage.split('|'); sharePage(c, p); return; }
+  const ts = e.target.closest('[data-theme-set]'); if(ts){ e.preventDefault(); setTheme(ts.dataset.themeSet); return; }
   const qa = e.target.closest('[data-qadd]'); if(qa){ e.preventDefault(); const [l, i] = qa.dataset.qadd.split('|'); machinePick(null, [l, +i]); }
 });
 
 /* ================= BOOT ================= */
 (async () => {
   if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
-  shell(); window.addEventListener('hashchange', route); route(); armIdle();
+  applyTheme(); shell(); window.addEventListener('hashchange', route); route(); armIdle();
   Promise.all([loadVS(), loadQS()]).then(() => { if(/^#(visitors|customers|settings|desk|quote)/.test(location.hash)) route(); paintDue(); b24Sync(); });
   if(sessionStorage.getItem('kit.ok') !== '1') await lockScreen();
   await ensureWho(); if(/^#(desk|customers|visitors|quote|settings)/.test(location.hash)) route();
